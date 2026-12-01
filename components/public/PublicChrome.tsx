@@ -12,7 +12,7 @@ import { useState } from "react";
 export const DEFAULT_FAQS = [
   {
     q: "What is the minimum order quantity (MOQ) for OEM partnerships?",
-    a: "Standard OEM production runs start at 1,000 units per specification, while prototype and validation lots can be supplied in sample quantities of 10 to 50 units.",
+    a: "Standard OEM production runs start at 10,000 units per specification, while prototype and validation lots can be supplied in sample quantities of 10 to 50 units.",
   },
   {
     q: "Can you match capacitors from other manufacturers?",
@@ -24,15 +24,15 @@ export const DEFAULT_FAQS = [
   },
   {
     q: "Do you provide technical documentation for our compliance files?",
-    a: "Every OEM and export shipment includes comprehensive BIS test certificates, NABL lab reports, RoHS/CE declarations of conformity, and dimensional CAD drawings.",
+    a: "Every OEM and export shipment includes comprehensive BIS test certificates, NABL lab reports, and RoHS/CE declarations of conformity.",
   },
   {
-    q: "Can CAPCO support JIT delivery for our assembly lines?",
-    a: "Yes. With a combined capacity of 1,050,000 units/month across our Medak and Jeedimetla plants plus regional depot stock, we support scheduled buffer and JIT replenishment.",
+    q: "Can CAPCO support Just in Time delivery for our assembly lines?",
+    a: "Yes. With a combined capacity of 15L+ units/month across our regional based stock depots, we support scheduled buffer and Just in Time replenishment.",
   },
   {
     q: "What industries do you currently serve as an OEM partner?",
-    a: "We supply Tier-1 manufacturers across HVAC & air conditioning, submersible & agricultural pumps, consumer appliances, industrial APFC panels, and municipal lighting.",
+    a: "We supply to manufacturers across Fan Industries, HVAC & air conditioning, submersible & agricultural pumps, consumer appliances, and industrial APFC panels.",
   },
 ] as const;
 
@@ -67,12 +67,12 @@ export function PublicNav({
       } ${className}`}
     >
       <SmoothScroll />
-      <div className="mx-auto flex h-[86px] max-w-[1920px] items-center justify-between px-6 lg:px-[60px]">
+      <div className="mx-auto flex h-[92px] max-w-[1920px] items-center justify-between px-6 lg:gap-6 lg:px-[40px] xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:px-[60px]">
         <Link href="/" aria-label="CAPCO home" className="inline-flex shrink-0 items-center">
-          <Image src={logoSrc} alt="CAPCO Capacitors" width={127} height={47} priority className="h-auto w-[127px]" />
+          <Image src={logoSrc} alt="CAPCO Capacitors" width={160} height={59} priority className="h-auto w-[132px] xl:w-[160px]" />
         </Link>
 
-        <nav className="hidden items-center gap-6 text-[15px] font-normal lg:flex xl:gap-8">
+        <nav className="hidden items-center gap-5 text-[14px] font-normal lg:flex xl:gap-8 xl:text-[15px]">
           {/* Company Dropdown */}
           <div className="group relative py-2">
             <Link
@@ -236,7 +236,7 @@ export function PublicNav({
           </div>
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3.5">
+        <div className="hidden shrink-0 items-center justify-self-end gap-2 lg:flex xl:gap-3.5">
           <a
             href="tel:+919848014000"
             aria-label="Call +91-9848014000"
@@ -248,7 +248,7 @@ export function PublicNav({
           </a>
           <Link
             href="/contact?category=oem#enquiry-form"
-            className="inline-flex h-12 items-center whitespace-nowrap bg-[#58C7E8] px-4 text-[13px] font-medium text-[#020202] transition hover:bg-[#41b7d9]"
+            className="inline-flex h-12 items-center whitespace-nowrap bg-[#58C7E8] px-4 text-[13px] font-medium xl:h-[52px] xl:px-6 xl:text-[15px] text-[#020202] transition hover:bg-[#41b7d9]"
           >
             Request Quote
           </Link>

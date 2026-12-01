@@ -8,27 +8,12 @@ import HomeHero from "@/components/public/HomeHero";
 import HomeMotion from "@/components/public/HomeMotion";
 import ClientTicker from "@/components/public/ClientTicker";
 import CrossFade from "@/components/public/CrossFade";
+import ProductCategoryGrid from "@/components/public/ProductCategoryGrid";
 import {
   PublicFaqSection,
   ReadyToSpecifyCapcoSection,
 } from "@/components/public/PublicChrome";
 import { SiteFooter } from "@/components/public/SiteFooter";
-
-const productLinks = [
-  "/products?category=Metalized%20Polypropylene%20Film%20%5B%20MPP%20%5D", "/products?category=Fan%20Capacitors",
-  "/products?category=Power%20Factor%20Capacitors", "/products?category=Luminaire%20Capacitor",
-  "/products?category=Luminaire%20Capacitor", "/contact?category=oem#enquiry-form",
-];
-
-/** Card images come from the shared product catalogue so Home and /products stay in sync. */
-const products = [
-  ["BOPP Substrate", "CAT: MPP-01", "Metalized Polypropylene Film (MPP)", "In-house Leybold-metallized BOPP film for self-healing, high-voltage capacitor applications.", "THICKNESS: 3.5-14 Micron", "VOLTAGE: Up to 4000V AC", "Explore MPP Film"],
-  ["IS:2993 Certified", "CAT: MOT-RUN", "Fan & Motor Capacitors", "Motor run, motor start, fan, and submersible panel capacitors for HVAC, pumps, and appliances.", "RANGE: 0.5-432 MFD", "VOLTAGE: 400-440V AC", "Explore Fan & Motor"],
-  ["IS:13340 Heavy Duty", "CAT: PFC-CELL", "Power Factor Correction (PFC)", "Cylindrical, box type, and capacitor banks up to 150 KVAR for industrial APFC panels.", "RANGE: 0.5-25 KVAR/Cell", "VOLTAGE: 415-440V AC", "Explore PFC Capacitors"],
-  ["IS:1569 Standard", "CAT: LUM-RES", "Luminaire Capacitors", "Lighting capacitors with inbuilt discharge resistors for street lights and industrial luminaires.", "CAPACITANCE: 1-45 MFD", "RATED V: 230-250V AC", "Explore Lighting Capacitors"],
-  ["High Frequency", "CAT: UV-CUR", "UV Lamp Capacitors", "High-frequency capacitors for UV curing systems in printing, coating, and industrial manufacturing.", "TUNING: Custom Build", "VOLTAGE: Up to 4000V AC", "Explore UV Capacitors"],
-  ["OEM Co-Engineering", "CAT: CUST-ENG", "Customized Capacitors", "Co-engineered capacitors tailored to your electrical, thermal, and mechanical requirements.", "DIMENSIONS: Per Specification", "TERMINALS: Custom Pins/Tags", "Request Custom Solution"],
-];
 
 type IndustrySolution = {
   tab: string;
@@ -41,8 +26,9 @@ type IndustrySolution = {
   specHeading: string;
   specBody?: string;
   specs: readonly string[];
-  metaLeft: readonly [string, string];
-  metaRight: readonly [string, string];
+  /** Bottom "Approval / Status" row; omit to hide it. */
+  metaLeft?: readonly [string, string];
+  metaRight?: readonly [string, string];
 };
 
 const industries: readonly IndustrySolution[] = [
@@ -142,32 +128,42 @@ const industries: readonly IndustrySolution[] = [
     sector: "SYSTEM SECTOR: 06",
     title: "Global OEM & Distributor Export Programs",
     body: "CE-marked capacitors, export documentation support, and regional compliance guidance for equipment destined for Middle East and Southeast Asia.",
-    tags: ["CE & RoHS Certified", "Container-Load Supply"],
+    tags: ["CE Certified", "Container-Load Supply"],
     cta: "Explore Export Solutions",
     href: "/contact?category=export#enquiry-form",
     specHeading: "Export Compliant",
     specs: [
-      "Footprint: 15+ Countries Worldwide",
-      "Compliance: CE, RoHS, UL 810 & GSO",
-      "Documentation: COO, NABL & Test Reports",
-      "Dispatch: FOB / CIF Container Loads",
+      "Footprint: 9+ Countries Worldwide",
+      "Compliance: CE & GSO",
+      "Documentation: COO, In-House / OSL (Outside Laboratory), NABL & Test Reports",
+      "Dispatch: EXW / FOB",
     ],
-    metaLeft: ["APPROVAL:", "CE / UL / GSO"],
-    metaRight: ["STATUS:", "EXPORT READY"],
   },
 ] as const;
 
 const whyFeatures = [
-  ["In-House Metallization & Winding", "Leybold (Germany) BOPP film metallization + Metar (Switzerland) automatic winding = Better pricing, faster delivery, zero supply disruptions.", "Learn About Our Technology"],
-  ["BIS, ISO & CE Certified", "Every product meets IS:2993, IS:13340, IEC 60252-1 standards—qualified for government tenders, OEM specs, and export markets.", "View Certifications"],
-  ["5,000+ Authorized Dealers, JIT Delivery", "From Hyderabad to Guwahati, our dealer network ensures local availability, technical support, and just-in-time replenishment for OEMs.", "Find a Dealer Near You"],
+  ["In-House Metallization & Winding", "Leybold (Germany) BOPP film metallization + Metar (Switzerland) automatic winding = Better quality, faster delivery, zero supply disruptions.", "Learn About Our Technology"],
+  ["BIS, ISO & CE Certified", "Every product meets IS:2993, IS:13340, IEC 60252-1 standards, qualified for government tenders, OEM specs, and export markets.", "View Certifications"],
+  ["1,000+ Authorized Dealers, Just in Time Delivery", "From Hyderabad to Guwahati, our dealer network ensures local availability, technical support, and just-in-time replenishment for OEMs.", "Get a Dealership"],
 ];
 
 const certifications = [
   {
     title: "BIS ISI",
     sub1: "IS:1709 / IS:1569",
-    sub2: "IS:2993 / IS:13340",
+    sub2: "Lighting Capacitors",
+    icon: "/figma/home/64137.svg",
+  },
+  {
+    title: "BIS ISI",
+    sub1: "IS:2993-1",
+    sub2: "AC Motor Capacitors",
+    icon: "/figma/home/64137.svg",
+  },
+  {
+    title: "BIS ISI",
+    sub1: "IS:2993-2",
+    sub2: "Motor Start Capacitors",
     icon: "/figma/home/64137.svg",
   },
   {
@@ -181,66 +177,6 @@ const certifications = [
     sub1: "European Conformity",
     sub2: "Low Voltage Directive",
     icon: "/figma/home/40e25.svg",
-  },
-  {
-    title: "IEC 60252-1",
-    sub1: "AC Motor Capacitors",
-    sub2: "General Safety Rules",
-    icon: "/figma/home/3f482.svg",
-  },
-  {
-    title: "IEC 60831",
-    sub1: "Power Capacitors",
-    sub2: "Self-Healing Shunt",
-    icon: "/figma/home/3f482.svg",
-  },
-] as const;
-
-const manufacturingSteps = [
-  {
-    num: "01",
-    image: "/figma/home/process/step-01-raw-film.jpg",
-    imageAlt: "Rolls of BOPP capacitor film",
-    imagePosition: "50% 50%",
-    title: "Raw Film Procurement",
-    subtitle: "Certified BOPP Film",
-    body: "Sourced from trusted suppliers with strict dielectric strength tolerances (>600 V/micron).",
-  },
-  {
-    num: "02",
-    image: "/figma/home/process/step-02-metallization.jpg",
-    imageAlt: "Leybold vacuum metallization chamber",
-    imagePosition: "50% 50%",
-    title: "In-House Metallization",
-    subtitle: "In-House Alloy Deposition",
-    body: "Zinc/Aluminium layers vacuum-deposited via Leybold (Germany) for uniform surface resistivity (6–9 Ω/sq).",
-  },
-  {
-    num: "03",
-    image: "/figma/home/process/step-03-winding.jpg",
-    imageAlt: "Metar automatic winding line",
-    imagePosition: "50% 50%",
-    title: "Metar Automatic Winding",
-    subtitle: "Precision Non-Inductive Winding",
-    body: "Metar (Switzerland) high-speed winding ensures <±5% capacitance tolerance and minimal internal losses.",
-  },
-  {
-    num: "04",
-    image: "/figma/home/process/step-04-encapsulation.jpg",
-    imageAlt: "Automated capacitor encapsulation and packing line",
-    imagePosition: "50% 50%",
-    title: "Encapsulation & Safety",
-    subtitle: "Dry & Oil Encapsulation",
-    body: "Resin- or oil-filled housing with application-specific P2 over-pressure disconnectors for thermal and electrical stress protection.",
-  },
-  {
-    num: "05",
-    image: "/figma/home/process/step-05-testing.jpg",
-    imageAlt: "In-house capacitor testing laboratory",
-    imagePosition: "50% 50%",
-    title: "Testing & Quality Check",
-    subtitle: "BIS-Certified Batch Release",
-    body: "100% tested for capacitance, voltage endurance, and insulation resistance before vacuum-sealed packaging.",
   },
 ] as const;
 
@@ -266,7 +202,6 @@ function ButtonLink({ children, href = "/contact", light = false, muted = false,
 
 export default function Home() {
   const [industryIndex, setIndustryIndex] = useState(0);
-  const [processIndex, setProcessIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
 
@@ -280,15 +215,13 @@ export default function Home() {
     return () => window.removeEventListener("resize", measure);
   }, [industryIndex]);
 
-  const activeProcess = manufacturingSteps[processIndex];
-
   return (
     <main className="home-page min-h-screen bg-white text-[#020202]">
       <HomeMotion />
       <HomeHero />
 
       <section className="grid border-b border-[#e4e4e4] bg-[#f5f5f5] md:grid-cols-3">
-        {[["32+ Years", "In Manufacturing"], ["5,000+", "Authorized Dealers"], ["15+", "Export Countries"]].map(([value, label]) => (
+        {[["32+ Years", "In Manufacturing"], ["1,000+", "Authorized Dealers"], ["9+", "Export Countries"]].map(([value, label]) => (
           <div key={label} className="flex min-h-[124px] flex-col items-center justify-center border-[#e4e4e4] py-8 md:min-h-[200px] md:border-r">
             <strong className="text-[30px] font-normal leading-none tracking-[-0.03em] md:text-[40px]">{value}</strong>
             <span className="mt-3 text-[15px] text-[#595959] md:text-base">{label}</span>
@@ -303,10 +236,10 @@ export default function Home() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,680fr)_minmax(0,612fr)]">
             <div>
               <Eyebrow>Why CAPCO?</Eyebrow>
-              <h2 className="type-h2 mt-6 font-normal">Engineered for Reliability, Backed by Compliance</h2>
+              <h2 className="type-h2 mt-6 font-normal">Engineered for Reliability,<br />Backed by Compliance</h2>
             </div>
-            <p className="type-lead self-center text-[#595959] lg:justify-self-end lg:max-w-[520px]">
-              Industrial precision achieved through single-roof production, autonomous machinery, and stringent dielectric verification.
+            <p className="self-center text-[18px] leading-[1.5] text-[#595959] lg:justify-self-end lg:max-w-[560px] lg:text-[22px]">
+              Industrial precision achieved through single-roof production and autonomous machinery.
             </p>
           </div>
         </div>
@@ -322,7 +255,7 @@ export default function Home() {
               <div className="feature-copy">
                 <div><img src="/figma/home/85f0e.svg" alt="" /><h3>{featureTitle}</h3></div>
                 <p>{featureBody}</p>
-                <ButtonLink muted href={['/about#manufacturing-line', '/gallery?filter=certifications', '/solutions/dealership'][index]}>{cta}</ButtonLink>
+                <ButtonLink muted href={['/about#manufacturing-line', '/gallery?filter=certifications', '/contact?category=dealership#enquiry-form'][index]}>{cta}</ButtonLink>
               </div>
             </article>
           ))}
@@ -338,27 +271,7 @@ export default function Home() {
             </div>
             <ButtonLink href="/catalogs/capco-product-catalog.pdf" download>Download Complete Catalog (PDF)</ButtonLink>
           </div>
-          <div className="mt-[60px] grid gap-[42px] md:grid-cols-2 xl:grid-cols-3">
-            {products.map(([badge, code, productTitle, productBody, specA, specB, cta], index) => (
-              <article key={productTitle} className="product-card group flex min-h-[389px] flex-col justify-between gap-9 bg-[#f5f5f5] p-8">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="product-badge bg-white px-3 py-2 text-sm">{badge}</span>
-                    <span className="text-sm font-medium text-[#58c7e8]">{code}</span>
-                  </div>
-                  <h3 className="type-h3 mt-8 font-medium">{productTitle}</h3>
-                  <p className="type-body mt-4 text-[#595959]">{productBody}</p>
-                </div>
-                <div>
-                  <div className="mb-9 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                    <span>{specA}</span>
-                    <span>{specB}</span>
-                  </div>
-                  <ButtonLink light href={productLinks[index]}>{cta}</ButtonLink>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ProductCategoryGrid className="mt-[60px]" />
         </div>
       </section>
 
@@ -491,6 +404,7 @@ export default function Home() {
                 </ul>
               </div>
 
+              {ind.metaLeft && ind.metaRight && (
               <div>
                 <div className="my-7 h-px w-full bg-[#BCEAF8]" />
                 <div className="flex flex-wrap items-center gap-4 text-[12px] uppercase tracking-[0.02em]">
@@ -509,115 +423,11 @@ export default function Home() {
                   </span>
                 </div>
               </div>
+              )}
             </aside>
               )}
             />
           </div>
-        </div>
-      </section>
-
-      <section id="process" aria-label="Manufacturing process" className="bg-white px-6 py-24 lg:min-h-[600px] lg:px-[60px] lg:py-[100px]">
-        <div className="mx-auto max-w-[1800px]">
-          <Eyebrow>End-to-End Control</Eyebrow>
-          <h2 className="type-h2 mt-5 max-w-[760px] font-normal lg:mt-6">
-            From Raw Film to Final Capacitor
-          </h2>
-          <p className="type-lead mt-5 max-w-[820px] text-[#595959]">
-            CAPCO&apos;s vertically integrated manufacturing ensures complete quality control, cost efficiency, and supply chain reliability—from BOPP film procurement to final testing.
-          </p>
-          <div className="mt-12 grid gap-12 lg:grid-cols-[0.95fr_1fr] lg:mt-[60px]">
-          <div className="flex flex-col gap-6">
-            <CrossFade
-              items={manufacturingSteps}
-              activeIndex={processIndex}
-              className="w-full"
-              render={(step) => (
-                <figure
-                  style={{
-                    clipPath:
-                      "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)",
-                  }}
-                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4F4F4]"
-                >
-                  {step.image ? (
-                    <img
-                      src={step.image}
-                      alt={step.imageAlt}
-                      loading="lazy"
-                      style={{ objectPosition: step.imagePosition }}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="h-full w-full" aria-hidden="true" />
-                  )}
-                  <figcaption className="absolute left-4 top-4 inline-flex items-center gap-2 bg-white/90 px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.06em] text-[#020202] backdrop-blur-sm">
-                    <span className="h-1.5 w-1.5 bg-[#58C7E8]" />
-                    Step {step.num} · {step.title}
-                  </figcaption>
-                </figure>
-              )}
-            />
-            <div className="flex items-center gap-4">
-              <span className="font-mono text-xs text-[#595959]" aria-live="polite">
-                {activeProcess.num}/05
-              </span>
-              <button
-                type="button"
-                aria-label="Previous process step"
-                onClick={() =>
-                  setProcessIndex(
-                    (prev) => (prev + manufacturingSteps.length - 1) % manufacturingSteps.length
-                  )
-                }
-                className="grid h-[52px] w-[52px] cursor-pointer place-items-center rounded-[8px] bg-[#F4F4F4] transition hover:bg-[#E8E8E8]"
-              >
-                <img src="/figma/solutions/a96fb.svg" alt="" aria-hidden="true" className="rotate-180" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next process step"
-                onClick={() => setProcessIndex((prev) => (prev + 1) % manufacturingSteps.length)}
-                className="grid h-[52px] w-[52px] cursor-pointer place-items-center rounded-[8px] bg-[#F4F4F4] transition hover:bg-[#E8E8E8]"
-              >
-                <img src="/figma/solutions/a96fb.svg" alt="" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
-          <div className="border-l border-[#E4E4E4] pl-8 lg:pl-12">
-            <CrossFade
-              items={manufacturingSteps}
-              activeIndex={processIndex}
-              render={(step) => (
-                <>
-            <div className="product-badge flex h-16 w-16 items-center justify-center bg-[#F4F4F4] text-2xl font-normal text-[#595959]">
-              {step.num}
-            </div>
-            <h3 className="type-h3-lg mt-6 font-normal text-[#020202]">
-              {step.title}
-            </h3>
-            <p className="type-lead mt-3 font-medium text-[#58C7E8]">{step.subtitle}</p>
-            <p className="type-lead mt-7 max-w-2xl text-[#595959]">
-              {step.body}
-            </p>
-            <div className="mt-9">
-              <Link
-                href="/about#facilities"
-                style={{
-                  clipPath:
-                    "polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%)",
-                }}
-                className="inline-flex min-h-[56px] w-full max-w-[300px] items-end justify-between gap-4 bg-[#58C7E8] px-3.5 pb-3 pt-6 text-[13px] font-medium leading-[1.2] text-[#020202] transition hover:-translate-y-0.5 hover:brightness-95"
-              >
-                <span>View Our Manufacturing Facilities</span>
-                <img src="/figma/solutions/24503.svg" alt="" aria-hidden="true" />
-              </Link>
-            </div>
-                </>
-              )}
-            />
-          </div>
-        </div>
         </div>
       </section>
 
@@ -657,7 +467,7 @@ export default function Home() {
             <div className="grid grid-cols-1 divide-y divide-[#EAEAEA] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:divide-x lg:divide-[#EAEAEA]">
               {certifications.map((cert) => (
                 <article
-                  key={cert.title}
+                  key={`${cert.title}-${cert.sub1}`}
                   className="flex flex-col items-center px-6 py-6 text-center lg:py-2"
                 >
                   <div

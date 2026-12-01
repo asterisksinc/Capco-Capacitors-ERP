@@ -46,7 +46,7 @@ const REGIONS: readonly Region[] = [
 ];
 
 const STATS = [
-  { value: "15+", label: "Countries served" },
+  { value: "9+", label: "Countries served" },
   { value: "4", label: "Export regions" },
   { value: "100%", label: "Pre-dispatch inspection" },
   { value: "48h", label: "Export docs turnaround" },
@@ -73,7 +73,7 @@ export default function ExportMarketsSection() {
             </p>
             <h2 className="type-h2 mt-5 font-normal text-[#020202]">
               Serving OEMs &amp; Distributors
-              <br className="hidden sm:block" /> in 15+ Countries
+              <br className="hidden sm:block" /> in 9+ Countries
             </h2>
           </div>
           <p className="type-body max-w-[620px] text-[#595959] lg:pt-6">

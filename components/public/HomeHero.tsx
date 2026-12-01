@@ -6,7 +6,7 @@ import { PublicNav } from "./PublicChrome";
 import styles from "./HomeHero.module.css";
 
 const credentials = [
-  ["4d004.svg", "BIS Certified", "IS:2993 / IS:13340"],
+  ["4d004.svg", "ISI Certified", "ISI 2993-1 / ISI 2993-2"],
   ["ce085.svg", "ISO Quality", "9001:2008 Certified"],
   ["2ae83.svg", "CE Approved", "EU Export Standard"],
 ];
@@ -34,6 +34,8 @@ type HomeHeroProps = {
   overlay?: boolean;
   /** Put the description beside the buttons (bottom-right) instead of top-right; replaces the credential badges. */
   descriptionAtBottom?: boolean;
+  /** Bigger description type (top-right layout only). */
+  largeDescription?: boolean;
 };
 
 function HeroButton({ action, icon, className }: { action: HeroAction; icon: string; className: string }) {
@@ -60,16 +62,17 @@ export default function HomeHero({
   imageAlt = "CAPCO capacitor manufacturing floor with metallized film winding lines and finished capacitors",
   description = (
     <>
-      BIS-certified motor run, PFC, lighting &amp; custom capacitors. In-house Leybold metallization, Metar winding, and 5,000+ dealers pan-India.
+      BIS-certified Motor Run, PFC, Lighting &amp; custom capacitors. In-house Leybold metallization, Metar winding, and 1,000+ dealers pan-India.
     </>
   ),
   tags = ["Vertically Integrated Since 1994", "Facility ID: HYD-TELANGANA-INDIA"],
-  title = ["India's Trusted Capacitor", "Manufacturer"],
+  title = ["India's Most Trusted", "Capacitor Manufacturer"],
   primary = { label: "Explore Products", href: "#solutions" },
   secondary = { label: "Request Quote", href: "/contact?category=oem#enquiry-form" },
   cutColor,
   overlay = false,
   descriptionAtBottom = false,
+  largeDescription = false,
 }: HomeHeroProps) {
   return (
     <section
@@ -83,7 +86,7 @@ export default function HomeHero({
       {overlay && <div className={styles.overlay} aria-hidden="true" />}
       <PublicNav variant="overlay" />
       <div className={styles.content}>
-        {!descriptionAtBottom && <p className={styles.description} data-reveal>{description}</p>}
+        {!descriptionAtBottom && <p className={`${styles.description} ${largeDescription ? styles.descriptionLarge : ""}`} data-reveal>{description}</p>}
         <div className={styles.tags} data-reveal>
           {tags.map((tag) => <span key={tag}>{tag}</span>)}
         </div>

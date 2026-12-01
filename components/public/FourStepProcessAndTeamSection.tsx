@@ -57,7 +57,7 @@ const defaultTeamMembers: TeamMember[] = [
     name: "Dana Whitfield",
     role: "Founder & Chief Executive",
     experience: "32+ Years in Power Electronics",
-    bio: "Pioneered in-house high-vacuum film metallization in India. Built CAPCO from an industrial component workshop into an internationally certified powerhouse exporting to 15+ countries.",
+    bio: "Pioneered in-house high-vacuum film metallization in India. Built CAPCO from an industrial component workshop into an internationally certified powerhouse exporting to 9+ countries.",
     image: "/figma/solutions/3d57f.png",
   },
   {

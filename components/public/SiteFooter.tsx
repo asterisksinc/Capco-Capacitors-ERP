@@ -66,8 +66,8 @@ const linkGroups = [
 export function PartnerCtaSection({
   title = "Ready to Partner?",
   body = "Whether you need a single custom capacitor or a complete supply chain partnership, our OEM team is ready to support your requirements with technical expertise, competitive pricing, and reliable delivery.",
-  button = "Request OEM Pricing",
-  href = "/contact?category=oem#enquiry-form",
+  button = "OEM Partnership & Dealership",
+  href = "/contact#enquiry-form",
 }: { title?: string; body?: string; button?: string; href?: string } = {}) {
   return (
     <section id="contact" className="relative grid min-h-[560px] place-items-center overflow-hidden bg-[#121212] px-6 py-24 text-white lg:min-h-[720px] lg:px-[60px]">

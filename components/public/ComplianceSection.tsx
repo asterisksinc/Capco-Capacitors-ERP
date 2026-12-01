@@ -55,7 +55,7 @@ const CERTIFICATIONS: readonly Certification[] = [
     body: "Products ship with the documentation each market requires, including SONCAP, PVOC, GSO and SLS, for distributors across the Middle East, Africa and South Asia.",
     cta: "Export Matrix",
     href: "/catalogs/capco-product-catalog.pdf",
-    meta: "15+ Export Markets",
+    meta: "9+ Export Markets",
   },
   {
     label: "Factory Audited",

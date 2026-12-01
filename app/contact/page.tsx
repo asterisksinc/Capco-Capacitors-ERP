@@ -155,13 +155,6 @@ const EXPORT_INCOTERMS = [
   "DDP / DAP (Air / Sea Consignment)",
 ];
 
-const EXPORT_PAYMENT_INSTRUMENTS = [
-  "Irrevocable LC at Sight",
-  "TT / Wire Transfer (Advance / BL Copy)",
-  "Usance LC (30 / 60 / 90 Days)",
-  "CAD (Cash Against Documents)",
-];
-
 const EXPORT_CERTIFICATIONS = [
   "GSO / ESMA (GCC Standards)",
   "CE Declaration (Europe)",
@@ -379,6 +372,19 @@ export default function ContactPage() {
         selectCategory("export");
       } else if (hash === "general-enquiry") {
         selectCategory("general");
+      } else {
+        // Site-wide CTAs link to /contact?category=<x>#enquiry-form: open the matching form.
+        const category = new URLSearchParams(window.location.search).get("category");
+        const fromCategory: Record<string, ActiveTab> = {
+          dealership: "dealership",
+          dealer: "dealership",
+          oem: "oem",
+          export: "export",
+          industrial: "general",
+          apfc: "general",
+          bulk: "general",
+        };
+        if (category && fromCategory[category]) selectCategory(fromCategory[category]);
       }
     };
     syncFromHash();
@@ -391,9 +397,8 @@ export default function ContactPage() {
     fullName: "",
     businessEmail: "",
     phone: "",
-    company: "",
     enquiryType: "",
-    productCategory: "",
+    productCategories: [] as string[],
     message: "",
     consent: false,
   });
@@ -455,7 +460,6 @@ export default function ContactPage() {
     destinationCountry: "",
     portOfDischarge: "",
     incoterm: "CIF (Port of Discharge)",
-    paymentInstrument: "Irrevocable LC at Sight",
     orderVolume: "",
     certifications: ["GSO / ESMA (GCC Standards)"] as string[],
     packagingNotes: "",
@@ -522,10 +526,14 @@ export default function ContactPage() {
       !generalForm.fullName.trim() ||
       !generalForm.businessEmail.trim() ||
       !generalForm.phone.trim() ||
-      !generalForm.enquiryType ||
-      !generalForm.message.trim()
+      !generalForm.enquiryType
     ) {
       setGeneralError("Please fill out all required fields marked with *.");
+      return;
+    }
+
+    if (generalForm.productCategories.length === 0) {
+      setGeneralError("Please select at least one product category.");
       return;
     }
 
@@ -604,7 +612,6 @@ export default function ContactPage() {
       !exportForm.destinationCountry ||
       !exportForm.portOfDischarge.trim() ||
       !exportForm.incoterm ||
-      !exportForm.paymentInstrument ||
       !exportForm.orderVolume.trim()
     ) {
       setExportError("Please complete all required international export fields marked with *.");
@@ -744,9 +751,8 @@ export default function ContactPage() {
                               fullName: "",
                               businessEmail: "",
                               phone: "",
-                              company: "",
                               enquiryType: "",
-                              productCategory: "",
+                              productCategories: [],
                               message: "",
                               consent: false,
                             });
@@ -781,7 +787,7 @@ export default function ContactPage() {
                           </div>
 
                           <div className="flex flex-col gap-2">
-                            <FieldLabel htmlFor="gen-business-email" label="Business Email" required />
+                            <FieldLabel htmlFor="gen-business-email" label="Email" required />
                             <input
                               id="gen-business-email"
                               type="email"
@@ -799,7 +805,7 @@ export default function ContactPage() {
                           </div>
                         </div>
 
-                        {/* Row 2: Phone Number & Company / Organization */}
+                        {/* Row 2: Phone Number & Enquiry Type */}
                         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                           <div className="flex flex-col gap-2">
                             <FieldLabel htmlFor="gen-phone" label="Phone Number" required />
@@ -821,23 +827,6 @@ export default function ContactPage() {
                             </div>
                           </div>
 
-                          <div className="flex flex-col gap-2">
-                            <FieldLabel htmlFor="gen-company" label="Company / Organization" />
-                            <input
-                              id="gen-company"
-                              type="text"
-                              placeholder="e.g. Apex Electricals Ltd"
-                              value={generalForm.company}
-                              onChange={(e) =>
-                                setGeneralForm((prev) => ({ ...prev, company: e.target.value }))
-                              }
-                              className="h-[46px] w-full border border-[#E4E4E4] bg-white px-[14px] text-[15px] text-[#020202] placeholder:text-[#595959]/50 focus:border-[#58C7E8] focus:outline-none sm:text-[16px]"
-                            />
-                          </div>
-                        </div>
-
-                        {/* Row 3: Enquiry Type & Product Category Interest */}
-                        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                           <div className="flex flex-col gap-2">
                             <FieldLabel htmlFor="gen-enquiry-type" label="Enquiry Type" required />
                             <div className="relative">
@@ -867,52 +856,54 @@ export default function ContactPage() {
                               </span>
                             </div>
                           </div>
-
-                          <div className="flex flex-col gap-2">
-                            <FieldLabel
-                              htmlFor="gen-product-category"
-                              label="Product Category Interest"
-                            />
-                            <div className="relative">
-                              <select
-                                id="gen-product-category"
-                                value={generalForm.productCategory}
-                                onChange={(e) =>
-                                  setGeneralForm((prev) => ({
-                                    ...prev,
-                                    productCategory: e.target.value,
-                                  }))
-                                }
-                                className={`h-[46px] w-full appearance-none border border-[#E4E4E4] bg-white pl-[14px] pr-10 text-[15px] focus:border-[#58C7E8] focus:outline-none sm:text-[16px] ${
-                                  generalForm.productCategory ? "text-[#020202]" : "text-[#595959]/50"
-                                }`}
-                              >
-                                <option value="">Select Primary Product Family</option>
-                                {PRODUCT_FAMILIES.map((option) => (
-                                  <option key={option} value={option} className="text-[#020202]">
-                                    {option}
-                                  </option>
-                                ))}
-                              </select>
-                              <span className="pointer-events-none absolute inset-y-0 right-[14px] flex items-center">
-                                <ChevronDownIcon />
-                              </span>
-                            </div>
-                          </div>
                         </div>
+
+                        {/* Row 3: Product Category (tick one or more) */}
+                        <fieldset className="flex flex-col gap-2">
+                          <legend className="mb-2">
+                            <FieldLabel label="Product Category" required />
+                          </legend>
+                          <div className="grid grid-cols-1 gap-x-5 gap-y-2.5 sm:grid-cols-2">
+                            {PRODUCT_FAMILIES.map((option) => {
+                              const checked = generalForm.productCategories.includes(option);
+                              return (
+                                <label
+                                  key={option}
+                                  className={`flex min-h-[46px] cursor-pointer items-center gap-2.5 border bg-white px-[14px] py-2 text-[14px] leading-[1.3] text-[#020202] transition select-none sm:text-[15px] ${
+                                    checked ? "border-[#58C7E8]" : "border-[#E4E4E4] hover:border-[#58C7E8]"
+                                  }`}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={checked}
+                                    onChange={(e) =>
+                                      setGeneralForm((prev) => ({
+                                        ...prev,
+                                        productCategories: e.target.checked
+                                          ? [...prev.productCategories, option]
+                                          : prev.productCategories.filter((c) => c !== option),
+                                      }))
+                                    }
+                                    className="h-[16px] w-[16px] shrink-0 rounded-[2px] accent-[#58C7E8]"
+                                  />
+                                  {option}
+                                </label>
+                              );
+                            })}
+                          </div>
+                        </fieldset>
 
                         {/* Row 4: Detailed Message / Electrical Parameters */}
                         <div className="flex flex-col gap-2">
                           <FieldLabel
                             htmlFor="gen-message"
-                            label="Detailed Message / Electrical Parameters"
-                            required
+                            label="Detailed Message"
+                            optionalText="(Optional)"
                           />
                           <textarea
                             id="gen-message"
-                            required
                             rows={4}
-                            placeholder="e.g. Ramesh Patel"
+                            placeholder="Tell us about your requirement: product, rating, quantity…"
                             value={generalForm.message}
                             onChange={(e) =>
                               setGeneralForm((prev) => ({ ...prev, message: e.target.value }))
@@ -924,7 +915,7 @@ export default function ContactPage() {
                         {/* Row 5: Attach Technical Specifications / BOM (Optional) */}
                         <div className="flex flex-col gap-2">
                           <FieldLabel
-                            label="Attach Technical Specifications / BOM"
+                            label="Attach Files"
                             optionalText="(Optional)"
                           />
                           <input
@@ -1121,7 +1112,7 @@ export default function ContactPage() {
                           Dealership &amp; Distribution Onboarding
                         </h2>
                         <p className="type-lead max-w-[1051px] font-normal text-[#595959]">
-                          Join 5,000+ authorized dealers across India. Fill out this registration
+                          Join 1,000+ authorized dealers across India. Fill out this registration
                           module to start your dealership review. Our channel sales executive will
                           initiate evaluation within 3 working days.
                         </p>
@@ -1808,12 +1799,12 @@ export default function ContactPage() {
                           </div>
                         </div>
 
-                        {/* Row 2: Corporate Engineering Email & Direct Desk / Mobile */}
+                        {/* Row 2: Email & Direct Desk / Mobile */}
                         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                           <div className="flex flex-col gap-2">
                             <FieldLabel
                               htmlFor="oem-email"
-                              label="Corporate Engineering Email"
+                              label="Email"
                               required
                             />
                             <input
@@ -2281,7 +2272,7 @@ export default function ContactPage() {
                           Request Export Pricing / Samples
                         </h2>
                         <p className="type-lead max-w-[1051px] font-normal text-[#595959]">
-                          Direct export routing serving 15+ destination countries across Middle East,
+                          Direct export routing serving 9+ destination countries across Middle East,
                           Africa, ASEAN, and Europe. Request FOB/CIF pricing with verified
                           certificate of origin.
                         </p>
@@ -2316,8 +2307,7 @@ export default function ContactPage() {
                               destinationCountry: "",
                               portOfDischarge: "",
                               incoterm: "CIF (Port of Discharge)",
-                              paymentInstrument: "Irrevocable LC at Sight",
-                              orderVolume: "",
+                                                        orderVolume: "",
                               certifications: ["GSO / ESMA (GCC Standards)"],
                               packagingNotes: "",
                               consent: false,
@@ -2495,8 +2485,8 @@ export default function ContactPage() {
                             </div>
                           </div>
 
-                          {/* Preferred Incoterm 2020, Payment Instrument, Order Volume */}
-                          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+                          {/* Preferred Incoterm 2020 & Order Volume */}
+                          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                             <div className="flex flex-col gap-2">
                               <FieldLabel
                                 htmlFor="exp-incoterm"
@@ -2519,37 +2509,6 @@ export default function ContactPage() {
                                   {EXPORT_INCOTERMS.map((term) => (
                                     <option key={term} value={term} className="text-[#020202]">
                                       {term}
-                                    </option>
-                                  ))}
-                                </select>
-                                <span className="pointer-events-none absolute inset-y-0 right-[14px] flex items-center">
-                                  <ChevronDownIcon />
-                                </span>
-                              </div>
-                            </div>
-
-                            <div className="flex flex-col gap-2">
-                              <FieldLabel
-                                htmlFor="exp-payment"
-                                label="Payment Instrument"
-                                required
-                              />
-                              <div className="relative">
-                                <select
-                                  id="exp-payment"
-                                  required
-                                  value={exportForm.paymentInstrument}
-                                  onChange={(e) =>
-                                    setExportForm((prev) => ({
-                                      ...prev,
-                                      paymentInstrument: e.target.value,
-                                    }))
-                                  }
-                                  className="h-[46px] w-full appearance-none border border-[#E4E4E4] bg-white pl-[14px] pr-10 text-[15px] text-[#020202] focus:border-[#58C7E8] focus:outline-none sm:text-[16px]"
-                                >
-                                  {EXPORT_PAYMENT_INSTRUMENTS.map((inst) => (
-                                    <option key={inst} value={inst} className="text-[#020202]">
-                                      {inst}
                                     </option>
                                   ))}
                                 </select>
@@ -2613,11 +2572,11 @@ export default function ContactPage() {
                           </div>
                         </div>
 
-                        {/* Specific Palletization, Sea-Worthy Packaging or Test Certificate Requirements */}
+                        {/* Description / Additional Information */}
                         <div className="flex flex-col gap-2">
                           <FieldLabel
                             htmlFor="exp-packaging-notes"
-                            label="Specific Palletization, Sea-Worthy Packaging or Test Certificate Requirements"
+                            label="Description / Additional Information"
                           />
                           <textarea
                             id="exp-packaging-notes"

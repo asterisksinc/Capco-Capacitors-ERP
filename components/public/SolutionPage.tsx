@@ -39,7 +39,7 @@ function Hero({ industrial }: { industrial: boolean }) {
       : "Co-engineered capacitor solutions, vertically integrated manufacturing, and dedicated support for India's leading equipment manufacturers."}</p>
     <div className={styles.heroContent}>
       <div className={styles.heroEyebrows}>
-        <Eyebrow>{industrial ? "REDUCE ENERGY COSTS" : "5,000+ AUTHORISED DEALERS"}</Eyebrow>
+        <Eyebrow>{industrial ? "REDUCE ENERGY COSTS" : "1,000+ AUTHORISED DEALERS"}</Eyebrow>
         <Eyebrow>{industrial ? "IMPROVE POWER QUALITY" : "20+ STATES COVERED"}</Eyebrow>
       </div>
       <div className={styles.heroRule} />
@@ -240,7 +240,7 @@ function SolutionFooter({ industrial }: { industrial: boolean }) {
   return <>
     <section id="contact" className={styles.contactCta}>
       <div className={styles.ctaRings} aria-hidden="true"><span /><span /><span /><div style={background("527c0.svg")} /><div style={background("9c1db.svg")} /></div>
-      <div className={styles.ctaContent}><h2>{industrial ? "Join 5,000+ Successful CAPCO Dealers" : "Ready to Partner?"}</h2>
+      <div className={styles.ctaContent}><h2>{industrial ? "Join 1,000+ Successful CAPCO Dealers" : "Ready to Partner?"}</h2>
         <p>{industrial ? "Whether you're a regional distributor or a specialized industrial supplier, CAPCO gives you the range, margins, marketing support, and trusted supply to grow your business profitably." : "Whether you need a single custom capacitor or a complete supply chain partnership, our OEM team is ready to support your requirements with technical expertise, competitive pricing, and reliable delivery."}</p>
         <Button href={enquiry(industrial ? "Apply for Dealership" : "Request OEM Pricing")} shape="ad979.svg" icon="24503.svg">{industrial ? "Apply for Dealership" : "Request OEM Pricing"}</Button>
       </div>

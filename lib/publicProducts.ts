@@ -74,7 +74,7 @@ export const publicProducts: PublicProduct[] = [
     title: "Lighting Capacitor",
     author: "CAPCO Team",
     image: "/figma/products/cards/lighting-luminaire-capacitor.jpg",
-    summary: "Dry-type lighting capacitors (1–45 MFD) with inbuilt discharge resistors, engineered for long-life operation and heat resistance in municipal and industrial lighting applications.",
+    summary: "Dry-type lighting capacitors (1–45 MFD) with inbuilt discharge resistors, engineered for long-life operation and heat resistance in industrial lighting applications.",
   },
   {
     slug: "uv-lamp-capacitor",

@@ -209,22 +209,22 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
                 {copy?.drawing ? "Technical Drawing" : "Product"}
               </h2>
               {copy?.drawing ? (
-                <div className="relative mx-auto mt-10 aspect-[16/9] w-full max-w-[759px] lg:mt-6">
+                <div className="relative mx-auto mt-6 aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-[16px] bg-[#F4F4F4]">
                   <Image
                     src={copy.drawing}
                     alt={`${product.title}: exploded technical drawing`}
                     fill
-                    sizes="(min-width: 1024px) 759px, 92vw"
+                    sizes="(min-width: 1024px) 420px, 92vw"
                     className="object-contain"
                   />
                 </div>
               ) : (
-                <div className="relative mx-auto mt-6 aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-[16px] bg-[#F4F4F4]">
+                <div className="relative mx-auto mt-6 aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-[16px] bg-[#F4F4F4]">
                   <Image
                     src={product.image}
                     alt={product.title}
                     fill
-                    sizes="(min-width: 1024px) 560px, 92vw"
+                    sizes="(min-width: 1024px) 420px, 92vw"
                     className="object-contain"
                   />
                 </div>

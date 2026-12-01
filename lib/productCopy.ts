@@ -123,7 +123,7 @@ export const productCopy: Record<string, ProductCopy> = {
   "motor-run-capacitor": {
     heroTag: "Heavy-Duty Motor Support",
     heroTitle: "Motor Run Capacitor",
-    logoTagline: "Powering HVAC Systems, Submersible Pumps & Industrial Motors Across 15+ Countries",
+    logoTagline: "Powering HVAC Systems, Submersible Pumps & Industrial Motors Across 9+ Countries",
     infoTag: "Continuous-Duty Capacitance Stability",
     description: "Dry-type motor run capacitors (0.5–432 MFD) engineered for sustained torque, energy efficiency, and extended motor lifespan in demanding AC applications.",
     includedTag: "Built for Industrial Endurance",
@@ -314,7 +314,7 @@ export const productCopy: Record<string, ProductCopy> = {
     heroTitle: "Lighting Capacitor",
     logoTagline: "Powering Street Lights, Industrial Luminaires & Commercial Lighting Systems Across India",
     infoTag: "Reliable Power Factor Correction",
-    description: "Dry-type lighting capacitors (1–45 MFD) with inbuilt discharge resistors, engineered for long-life operation and heat resistance in municipal and industrial lighting applications.",
+    description: "Dry-type lighting capacitors (1–45 MFD) with inbuilt discharge resistors, engineered for long-life operation and heat resistance in industrial lighting applications.",
     includedTag: "Built for 24/7 Operation",
     includedItems: ["Inbuilt Discharge Resistor (Safety)", "Heat & Humidity Resistant", "230–250V AC Voltage Rating", "Long-Life Metallized Film", "Custom MFD for Luminaire Specs"],
     specs: [

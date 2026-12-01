@@ -44,7 +44,7 @@ const dealerAdvantages = [
     label: "STEP 04",
     title: "Pan-India Dealer Network",
     dial: "/figma/solutions/db991.svg",
-    body: "Join 5000+ authorized dealers across 20+ states with protected territories and no channel conflict.",
+    body: "Join 1,000+ authorized dealers across 20+ states with protected territories and no channel conflict.",
   },
 ] as const;
 
@@ -145,7 +145,7 @@ export function DealershipSolutionView() {
         imageAlt="CAPCO dealer partnership handshake outside the CAPCO Capacitors plant"
         overlay
         description={<>Join India&apos;s most trusted capacitor dealer network: competitive margins, co-branded marketing support, and 30+ years of brand equity behind every sale.</>}
-        tags={["5,000+ Authorised Dealers", "20+ States Covered"]}
+        tags={["1,000+ Authorised Dealers", "20+ States Covered"]}
         title={["Grow Your Business", "with Capco Capacitors"]}
         primary={{ label: "Apply for Dealership", href: "/contact?category=dealership#enquiry-form" }}
         secondary={{ label: "View Dealership", href: "/catalogs/capco-product-catalog.pdf", download: "CAPCO-Dealership-Solutions.pdf" }}

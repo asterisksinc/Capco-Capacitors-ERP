@@ -1,10 +1,10 @@
 const CERTIFICATION_STATS = [
   ["IS:2993 / IS:13340", "BIS Certified"],
+  ["ISI: 2993-1", "BIS Certified"],
+  ["ISI: 2993-2", "BIS Certified"],
   ["ISO 9001:2008", "TUV/5GS Audited"],
-  ["IEC 60252-1", "EU Directives"],
-  ["IEC 60831-1/2", "Self-Healing Dry"],
-  ["5,000+ Dealers", "Pan-India Stock"],
-  ["15+ Nations", "Direct Exporter"],
+  ["1,000+ Dealers", "Pan-India Stock"],
+  ["9+ Nations", "Direct Exporter"],
   ["32+ Years", "Est. 1994"],
 ] as const;
 
