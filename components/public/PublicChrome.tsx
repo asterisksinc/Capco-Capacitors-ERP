@@ -94,6 +94,9 @@ export function PublicNav({
               <Link href="/gallery?filter=certifications" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
                 Certifications
               </Link>
+              <Link href="/careers" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
+                Careers
+              </Link>
             </div>
           </div>
 
@@ -232,8 +235,18 @@ export function PublicNav({
               <Link href="/regions/egypt" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
                 Egypt
               </Link>
+              <Link href="/regions/global" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
+                Global
+              </Link>
             </div>
           </div>
+
+          <Link
+            href="/careers"
+            className={`whitespace-nowrap transition hover:text-[#58C7E8] ${pathname.startsWith("/careers") ? activeClass : ""}`}
+          >
+            Careers
+          </Link>
         </nav>
 
         <div className="hidden shrink-0 items-center justify-self-end gap-2 lg:flex xl:gap-3.5">
@@ -279,11 +292,11 @@ export function PublicNav({
             Home
           </Link>
           {([
-            ["Company", [["About", "/about"], ["Gallery", "/gallery"], ["Certifications", "/gallery?filter=certifications"]]],
+            ["Company", [["About", "/about"], ["Gallery", "/gallery"], ["Certifications", "/gallery?filter=certifications"], ["Careers", "/careers"]]],
             ["Solutions", [["OEMs", "/solutions/oem"], ["Dealerships", "/solutions/dealership"], ["Industrial Enquiry", "/solutions/industrial-enquiry"]]],
             ["Products", [["All Products", "/products"]]],
             ["Recognition", [["Awards & Achievements", "/gallery?filter=awards"], ["Case Studies", "/case-studies"]]],
-            ["Global Footprint", [["UAE", "/regions/uae"], ["USA", "/regions/usa"], ["Sri Lanka", "/regions/sri-lanka"], ["Bangladesh", "/regions/bangladesh"], ["Turkey", "/regions/turkey"], ["African Continent", "/regions/africa"], ["Egypt", "/regions/egypt"]]],
+            ["Global Footprint", [["UAE", "/regions/uae"], ["USA", "/regions/usa"], ["Sri Lanka", "/regions/sri-lanka"], ["Bangladesh", "/regions/bangladesh"], ["Turkey", "/regions/turkey"], ["African Continent", "/regions/africa"], ["Egypt", "/regions/egypt"], ["Global", "/regions/global"]]],
           ] as const).map(([group, links]) => (
             <div key={group} className="border-b border-black/10 py-3">
               <p className="type-caption font-medium uppercase tracking-[0.08em] text-[#8A8A8A]">{group}</p>
@@ -298,6 +311,9 @@ export function PublicNav({
               </div>
             </div>
           ))}
+          <Link href="/careers" onClick={() => setMobileOpen(false)} className="block border-b border-black/10 py-3 text-base">
+            Careers
+          </Link>
         </nav>
       )}
     </header>

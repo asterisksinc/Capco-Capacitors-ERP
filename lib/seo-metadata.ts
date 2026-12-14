@@ -179,6 +179,13 @@ export const seoMetadata = {
     "description": "CAPCO supplies capacitors to African OEMs, distributors and industrial buyers, with export documentation and regional compliance support.",
     "indexation": "Conditional / Noindex until verified"
   },
+  "/careers/": {
+    "page": "Careers",
+    "title": "Careers at CAPCO | Build What Keeps the World Moving",
+    "keywords": ["CAPCO careers", "capacitor manufacturing jobs", "engineering jobs Hyderabad"],
+    "description": "Explore engineering, operations and sales careers at CAPCO Capacitors and send your application to the team.",
+    "indexation": "Index"
+  },
   "/corporate-social-responsibility/": {
     "page": "Corporate Social Responsibility",
     "title": "Corporate Social Responsibility | CAPCO Capacitors",

@@ -34,6 +34,7 @@ const linkGroups = [
     links: [
       ["Home", "/"], ["About", "/about"], ["Gallery", "/gallery"],
       ["Awards & Achievements", "/gallery?filter=awards"],
+      ["Careers", "/careers"],
       ["Contact", "/contact"],
     ],
   },
@@ -50,7 +51,7 @@ const linkGroups = [
     links: [
       ["UAE", "/regions/uae"], ["USA", "/regions/usa"], ["Sri Lanka", "/regions/sri-lanka"],
       ["Bangladesh", "/regions/bangladesh"], ["Turkey", "/regions/turkey"],
-      ["African Continent", "/regions/africa"], ["Egypt", "/regions/egypt"],
+      ["African Continent", "/regions/africa"], ["Egypt", "/regions/egypt"], ["Global", "/regions/global"],
     ],
   },
   {

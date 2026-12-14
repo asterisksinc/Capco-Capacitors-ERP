@@ -16,6 +16,7 @@ const regions = {
   bangladesh: { title: "Bangladesh OEM Solutions", countries: "South Asia export market", cities: "Dhaka, Chittagong", products: "Motor Start Capacitors, Fan Capacitors", standards: "BSTI, CE", ports: "Chittagong port", freight: "3–7 days sea freight from Chennai" },
   turkey: { title: "Turkey OEM Solutions", countries: "Middle East export market", cities: "Istanbul", products: "Lighting Capacitors, Motor Run Capacitors", standards: "TSE, CE", ports: "Istanbul ports", freight: "7–14 days sea freight from Chennai" },
   egypt: { title: "Egypt OEM Solutions", countries: "Middle East export market", cities: "Cairo", products: "PFC Capacitors, Motor Run Capacitors", standards: "EOS, CE", ports: "Alexandria port", freight: "7–14 days sea freight from Chennai" },
+  global: { title: "Global Export Solutions", countries: "International OEM and distributor supply from India", cities: "UAE, USA, Sri Lanka, Bangladesh, Turkey, Africa and Egypt", products: "Motor Run, PFC, Lighting and Custom Capacitors", standards: "BIS, CE and market-specific documentation", ports: "Chennai and major Indian ports", freight: "Export documentation and logistics support coordinated for each destination" },
 } as const;
 
 export function generateStaticParams() { return Object.keys(regions).map((slug) => ({ slug })); }
