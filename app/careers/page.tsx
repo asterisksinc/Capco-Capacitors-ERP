@@ -1,5 +1,7 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
+
 import { ArrowDown, ArrowRight, Check, Upload } from "lucide-react";
 import { FormEvent, useState } from "react";
 import Link from "next/link";
@@ -39,6 +41,19 @@ export default function CareersPage() {
     <main className="bg-[#f4f4f1] text-[#020202]">
       <section className="relative overflow-hidden bg-[#0b1722] text-white">
         <PublicNav variant="overlay" logoSrc="/figma/solutions/capco-logo-white.png" />
+        <div
+          className="pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        >
+          <img
+            decoding="auto"
+            width="2400"
+            height="1350"
+            src="https://framerusercontent.com/images/3rEgq5DnTERESBVlExYnBFpMs.webp?width=2400&height=1350"
+            alt=""
+            className="block h-full w-full object-cover object-center"
+          />
+        </div>
         <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
           <div className="absolute inset-0 bg-[linear-gradient(rgba(88,199,232,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(88,199,232,.12)_1px,transparent_1px)] bg-[size:72px_72px]" />
           <div className="absolute -right-32 top-24 h-[560px] w-[560px] rounded-full border border-[#58c7e8]/30" />
@@ -56,8 +71,6 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
-
-      <section className="px-6 py-20 lg:px-[60px] lg:py-[120px]"><div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[.75fr_1.25fr] lg:gap-24"><div><p className="text-[12px] font-semibold uppercase tracking-[.12em] text-[#58c7e8]">Why CAPCO</p><h2 className="type-h2 mt-5 max-w-[520px] font-normal">Bring your full voltage.</h2></div><div className="grid gap-10 border-t border-[#c9c9c5] pt-8 sm:grid-cols-3"><div><strong className="text-4xl font-normal tracking-[-.05em]">30+</strong><p className="mt-3 text-sm text-[#595959]">years of making things that work</p></div><div><strong className="text-4xl font-normal tracking-[-.05em]">1L+</strong><p className="mt-3 text-sm text-[#595959]">square feet of manufacturing</p></div><div><strong className="text-4xl font-normal tracking-[-.05em]">9+</strong><p className="mt-3 text-sm text-[#595959]">countries served from India</p></div><p className="type-lead text-[#595959] sm:col-span-3">At CAPCO, you will work close to the product, close to the customer and close to the people who make both possible. We value ownership, clear thinking and the satisfaction of getting the details right.</p></div></div></section>
 
       <section id="open-positions" className="bg-white px-6 py-20 lg:px-[60px] lg:py-[110px]"><div className="mx-auto max-w-[1440px]"><div className="flex flex-col justify-between gap-6 border-b border-[#d8d8d4] pb-8 lg:flex-row lg:items-end"><div><p className="text-[12px] font-semibold uppercase tracking-[.12em] text-[#58c7e8]">Open positions</p><h2 className="type-h2 mt-5 font-normal">Find your next build.</h2></div><p className="max-w-[420px] text-sm leading-7 text-[#595959]">If you do not see the right role today, send us your profile. We are always interested in people who make complex things simpler.</p></div><div className="divide-y divide-[#d8d8d4]">{positions.map((position) => <button key={position.title} type="button" onClick={() => { setSelectedPosition(position.title); document.getElementById("application-form")?.scrollIntoView({ behavior: "smooth" }); }} className="group grid w-full gap-5 py-8 text-left transition hover:bg-[#f4f4f1] lg:grid-cols-[.5fr_1.2fr_1fr_auto] lg:items-center lg:px-5"><span className="text-[12px] uppercase tracking-[.1em] text-[#8a8a8a]">{position.team}</span><span className="text-[23px] tracking-[-.03em]">{position.title}</span><span className="text-sm text-[#595959]">{position.location}<br /><span className="hidden pt-2 text-xs leading-5 lg:inline-block">{position.detail}</span></span><ArrowRight className="text-[#58c7e8] transition group-hover:translate-x-1" /></button>)}</div></div></section>
 

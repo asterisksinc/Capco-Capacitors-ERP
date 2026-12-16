@@ -972,3 +972,11 @@ export const countryPages: Record<string, CountryPageCopy> = {
     },
   },
 };
+
+// Global intentionally starts as the UAE page structure so its copy and imagery
+// can be replaced independently when the global-market content is approved.
+countryPages.global = {
+  ...countryPages.uae,
+  slug: "global",
+  country: "Global",
+};

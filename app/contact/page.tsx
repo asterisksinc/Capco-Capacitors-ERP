@@ -648,6 +648,19 @@ export default function ContactPage() {
             <h1 className="type-display max-w-[1458px] font-normal text-[#020202]">
               Engineering Support, Dealership Onboarding &amp; Global Supply
             </h1>
+            <div className="grid w-full gap-7 border-t border-[#E4E4E4]/50 pt-8 md:grid-cols-2 xl:grid-cols-4 xl:gap-8">
+              {([
+                ["general-enquiry", "General / Visitor Enquiry", "Catalog requests & tech queries", "general"],
+                ["dealership-application", "Dealership Application", "Authorized channel onboarding", "dealership"],
+                ["oem-solutions", "OEM Solutions & Engineering", "Custom capacitance & CAD designs", "oem"],
+                ["global-export", "Global Footprint & Export", "Incoterms, CIF quotes & regional certs", "export"],
+              ] as const).map(([id, title, description, category]) => (
+                <button key={id} type="button" onClick={() => selectCategory(category)} aria-expanded={activeTab === category} className="group flex cursor-pointer flex-col items-start gap-2 text-left">
+                  <span className={`text-[22px] font-medium leading-[1.2] underline underline-offset-[5px] transition sm:text-[26px] lg:text-[28px] ${activeTab === category ? "text-[#58C7E8] decoration-[#58C7E8]" : "text-[#020202] decoration-[#020202] group-hover:text-[#58C7E8] group-hover:decoration-[#58C7E8]"}`}>{title}</span>
+                  <span className="text-[16px] font-normal leading-[1.4] text-[#595959] sm:text-[18px]">{description}</span>
+                </button>
+              ))}
+            </div>
           </div>
           <div className="mt-10 h-px w-full bg-[#E4E4E4]/50 lg:mt-[78px]" />
         </div>
@@ -666,7 +679,7 @@ export default function ContactPage() {
               type="button"
               onClick={() => selectCategory("general")}
               aria-expanded={activeTab === "general"}
-              className="group flex cursor-pointer flex-col items-start gap-2 text-left xl:w-[321px] xl:shrink-0"
+              className="hidden"
             >
               <span
                 className={`text-[22px] font-medium leading-[1.2] underline underline-offset-[5px] transition sm:text-[26px] lg:text-[28px] ${
@@ -1056,7 +1069,7 @@ export default function ContactPage() {
               type="button"
               onClick={() => selectCategory("dealership")}
               aria-expanded={activeTab === "dealership"}
-              className="group flex cursor-pointer flex-col items-start gap-2 text-left xl:w-[321px] xl:shrink-0"
+              className="hidden"
             >
               <span
                 className={`text-[22px] font-medium leading-[1.2] underline underline-offset-[5px] transition sm:text-[26px] lg:text-[28px] ${
@@ -1643,7 +1656,7 @@ export default function ContactPage() {
               type="button"
               onClick={() => selectCategory("oem")}
               aria-expanded={activeTab === "oem"}
-              className="group flex cursor-pointer flex-col items-start gap-2 text-left xl:w-[382px] xl:shrink-0"
+              className="hidden"
             >
               <span
                 className={`text-[22px] font-medium leading-[1.2] underline underline-offset-[5px] transition sm:text-[26px] lg:text-[28px] xl:whitespace-nowrap ${
@@ -2216,7 +2229,7 @@ export default function ContactPage() {
               type="button"
               onClick={() => selectCategory("export")}
               aria-expanded={activeTab === "export"}
-              className="group flex cursor-pointer flex-col items-start gap-2 text-left xl:w-[346px] xl:shrink-0"
+              className="hidden"
             >
               <span
                 className={`text-[22px] font-medium leading-[1.2] underline underline-offset-[5px] transition sm:text-[26px] lg:text-[28px] xl:whitespace-nowrap ${

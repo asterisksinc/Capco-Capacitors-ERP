@@ -214,6 +214,9 @@ export function PublicNav({
               <ChevronDown size={15} className="transition-transform duration-200 group-hover:rotate-180" />
             </Link>
             <div className="invisible absolute left-0 top-full z-40 min-w-[220px] border border-[#E4E4E4] bg-white p-2 text-[#020202] opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <Link href="/regions/global" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
+                Global
+              </Link>
               <Link href="/regions/uae" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
                 UAE
               </Link>
@@ -234,9 +237,6 @@ export function PublicNav({
               </Link>
               <Link href="/regions/egypt" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
                 Egypt
-              </Link>
-              <Link href="/regions/global" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
-                Global
               </Link>
             </div>
           </div>
@@ -296,7 +296,7 @@ export function PublicNav({
             ["Solutions", [["OEMs", "/solutions/oem"], ["Dealerships", "/solutions/dealership"], ["Industrial Enquiry", "/solutions/industrial-enquiry"]]],
             ["Products", [["All Products", "/products"]]],
             ["Recognition", [["Awards & Achievements", "/gallery?filter=awards"], ["Case Studies", "/case-studies"]]],
-            ["Global Footprint", [["UAE", "/regions/uae"], ["USA", "/regions/usa"], ["Sri Lanka", "/regions/sri-lanka"], ["Bangladesh", "/regions/bangladesh"], ["Turkey", "/regions/turkey"], ["African Continent", "/regions/africa"], ["Egypt", "/regions/egypt"], ["Global", "/regions/global"]]],
+            ["Global Footprint", [["Global", "/regions/global"], ["UAE", "/regions/uae"], ["USA", "/regions/usa"], ["Sri Lanka", "/regions/sri-lanka"], ["Bangladesh", "/regions/bangladesh"], ["Turkey", "/regions/turkey"], ["African Continent", "/regions/africa"], ["Egypt", "/regions/egypt"]]],
           ] as const).map(([group, links]) => (
             <div key={group} className="border-b border-black/10 py-3">
               <p className="type-caption font-medium uppercase tracking-[0.08em] text-[#8A8A8A]">{group}</p>

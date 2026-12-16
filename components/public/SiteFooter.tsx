@@ -49,9 +49,9 @@ const linkGroups = [
   {
     title: "Global Footprint",
     links: [
-      ["UAE", "/regions/uae"], ["USA", "/regions/usa"], ["Sri Lanka", "/regions/sri-lanka"],
+      ["Global", "/regions/global"], ["UAE", "/regions/uae"], ["USA", "/regions/usa"], ["Sri Lanka", "/regions/sri-lanka"],
       ["Bangladesh", "/regions/bangladesh"], ["Turkey", "/regions/turkey"],
-      ["African Continent", "/regions/africa"], ["Egypt", "/regions/egypt"], ["Global", "/regions/global"],
+      ["African Continent", "/regions/africa"], ["Egypt", "/regions/egypt"],
     ],
   },
   {

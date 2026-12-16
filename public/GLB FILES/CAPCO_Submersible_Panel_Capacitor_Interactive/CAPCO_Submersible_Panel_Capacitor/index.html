@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>CAPCO | Submersible Panel Capacitor</title>
+<style>
+  :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #fff; }
+  #viewer { position: relative; width: 100%; height: 100%; min-height: 360px; background: #fff; overflow: hidden; }
+  #stage { position: absolute; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .heading { position: absolute; z-index: 2; top: max(18px, env(safe-area-inset-top)); left: max(20px, env(safe-area-inset-left)); pointer-events: none; }
+  .eyebrow { color: #0056a6; font-size: 10px; font-weight: 800; letter-spacing: .19em; }
+  h1 { margin: 6px 0 4px; color: #151b22; font-size: clamp(17px, 2vw, 22px); line-height: 1.15; font-weight: 700; }
+  .hint { color: #727b84; font-size: 12px; }
+  .pill { position: absolute; top: max(18px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right)); z-index: 2; padding: 9px 13px; border: 1px solid #e8ebee; border-radius: 999px; background: rgba(255,255,255,.92); color: #3d4852; font-size: 10px; letter-spacing: .04em; }
+  .controls { position: absolute; z-index: 3; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 9px; align-items: center; }
+  button { border: 1px solid #e0e5e9; border-radius: 999px; padding: 11px 16px; background: #fff; color: #25313b; font: 600 12px inherit; font-size: 12px; cursor: pointer; box-shadow: 0 2px 12px rgba(20,35,50,.06); }
+  button.primary { color: #fff; background: #0056a6; border-color: #0056a6; }
+  button:focus-visible { outline: 3px solid #91c7ff; outline-offset: 3px; }
+  #status { position: absolute; z-index: 4; top: 50%; left: 50%; transform: translate(-50%,-50%); max-width: min(440px, 86vw); text-align: center; color: #65717c; font-size: 13px; line-height: 1.5; }
+  #status.error { color: #b42318; }
+  .foot { position: absolute; left: 20px; bottom: 25px; color: #98a0a8; font-size: 10px; pointer-events: none; }
+  @media (max-width: 600px) { .heading { left: 15px; top: 15px; } .pill { right: 14px; top: 15px; } .hint { max-width: 210px; line-height: 1.45; } .controls { bottom: max(14px, env(safe-area-inset-bottom)); width: max-content; max-width: 94%; } button { padding: 10px 13px; } .foot { display: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="viewer" aria-label="Interactive 3D product viewer">
+  <div id="stage"></div>
+  <header class="heading">
+    <div class="eyebrow">CAPCO 3D LAB</div>
+    <h1>Submersible Panel Capacitor</h1>
+    <div class="hint">Drag to inspect · Scroll or pinch to zoom</div>
+  </header>
+  <div class="pill">INTERACTIVE 360° PRODUCT VIEW</div>
+  <div id="status" role="status" aria-live="polite">Loading CAPCO 3D product…</div>
+  <div class="controls">
+    <button class="primary" id="reset" type="button">↺ Reset view</button>
+    <button id="auto" type="button" aria-pressed="true">Auto-rotate: On</button>
+  </div>
+  <div class="foot">CAPCO · Product visualization · White studio presentation</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const stage = document.getElementById('stage');
+const status = document.getElementById('status');
+const resetButton = document.getElementById('reset');
+const autoButton = document.getElementById('auto');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xffffff);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.setClearColor(0xffffff, 1);
+renderer.domElement.setAttribute('aria-label', 'Drag to rotate the capacitor. Use the wheel or pinch to zoom.');
+stage.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe4e9, 2.0));
+const key = new THREE.DirectionalLight(0xffffff, 3.0); key.position.set(-4, 7, 6); scene.add(key);
+const fill = new THREE.DirectionalLight(0xeaf3ff, 1.5); fill.position.set(5, 2, 4); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 2.0); rim.position.set(0, 5, -6); scene.add(rim);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.075;
+controls.enablePan = false;
+controls.enableZoom = true;
+controls.rotateSpeed = 0.72;
+controls.zoomSpeed = 0.85;
+controls.minPolarAngle = 0.12;
+controls.maxPolarAngle = Math.PI - 0.12;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.8;
+
+let model = null;
+let autoEnabled = true;
+let autoBlend = 1;
+let resumeAt = 0;
+let lastFrame = performance.now();
+const clock = new THREE.Clock();
+
+// User interaction immediately suppresses idle rotation; OrbitControls follows drag/touch.
+controls.addEventListener('start', () => {
+  autoBlend = 0;
+  resumeAt = 0;
+});
+controls.addEventListener('end', () => {
+  if (autoEnabled) resumeAt = performance.now() + 1100;
+});
+
+new GLTFLoader().load(
+  './CAPCO_Submersible_Panel_Capacitor_Refined.glb',
+  (gltf) => {
+    model = gltf.scene;
+    scene.add(model);
+    const bounds = new THREE.Box3().setFromObject(model);
+    const size = bounds.getSize(new THREE.Vector3());
+    const center = bounds.getCenter(new THREE.Vector3());
+    model.position.sub(center);
+    const maxDim = Math.max(size.x, size.y, size.z);
+    const radius = Math.max(maxDim * 0.5, 0.01);
+    const distance = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.18;
+    camera.position.set(distance * 0.72, distance * 0.34, distance * 1.65);
+    camera.near = Math.max(radius / 100, 0.001);
+    camera.far = radius * 100;
+    camera.updateProjectionMatrix();
+    controls.target.set(0, 0, 0);
+    controls.minDistance = radius * 1.35;
+    controls.maxDistance = radius * 6.5;
+    controls.update();
+    status.style.display = 'none';
+    resetButton.disabled = false;
+  },
+  (event) => {
+    if (event.total) status.textContent = `Loading CAPCO 3D product… ${Math.round(event.loaded / event.total * 100)}%`;
+  },
+  (error) => {
+    console.error('GLB load failed:', error);
+    status.textContent = 'Could not load the 3D model. Keep the HTML and GLB files together and run this folder through a local HTTP server.';
+    status.classList.add('error');
+  }
+);
+
+resetButton.addEventListener('click', () => {
+  controls.reset();
+  if (autoEnabled) { autoBlend = 0; resumeAt = performance.now() + 500; }
+});
+autoButton.addEventListener('click', () => {
+  autoEnabled = !autoEnabled;
+  controls.autoRotate = autoEnabled;
+  if (!autoEnabled) { autoBlend = 0; resumeAt = 0; }
+  else { autoBlend = 0; resumeAt = performance.now() + 400; }
+  autoButton.textContent = `Auto-rotate: ${autoEnabled ? 'On' : 'Off'}`;
+  autoButton.setAttribute('aria-pressed', String(autoEnabled));
+});
+
+const resize = () => {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h) return;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+};
+const resizeObserver = new ResizeObserver(resize);
+resizeObserver.observe(stage);
+resize();
+
+let visible = true;
+const visibilityObserver = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? true; });
+visibilityObserver.observe(document.getElementById('viewer'));
+
+autoButton.textContent = 'Auto-rotate: On';
+autoButton.setAttribute('aria-pressed', 'true');
+function animate(now) {
+  requestAnimationFrame(animate);
+  if (!visible) { lastFrame = now; return; }
+  const dt = Math.min((now - lastFrame) / 1000, 0.05);
+  lastFrame = now;
+  if (autoEnabled && resumeAt && now >= resumeAt) resumeAt = 0;
+  const shouldRotate = autoEnabled && !resumeAt;
+  const targetBlend = shouldRotate ? 1 : 0;
+  autoBlend = THREE.MathUtils.damp(autoBlend, targetBlend, 2.4, dt);
+  controls.autoRotate = autoEnabled && autoBlend > 0.015;
+  controls.autoRotateSpeed = 0.8 * autoBlend;
+  controls.update();
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+
+window.addEventListener('pagehide', () => {
+  resizeObserver.disconnect(); visibilityObserver.disconnect(); controls.dispose(); renderer.dispose();
+});
+</script>
+</body>
+</html>

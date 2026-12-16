@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPCO | UV Lamp Capacitor — 3D Product View</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin:0; width:100%; height:100%; background:#fff; font-family:Inter,Arial,sans-serif; color:#17202a; }
+.viewer { position:relative; width:100%; height:100%; min-height:540px; background:radial-gradient(ellipse at 50% 44%, #fff 0%, #fff 62%, #f7f8fa 100%); overflow:hidden; }
+model-viewer { width:100%; height:100%; background:transparent; --poster-color:transparent; --progress-bar-color:#155da8; --progress-bar-height:2px; outline:none; }
+.header { position:absolute; top:22px; left:26px; z-index:2; pointer-events:none; }
+.eyebrow { font-size:10px; font-weight:800; letter-spacing:.18em; color:#1260a8; text-transform:uppercase; }
+h1 { margin:7px 0 0; font-size:18px; line-height:1.2; font-weight:700; }
+.hint { margin-top:6px; color:#697582; font-size:12px; }
+.pill { position:absolute; top:22px; right:24px; border:1px solid #e5e8eb; border-radius:999px; background:rgba(255,255,255,.88); padding:9px 13px; font-size:10px; letter-spacing:.06em; color:#56616b; z-index:2; }
+.controls { position:absolute; bottom:22px; left:50%; transform:translateX(-50%); display:flex; gap:9px; z-index:2; }
+button { border:1px solid #e2e6ea; border-radius:999px; background:#fff; color:#263440; padding:10px 15px; font-size:11px; font-weight:650; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,.04); }
+button.primary { background:#075da8; color:white; border-color:#075da8; }
+button:focus-visible { outline:2px solid #0a69b4; outline-offset:3px; }
+.footer { position:absolute; bottom:25px; left:24px; color:#929ba3; font-size:10px; z-index:2; }
+@media(max-width:600px) { .header{top:16px;left:16px} .pill{top:16px;right:14px} .footer{display:none} .controls{bottom:14px} }
+</style>
+</head>
+<body>
+<div class="viewer">
+  <div class="header"><div class="eyebrow">CAPCO 3D LAB</div><h1>UV Lamp Capacitor</h1><div class="hint">Drag to rotate · Scroll or pinch to zoom</div></div>
+  <div class="pill">360° PRODUCT VIEW</div>
+  <model-viewer id="product" src="./CAPCO_UV_Lamp_Capacitor.glb"
+    camera-controls auto-rotate auto-rotate-delay="900" rotation-per-second="10deg"
+    interpolation-decay="170" interaction-prompt="none"
+    environment-image="neutral" exposure="1.05" shadow-intensity="0.45"
+    shadow-softness="0.9" camera-orbit="28deg 72deg 0.58m"
+    min-camera-orbit="auto 10deg 0.34m" max-camera-orbit="auto 170deg 0.95m"
+    field-of-view="30deg" touch-action="pan-y" ar>
+    <div slot="progress-bar"></div>
+  </model-viewer>
+  <div class="footer">Reconstructed from supplied product photograph · proportions are approximate</div>
+  <div class="controls">
+    <button class="primary" id="reset">↻ Reset view</button>
+    <button id="rotate">Auto-rotate: On</button>
+  </div>
+</div>
+<script>
+const viewer=document.querySelector('#product');
+document.querySelector('#reset').addEventListener('click',()=>{viewer.cameraOrbit='28deg 72deg 0.58m';viewer.fieldOfView='30deg';viewer.jumpCameraToGoal();});
+const toggle=document.querySelector('#rotate');
+toggle.addEventListener('click',()=>{viewer.autoRotate=!viewer.autoRotate;toggle.textContent='Auto-rotate: '+(viewer.autoRotate?'On':'Off');});
+viewer.addEventListener('load',()=>{viewer.autoRotate=true;});
+</script>
+</body>
+</html>

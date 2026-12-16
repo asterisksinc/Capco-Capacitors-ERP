@@ -12,6 +12,19 @@ import { SiteFooter } from "@/components/public/SiteFooter";
 import { type PublicProduct, publicProducts, productHref } from "@/lib/publicProducts";
 import { productCopy, productSpecs } from "@/lib/productCopy";
 import { exportMarkets, WhereWeOperateSection } from "@/components/public/WhereWeOperateSection";
+import { ProductModelViewer } from "@/components/public/ProductModelViewer";
+
+const productModels: Record<string, string> = {
+  "fan-capacitor": "/GLB%20FILES/GIB%20FILES%20ONLY/CAPCO_Fan_Capacitor_Viewer.glb",
+  "motor-run-capacitor": "/GLB%20FILES/GIB%20FILES%20ONLY/CAPCO_Motor_Run_Capacitor_Enhanced_Fixed.glb",
+  "motor-start-capacitor": "/GLB%20FILES/GIB%20FILES%20ONLY/CAPCO_Motor_Start_Capacitor_Label_Rotated_180.glb",
+  "submersible-panel-capacitor": "/GLB%20FILES/GIB%20FILES%20ONLY/CAPCO_Submersible_Panel_Capacitor_Refined.glb",
+  "ac-refrigeration-washing-machine-capacitor": "/GLB%20FILES/GIB%20FILES%20ONLY/CAPCO_AC_Refrigeration_Washing_Machine_Capacitor_Interactive.glb",
+  "lighting-luminaire-capacitor": "/GLB%20FILES/GIB%20FILES%20ONLY/CAPCO_Lighting_Capacitor.glb",
+  "uv-lamp-capacitor": "/GLB%20FILES/GIB%20FILES%20ONLY/CAPCO_UV_Lamp_Capacitor.glb",
+  "pfc-cylindrical-capacitor": "/GLB%20FILES/GIB%20FILES%20ONLY/CAPCO_Cylindrical_Capacitor_25kVAR_440V.glb",
+  "pfc-box-type-capacitor": "/GLB%20FILES/GIB%20FILES%20ONLY/CAPCO_Box_Type_Capacitor_6kVAR_SHD.glb",
+};
 
 const defaultSpecs: [string, string][] = [
   ["Type", "Standard / Customised"],
@@ -128,6 +141,7 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
   const infoDescription = copy?.description ?? product.summary;
   const includedTag = copy?.includedTag ?? "Engineered for Reliability";
   const includedItems = copy?.includedItems ?? [];
+  const modelSrc = productModels[product.slug];
 
   return (
     <main className="min-h-screen overflow-x-clip bg-white text-[#020202]">
@@ -204,22 +218,13 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
 
             {/* Top-Right Cell */}
             <div className="p-6 lg:min-h-[481px] lg:p-[24px]">
-              {/* Real exploded drawing when we have one (fan, motor run); otherwise the product photo */}
               <h2 className="type-h3 font-normal text-[#020202]">
-                {copy?.drawing ? "Technical Drawing" : "Product"}
+                {modelSrc ? "3D Product View" : "Product"}
               </h2>
-              {copy?.drawing ? (
-                <div className="relative mx-auto mt-6 aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-[16px] bg-[#F4F4F4]">
-                  <Image
-                    src={copy.drawing}
-                    alt={`${product.title}: exploded technical drawing`}
-                    fill
-                    sizes="(min-width: 1024px) 420px, 92vw"
-                    className="object-contain"
-                  />
-                </div>
-              ) : (
-                <div className="relative mx-auto mt-6 aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-[16px] bg-[#F4F4F4]">
+              <div className="relative mx-auto mt-6 aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-[16px] bg-[#F1F1F1]">
+                {modelSrc ? (
+                  <ProductModelViewer src={modelSrc} alt={`${product.title}: interactive 3D model`} />
+                ) : (
                   <Image
                     src={product.image}
                     alt={product.title}
@@ -227,8 +232,8 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
                     sizes="(min-width: 1024px) 420px, 92vw"
                     className="object-contain"
                   />
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
 

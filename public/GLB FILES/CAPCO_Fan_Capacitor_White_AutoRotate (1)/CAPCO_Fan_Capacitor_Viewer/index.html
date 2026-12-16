@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>CAPCO Fan Capacitor — Interactive 3D Viewer</title>
+<style>
+:root{--capco:#0056a6;--ink:#17212b;--muted:#687582;--line:#e5e9ed}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+.viewer{position:relative;width:100%;height:100%;min-height:420px;overflow:hidden;background:#fff;isolation:isolate}
+.stage{position:absolute;inset:0;background:#fff}
+canvas{display:block;width:100%;height:100%;outline:none;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.topline{position:absolute;z-index:2;top:20px;left:22px;right:22px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--capco);font-weight:800}
+.product{font-size:19px;font-weight:750;margin-top:5px;letter-spacing:-.02em}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font-size:10px;color:#45515c}
+.controls{position:absolute;z-index:3;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:9px;align-items:center;white-space:nowrap}
+.controls button{border:1px solid #dce3e9;background:#fff;color:#263746;border-radius:999px;padding:11px 16px;font-size:12px;font-weight:650;box-shadow:0 3px 14px #15283a0c;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.controls button:hover{transform:translateY(-1px);border-color:#aabaca}
+.controls button.primary{background:var(--capco);color:#fff;border-color:var(--capco)}
+button:focus-visible{outline:3px solid #8bc8ff;outline-offset:3px}
+.status{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);font-size:13px;color:var(--muted);background:#fff;padding:10px 14px;border:1px solid var(--line);border-radius:8px;text-align:center;max-width:90%}
+.status.error{color:#a42323;border-color:#efcaca}
+.footer{position:absolute;z-index:2;bottom:24px;left:20px;font-size:10px;color:#8a949d;pointer-events:none}
+@media(max-width:600px){.viewer{min-height:440px}.topline{top:14px;left:14px;right:14px}.product{font-size:17px}.hint{max-width:220px;line-height:1.45}.pill{font-size:9px;padding:7px 9px}.footer{display:none}.controls{bottom:14px;width:100%;justify-content:center}.controls button{padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){.controls button{transition:none}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="viewer" id="viewer" aria-label="Interactive 3D CAPCO fan capacitor viewer">
+  <div class="stage" id="stage"></div>
+  <div class="topline">
+    <div><div class="eyebrow">CAPCO 3D LAB</div><div class="product">Fan Capacitor</div><div class="hint">Drag to rotate · Scroll or pinch to zoom</div></div>
+    <div class="pill">360° PRODUCT VIEW</div>
+  </div>
+  <div class="status" id="status" role="status">Loading 3D product…</div>
+  <div class="controls">
+    <button class="primary" id="reset" type="button">↺ Reset view</button>
+    <button id="rotate" type="button" aria-pressed="true">Auto-rotate: On</button>
+  </div>
+  <div class="footer">CAPCO Capacitors · Estd. in 1994 · Interactive 3D product experience</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const stage = document.getElementById('stage');
+const status = document.getElementById('status');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xffffff); // Solid white viewer background
+
+const camera = new THREE.PerspectiveCamera(32, 1, 0.001, 100);
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:false, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.setClearColor(0xffffff, 1);
+stage.appendChild(renderer.domElement);
+
+// Soft studio lighting on a clean white background.
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c2cc, 2.0));
+const key = new THREE.DirectionalLight(0xffffff, 3.0); key.position.set(-4, 6, 5); scene.add(key);
+const fill = new THREE.DirectionalLight(0xe8f3ff, 1.35); fill.position.set(5, 2, -4); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 1.8); rim.position.set(0, 5, -5); scene.add(rim);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.045;       // Smooth, eased cursor/touch movement
+controls.rotateSpeed = 0.68;          // Controlled rotation sensitivity
+controls.zoomSpeed = 0.85;
+controls.enablePan = false;
+controls.enableZoom = true;
+controls.enableRotate = true;
+controls.minPolarAngle = 0.12;
+controls.maxPolarAngle = Math.PI - 0.12;
+controls.autoRotate = true;           // Starts rotating automatically
+controls.autoRotateSpeed = 0.75;      // Gentle product showcase rotation
+
+const params = new URLSearchParams(location.search);
+const modelURL = params.get('model') || new URL('./product.glb', import.meta.url).href;
+const loader = new GLTFLoader();
+let model = null;
+let autoRotateEnabled = true;
+let resumeTimer = null;
+const RESUME_DELAY_MS = 2200;
+
+function scheduleAutoRotateResume(){
+  if (!autoRotateEnabled) return;
+  clearTimeout(resumeTimer);
+  controls.autoRotate = false;
+  resumeTimer = setTimeout(() => {
+    if (autoRotateEnabled) controls.autoRotate = true;
+  }, RESUME_DELAY_MS);
+}
+
+loader.load(modelURL, (gltf) => {
+  model = gltf.scene;
+  scene.add(model);
+
+  // Center the model around its bounding-box midpoint for stable rotation.
+  const bounds = new THREE.Box3().setFromObject(model);
+  const size = bounds.getSize(new THREE.Vector3());
+  const center = bounds.getCenter(new THREE.Vector3());
+  model.position.sub(center);
+
+  const maxDimension = Math.max(size.x, size.y, size.z);
+  const distance = maxDimension * 2.65;
+  camera.position.set(distance * 0.72, distance * 0.42, distance);
+  camera.near = Math.max(maxDimension / 1000, 0.001);
+  camera.far = maxDimension * 100;
+  camera.updateProjectionMatrix();
+
+  controls.target.set(0, 0, 0);
+  controls.minDistance = maxDimension * 1.25;
+  controls.maxDistance = maxDimension * 5.5;
+  controls.update();
+  controls.saveState(); // Reset returns to the fitted product view.
+  status.remove();
+}, (event) => {
+  if (event.total > 0) status.textContent = `Loading 3D product… ${Math.round(event.loaded / event.total * 100)}%`;
+}, (error) => {
+  console.error('CAPCO GLB load failed:', modelURL, error);
+  status.textContent = 'Could not load product.glb. Keep it beside index.html and run this folder through a local web server.';
+  status.classList.add('error');
+});
+
+controls.addEventListener('start', scheduleAutoRotateResume);
+controls.addEventListener('end', scheduleAutoRotateResume);
+
+document.getElementById('rotate').addEventListener('click', () => {
+  autoRotateEnabled = !autoRotateEnabled;
+  clearTimeout(resumeTimer);
+  controls.autoRotate = autoRotateEnabled;
+  const button = document.getElementById('rotate');
+  button.textContent = `Auto-rotate: ${autoRotateEnabled ? 'On' : 'Off'}`;
+  button.setAttribute('aria-pressed', String(autoRotateEnabled));
+});
+
+document.getElementById('reset').addEventListener('click', () => {
+  clearTimeout(resumeTimer);
+  controls.reset();
+  controls.autoRotate = autoRotateEnabled;
+});
+
+function resize(){
+  const width = stage.clientWidth;
+  const height = stage.clientHeight;
+  if (!width || !height) return;
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+}
+const resizeObserver = new ResizeObserver(resize);
+resizeObserver.observe(stage);
+resize();
+
+let visible = true;
+const visibilityObserver = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; });
+visibilityObserver.observe(document.getElementById('viewer'));
+function animate(){
+  requestAnimationFrame(animate);
+  if (!visible) return;
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('pagehide', () => {
+  clearTimeout(resumeTimer);
+  resizeObserver.disconnect();
+  visibilityObserver.disconnect();
+  controls.dispose();
+  renderer.dispose();
+});
+</script>
+</body>
+</html>

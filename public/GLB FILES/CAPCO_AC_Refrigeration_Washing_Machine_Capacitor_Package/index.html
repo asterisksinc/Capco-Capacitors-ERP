@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAPCO — A.C / Refrigeration / Washing Machine Capacitor</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff;font-family:Inter,Arial,sans-serif}
+#viewer{position:relative;width:100%;height:100%;background:#fff;touch-action:none}
+canvas{display:block}
+.hud{position:absolute;z-index:2;pointer-events:none;color:#263442}
+.brand{top:18px;left:20px;font-size:11px;letter-spacing:.16em;font-weight:800;color:#0056A6}
+.name{top:37px;left:20px;font-size:14px;font-weight:700}
+.hint{top:59px;left:20px;font-size:11px;color:#687582}
+.pill{top:18px;right:20px;border:1px solid #e5e8eb;border-radius:30px;padding:8px 12px;font-size:10px;background:#fff}
+.controls{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:3}
+button{border:1px solid #dfe4e8;background:#fff;color:#1e2a35;border-radius:24px;padding:10px 15px;font-size:11px;font-weight:650;cursor:pointer;box-shadow:0 2px 10px #0000000a}
+button:hover{border-color:#0056A6;color:#0056A6}
+#status{position:absolute;inset:0;display:grid;place-items:center;color:#6c7781;font-size:12px;pointer-events:none}
+</style>
+</head>
+<body><div id="viewer">
+<div class="hud brand">CAPCO 3D LAB</div><div class="hud name">A.C / Refrigeration / Washing Machine Capacitor</div>
+<div class="hud hint">Drag to rotate · Scroll or pinch to zoom</div><div class="hud pill">360° PRODUCT VIEW</div>
+<div id="status">Loading 3D product…</div>
+<div class="controls"><button id="reset">↺ Reset view</button><button id="auto">Auto-rotate: On</button></div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const root=document.getElementById('viewer'),status=document.getElementById('status');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xffffff);
+const camera=new THREE.PerspectiveCamera(34,root.clientWidth/root.clientHeight,.1,100);
+camera.position.set(0,-4.9,.45);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(root.clientWidth,root.clientHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0xd8dde2,2.0));
+const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(-3,-4,5);scene.add(key);
+const fill=new THREE.DirectionalLight(0xffffff,1.25);fill.position.set(4,2,2);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xffffff,1.1);rim.position.set(0,4,4);scene.add(rim);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.075;controls.enablePan=false;
+controls.minDistance=2.4;controls.maxDistance=8;controls.minPolarAngle=.25;controls.maxPolarAngle=Math.PI-.25;
+controls.target.set(0,0,.15);controls.autoRotate=true;controls.autoRotateSpeed=1.0;
+let auto=true,resumeTimer=null;
+function pause(){controls.autoRotate=false;clearTimeout(resumeTimer)}
+function resume(){if(!auto)return;clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{controls.autoRotate=true},950)}
+controls.addEventListener('start',pause);controls.addEventListener('end',resume);
+new GLTFLoader().load('./CAPCO_AC_Refrigeration_Washing_Machine_Capacitor.glb',g=>{
+ const model=g.scene;scene.add(model);
+ const box=new THREE.Box3().setFromObject(model),center=box.getCenter(new THREE.Vector3());
+ model.position.sub(center);controls.target.set(0,0,0);
+ const size=box.getSize(new THREE.Vector3()).length();camera.position.set(0,-size*1.35,size*.13);camera.near=.01;camera.far=100;camera.updateProjectionMatrix();
+ status.style.display='none';
+},xhr=>{},err=>{status.textContent='Unable to load GLB. Check that the HTML and GLB are in the same folder and served over HTTP/HTTPS.';console.error(err)});
+document.getElementById('reset').onclick=()=>{controls.target.set(0,0,0);camera.position.set(0,-4.9,.45);controls.update();resume()};
+document.getElementById('auto').onclick=()=>{auto=!auto;controls.autoRotate=auto;document.getElementById('auto').textContent='Auto-rotate: '+(auto?'On':'Off');if(!auto)clearTimeout(resumeTimer)};
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+new ResizeObserver(()=>{camera.aspect=root.clientWidth/root.clientHeight;camera.updateProjectionMatrix();renderer.setSize(root.clientWidth,root.clientHeight)}).observe(root);
+</script></body></html>
