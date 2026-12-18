@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { CountryPage } from "@/components/public/CountryPage";
 import { countryPages } from "@/lib/countryPages";
+import { canonicalMetadata } from "@/lib/seo";
 
 const regions = {
   "middle-east": { title: "Middle East OEM Solutions", countries: "UAE, Egypt, Turkey", cities: "Dubai, Abu Dhabi, Cairo, Istanbul", products: "Motor Run Capacitors, PFC Capacitors, Lighting Capacitors", standards: "CE, GSO, ESMA, TSE, EOS", ports: "Jebel Ali, Alexandria, Istanbul ports", freight: "7–14 days sea freight from Chennai" },
@@ -24,9 +25,9 @@ export function generateStaticParams() { return Object.keys(regions).map((slug) 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const page = countryPages[slug];
-  if (page) return { title: `${page.hero.title.join(" ")} | CAPCO Capacitors`, description: page.hero.description };
+  if (page) return canonicalMetadata(`/regions/${slug}`, `${page.hero.title.join(" ")} | Capco Capacitors`, page.hero.description, [`capacitor supplier ${slug}`, "capacitor exporter India"]);
   const region = regions[slug as keyof typeof regions];
-  return { title: `${region?.title ?? "Global Footprint"} | CAPCO Capacitors` };
+  return canonicalMetadata(`/regions/${slug}`, `${region?.title ?? "Global Footprint"} | Capco Capacitors`, `Capco welcomes OEM, distributor and importer enquiries for capacitor supply in ${region?.countries ?? "global markets"}.`, ["capacitor exporter India", "global capacitor supplier"]);
 }
 
 export default async function RegionPage({ params }: { params: Promise<{ slug: string }> }) {

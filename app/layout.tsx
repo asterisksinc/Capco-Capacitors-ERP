@@ -10,9 +10,12 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "CAPCO Capacitors | Capacitor Manufacturer in India",
-  description: "CAPCO Capacitors manufactures BIS & CE certified motor run, PFC, lighting and custom capacitors for OEMs, dealers and industrial buyers across India.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://capco-psi.vercel.app"),
+  title: { default: "Capacitor Manufacturer in India | Capco Capacitors", template: "%s | Capco Capacitors" },
+  description: "BIS and CE certified capacitor manufacturer since 1994. MPP film, fan, motor, lighting and PFC capacitors for OEMs, dealers and global industrial buyers.",
   keywords: ["capacitor manufacturer India", "CAPCO Capacitors", "BIS certified capacitors", "PFC capacitors", "motor run capacitors"],
+  robots: { index: true, follow: true },
+  openGraph: { type: "website", siteName: "CAPCO Capacitors", title: "Capacitor Manufacturer in India | Capco Capacitors", description: "BIS and CE certified capacitors since 1994 for OEMs, dealers and global buyers." },
 };
 
 export const viewport: Viewport = {
