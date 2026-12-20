@@ -9,6 +9,8 @@ import { PhaseTimeline } from "@/components/public/PhaseTimeline";
 import { ArrowRight } from "lucide-react";
 import { PublicFaqSection, PublicNav } from "@/components/public/PublicChrome";
 import { SiteFooter } from "@/components/public/SiteFooter";
+
+const PRODUCT_CATALOG_URL = "https://drive.google.com/file/d/1fGbRi79YmpcgZUmjUKGuA0bI7KFwqQKc/view?usp=sharing";
 import { type PublicProduct, publicProducts, productHref } from "@/lib/publicProducts";
 import { productCopy, productSpecs } from "@/lib/productCopy";
 import { exportMarkets, WhereWeOperateSection } from "@/components/public/WhereWeOperateSection";
@@ -260,8 +262,7 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
               </div>
               <div className="mt-8 lg:mt-auto lg:pt-8">
                 <a
-                  href="/catalogs/capco-product-catalog.pdf"
-                  download
+                  href={PRODUCT_CATALOG_URL}
                   style={{
                     clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%)",
                   }}
@@ -458,15 +459,14 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
             {/* CTA beside the heading (top-right) */}
             <Link
               href={
-                /catalog/i.test(copy?.secondaryCta ?? "")
-                  ? "/catalogs/capco-product-catalog.pdf"
+                  /catalog/i.test(copy?.secondaryCta ?? "")
+                  ? PRODUCT_CATALOG_URL
                   : /dealer/i.test(copy?.secondaryCta ?? "")
                     ? "/solutions/dealership"
                     : /audit/i.test(copy?.secondaryCta ?? "")
                       ? "/contact?category=industrial#enquiry-form"
                       : "/contact#oem-solutions"
               }
-              download={/catalog/i.test(copy?.secondaryCta ?? "") ? "CAPCO-Product-Catalog.pdf" : undefined}
               style={{ clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%)" }}
               className="inline-flex min-h-[56px] w-[301px] max-w-full shrink-0 items-center justify-between self-start bg-white px-4 text-[14px] font-medium leading-[1.2] !text-[#121212] transition hover:-translate-y-0.5 hover:bg-[#58C7E8] lg:self-auto"
             >

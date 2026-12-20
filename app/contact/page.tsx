@@ -341,6 +341,16 @@ function FieldLabel({
   );
 }
 
+async function saveContactEnquiry(type: ActiveTab, data: Record<string, unknown>) {
+  const response = await fetch("/api/contact-enquiries", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ type, data }),
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(result?.error || "The enquiry could not be saved.");
+}
+
 export default function ContactPage() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("general");
   const generalSectionRef = useRef<HTMLDivElement>(null);
@@ -518,7 +528,7 @@ export default function ContactPage() {
     }));
   };
 
-  const handleGeneralSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleGeneralSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setGeneralError(null);
 
@@ -542,10 +552,15 @@ export default function ContactPage() {
       return;
     }
 
-    setGeneralSubmitted(true);
+    try {
+      await saveContactEnquiry("general", generalForm);
+      setGeneralSubmitted(true);
+    } catch (error) {
+      setGeneralError(error instanceof Error ? error.message : "The enquiry could not be saved.");
+    }
   };
 
-  const handleDealerSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleDealerSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setDealerError(null);
 
@@ -570,10 +585,15 @@ export default function ContactPage() {
       return;
     }
 
-    setDealerSubmitted(true);
+    try {
+      await saveContactEnquiry("dealership", dealerForm);
+      setDealerSubmitted(true);
+    } catch (error) {
+      setDealerError(error instanceof Error ? error.message : "The enquiry could not be saved.");
+    }
   };
 
-  const handleOemSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleOemSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setOemError(null);
 
@@ -597,10 +617,15 @@ export default function ContactPage() {
       return;
     }
 
-    setOemSubmitted(true);
+    try {
+      await saveContactEnquiry("oem", oemForm);
+      setOemSubmitted(true);
+    } catch (error) {
+      setOemError(error instanceof Error ? error.message : "The enquiry could not be saved.");
+    }
   };
 
-  const handleExportSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleExportSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setExportError(null);
 
@@ -623,7 +648,12 @@ export default function ContactPage() {
       return;
     }
 
-    setExportSubmitted(true);
+    try {
+      await saveContactEnquiry("export", exportForm);
+      setExportSubmitted(true);
+    } catch (error) {
+      setExportError(error instanceof Error ? error.message : "The enquiry could not be saved.");
+    }
   };
 
   return (
@@ -648,32 +678,31 @@ export default function ContactPage() {
             <h1 className="type-display max-w-[1458px] font-normal text-[#020202]">
               Engineering Support, Dealership Onboarding &amp; Global Supply
             </h1>
-            <div className="grid w-full gap-7 border-t border-[#E4E4E4]/50 pt-8 md:grid-cols-2 xl:grid-cols-4 xl:gap-8">
+            <div className="flex w-full max-w-[520px] border-t border-[#E4E4E4]/50 pt-5">
               {([
-                ["general-enquiry", "General / Visitor Enquiry", "Catalog requests & tech queries", "general"],
-                ["dealership-application", "Dealership Application", "Authorized channel onboarding", "dealership"],
-                ["oem-solutions", "OEM Solutions & Engineering", "Custom capacitance & CAD designs", "oem"],
-                ["global-export", "Global Footprint & Export", "Incoterms, CIF quotes & regional certs", "export"],
-              ] as const).map(([id, title, description, category]) => (
-                <button key={id} type="button" onClick={() => selectCategory(category)} aria-expanded={activeTab === category} className="group flex cursor-pointer flex-col items-start gap-2 text-left">
-                  <span className={`text-[22px] font-medium leading-[1.2] underline underline-offset-[5px] transition sm:text-[26px] lg:text-[28px] ${activeTab === category ? "text-[#58C7E8] decoration-[#58C7E8]" : "text-[#020202] decoration-[#020202] group-hover:text-[#58C7E8] group-hover:decoration-[#58C7E8]"}`}>{title}</span>
-                  <span className="text-[16px] font-normal leading-[1.4] text-[#595959] sm:text-[18px]">{description}</span>
+                ["general-enquiry", "General Enquiry", "general"],
+                ["dealership-application", "Dealership", "dealership"],
+                ["oem-solutions", "OEM Engineering", "oem"],
+                ["global-export", "Global Export", "export"],
+              ] as const).map(([id, title, category]) => (
+                <button key={id} type="button" onClick={() => selectCategory(category)} aria-label={title} aria-expanded={activeTab === category} className={`group flex h-[28px] flex-1 cursor-pointer items-center justify-center whitespace-nowrap px-2 text-center text-[9px] leading-none transition ${activeTab === category ? "bg-[#58C7E8] font-medium text-white" : "bg-[#F4F4F4] text-[#020202] hover:bg-[#E8E8E8]"}`} style={activeTab === category ? { clipPath: "polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%)" } : undefined}>
+                  <span>{title}</span>
                 </button>
               ))}
             </div>
           </div>
-          <div className="mt-10 h-px w-full bg-[#E4E4E4]/50 lg:mt-[78px]" />
+          <div className="mt-5 h-px w-full bg-[#E4E4E4]/50 lg:mt-6" />
         </div>
       </section>
 
       {/* Enquiry Categories & Forms Section */}
-      <section id="contact" className="px-6 pb-20 pt-10 sm:pt-14 lg:px-[60px] lg:pb-[120px] lg:pt-[80px]">
+      <section id="contact" className="px-6 pb-20 pt-4 sm:pt-6 lg:px-[60px] lg:pb-[120px] lg:pt-6">
         <div className="mx-auto flex max-w-[1800px] flex-col gap-10 lg:gap-[62px]">
           {/* 1. General / Visitor Enquiry */}
           <div
             ref={generalSectionRef}
             id="general-enquiry"
-            className="scroll-mt-28 flex flex-col items-start gap-8 xl:flex-row xl:items-start xl:gap-[42px]"
+            className="scroll-mt-28 flex flex-col items-start gap-8"
           >
             <button
               type="button"
@@ -699,13 +728,13 @@ export default function ContactPage() {
               <>
                 <div
                   aria-hidden="true"
-                  className="hidden xl:flex xl:h-[43px] xl:w-[260px] xl:shrink-0 xl:items-center"
+                  className="hidden"
                 >
                   <div className="h-[2px] w-full bg-[#F1F1F1]" />
                 </div>
 
                 <div
-                  className="w-full bg-[#F4F4F4] p-5 sm:p-8 lg:p-[42px] xl:max-w-[1135px] xl:flex-1"
+                  className="w-full bg-[#F4F4F4] p-5 sm:p-8 lg:p-[24px]"
                   style={{
                     clipPath:
                       "polygon(0 0, 100% 0, 100% calc(100% - 42px), calc(100% - 42px) 100%, 0 100%)",

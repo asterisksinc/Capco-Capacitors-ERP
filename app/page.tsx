@@ -255,7 +255,7 @@ export default function Home() {
               <div className="feature-copy">
                 <div><img src="/figma/home/85f0e.svg" alt="" /><h3>{featureTitle}</h3></div>
                 <p>{featureBody}</p>
-                <ButtonLink muted href={['/about#manufacturing-line', '/gallery?filter=certifications', '/contact?category=dealership#enquiry-form'][index]}>{cta}</ButtonLink>
+                <ButtonLink muted href={['/about', '/gallery?filter=certifications', '/contact?category=dealership#enquiry-form'][index]}>{cta}</ButtonLink>
               </div>
             </article>
           ))}
@@ -269,7 +269,7 @@ export default function Home() {
               <Eyebrow>Complete Capacitor Solutions</Eyebrow>
               <h2 className="type-h2 mt-6 font-normal">Browse by Product Category</h2>
             </div>
-            <ButtonLink href="/catalogs/capco-product-catalog.pdf" download>Download Complete Catalog (PDF)</ButtonLink>
+            <ButtonLink href="https://drive.google.com/file/d/1fGbRi79YmpcgZUmjUKGuA0bI7KFwqQKc/view?usp=sharing">Download Complete Catalog (PDF)</ButtonLink>
           </div>
           <ProductCategoryGrid className="mt-[60px]" />
         </div>
@@ -450,15 +450,14 @@ export default function Home() {
             </div>
 
             <a
-              href="/catalogs/capco-product-catalog.pdf"
-              download
+              href="/gallery?filter=certifications"
               style={{
                 clipPath:
                   "polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%)",
               }}
               className="inline-flex min-h-[56px] w-full max-w-[320px] shrink-0 items-end justify-between gap-4 bg-[#58C7E8] px-4 pb-3 pt-6 text-[13px] font-medium leading-[1.2] text-[#020202] transition hover:-translate-y-0.5 hover:brightness-95"
             >
-              <span>Download Compliance Certificates (PDF)</span>
+              <span>View Compliance Certificates</span>
               <img src="/figma/solutions/4e858.svg" alt="" aria-hidden="true" />
             </a>
           </div>

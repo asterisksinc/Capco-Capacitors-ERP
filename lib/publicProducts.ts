@@ -1,3 +1,15 @@
+import type { StaticImageData } from "next/image";
+import filmRollsImage from "@/components/public/products/Capco Capacitor Film Rolls.png";
+import industrialCapacitorImage from "@/components/public/products/Capco Industrial Capacitor Product Photo.png";
+import applianceCapacitorImage from "@/components/public/products/CAPCO_AC_Refrigerator_Washing_Machine_Capacitor_Product_Card_300PPI.png";
+import centeredCapacitorImage from "@/components/public/products/CAPCO_Capacitor_Product_Centered_4x3.png";
+import fanCapacitorImage from "@/components/public/products/CAPCO_fan_capacitor_product_card_300PPI.png";
+import motorRunCapacitorImage from "@/components/public/products/CAPCO_motor_run_capacitor_product_card_300PPI.png";
+import motorStartCapacitorImage from "@/components/public/products/CAPCO_motor_start_capacitor_product_card_300PPI.png";
+import submersibleCapacitorImage from "@/components/public/products/CAPCO_submersible_panel_capacitor_product_card_300PPI.png";
+import capacitorBankImage from "@/components/public/products/Centered Capacitor Bank in Industrial Room.png";
+import cabinetCapacitorImage from "@/components/public/products/Industrial Capacitors Inside Electrical Cabinet.png";
+
 export type PublicProduct = {
   slug: string;
   date: string;
@@ -5,7 +17,7 @@ export type PublicProduct = {
   tagLabel?: string;
   title: string;
   author: string;
-  image: string;
+  image: string | StaticImageData;
   summary: string;
 };
 
@@ -17,7 +29,7 @@ export const publicProducts: PublicProduct[] = [
     tagLabel: "METALIZED POLYPROPYLENE FILM [ MPP ]",
     title: "Zinc/Aluminium Alloy Metalized BOPP Film",
     author: "Russell Gold",
-    image: "/figma/products/cards/zinc-aluminium-alloy-metalised-bopp-film.jpg",
+    image: filmRollsImage,
     summary: "In-house Leybold-metallized BOPP film engineered for self-healing, high-voltage capacitor applications with superior volumetric efficiency.",
   },
   {
@@ -27,7 +39,7 @@ export const publicProducts: PublicProduct[] = [
     tagLabel: "FAN CAPACITOR",
     title: "Fan Capacitor",
     author: "Russell Gold",
-    image: "/figma/products/cards/fan-capacitor.jpg",
+    image: fanCapacitorImage,
     summary: "Dry/oil-filled fan capacitors (0.5–10 MFD) designed for stable torque, energy efficiency, and extended motor life in residential and industrial fans.",
   },
   {
@@ -37,7 +49,7 @@ export const publicProducts: PublicProduct[] = [
     tagLabel: "MOTOR CAPACITOR",
     title: "Motor Run Capacitor",
     author: "Dan Barcelo",
-    image: "/figma/products/cards/motor-run-capacitor.jpg",
+    image: motorRunCapacitorImage,
     summary: "Dry-type motor run capacitors (0.5–432 MFD) engineered for sustained torque, energy efficiency, and extended motor lifespan in demanding AC applications.",
   },
   {
@@ -46,7 +58,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Motor Capacitors",
     title: "Motor Start Capacitor",
     author: "Dan Barcelo",
-    image: "/figma/products/cards/motor-start-capacitor.jpg",
+    image: motorStartCapacitorImage,
     summary: "Dry electrolytic motor start capacitors (40–500 MFD) engineered for maximum starting torque, rapid motor ignition, and extended service life in demanding applications.",
   },
   {
@@ -55,7 +67,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Motor Capacitors",
     title: "Submersible Panel Capacitor",
     author: "Dan Barcelo",
-    image: "/figma/products/cards/submersible-panel-capacitor.jpg",
+    image: submersibleCapacitorImage,
     summary: "Dry-type submersible panel capacitors (10–120 MFD) engineered for heat resistance, moisture protection, and sustained motor efficiency in underground pump installations.",
   },
   {
@@ -64,7 +76,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Fan Capacitors",
     title: "A.C. / Refrigeration / Washing Machine Capacitor",
     author: "Dan Barcelo",
-    image: "/figma/products/cards/ac-refrigeration-washing-machine-capacitor.jpg",
+    image: applianceCapacitorImage,
     summary: "P2 safety-equipped capacitors for air conditioners, refrigerators, and washing machines—delivering burst-proof reliability, self-healing performance, and enhanced motor efficiency.",
   },
   {
@@ -73,7 +85,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Luminaire Capacitor",
     title: "Lighting Capacitor",
     author: "CAPCO Team",
-    image: "/figma/products/cards/lighting-luminaire-capacitor.jpg",
+    image: centeredCapacitorImage,
     summary: "Dry-type lighting capacitors (1–45 MFD) with inbuilt discharge resistors, engineered for long-life operation and heat resistance in industrial lighting applications.",
   },
   {
@@ -82,7 +94,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Luminaire Capacitor",
     title: "UV Lamp Capacitor",
     author: "CAPCO Team",
-    image: "/figma/products/cards/uv-lamp-capacitor.jpg",
+    image: industrialCapacitorImage,
     summary: "Dry/oil-filled UV lamp capacitors engineered for high-frequency operation, superior heat dissipation, and reliable performance in UV curing systems up to 4000V AC.",
   },
   {
@@ -91,7 +103,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Power Factor Capacitors",
     title: "PFC Cylindrical Capacitor",
     author: "CAPCO Team",
-    image: "/figma/products/cards/pfc-cylindrical-capacitor.jpg",
+    image: industrialCapacitorImage,
     summary: "P2 safety-equipped cylindrical capacitors (0.5–25 KVAR) designed for burst-proof operation, power factor maintenance, and enhanced electrical system stability in low-tension networks.",
   },
   {
@@ -100,7 +112,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Power Factor Capacitors",
     title: "Box Type Capacitor",
     author: "CAPCO Team",
-    image: "/figma/products/cards/pfc-box-type-capacitor.jpg",
+    image: cabinetCapacitorImage,
     summary: "Box type capacitors designed for power factor maintenance, reactive power compensation and enhanced electrical system stability in low-tension networks.",
   },
   {
@@ -109,7 +121,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Power Factor Capacitors",
     title: "Capacitor Bank",
     author: "CAPCO Team",
-    image: "/figma/products/cards/capacitor-bank.jpg",
+    image: capacitorBankImage,
     summary: "Capacitor banks designed for power factor maintenance, reactive power compensation and enhanced electrical system stability in industrial and commercial low-tension networks.",
   },
   {
@@ -118,7 +130,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Power Factor Capacitors",
     title: "Customized Capacitor",
     author: "CAPCO Team",
-    image: "/figma/products/product-11.png",
+    image: centeredCapacitorImage,
     summary: "Co-engineered electrical, thermal, and mechanical capacitor builds.",
   },
 ];

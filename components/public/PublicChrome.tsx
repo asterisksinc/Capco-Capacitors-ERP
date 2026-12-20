@@ -217,27 +217,6 @@ export function PublicNav({
               <Link href="/regions/global" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
                 Global
               </Link>
-              <Link href="/regions/uae" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
-                UAE
-              </Link>
-              <Link href="/regions/usa" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
-                USA
-              </Link>
-              <Link href="/regions/sri-lanka" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
-                Sri Lanka
-              </Link>
-              <Link href="/regions/bangladesh" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
-                Bangladesh
-              </Link>
-              <Link href="/regions/turkey" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
-                Turkey
-              </Link>
-              <Link href="/regions/africa" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
-                African Continent
-              </Link>
-              <Link href="/regions/egypt" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
-                Egypt
-              </Link>
             </div>
           </div>
 
@@ -260,7 +239,7 @@ export function PublicNav({
             <span className="hidden xl:inline">+91-9848014000</span>
           </a>
           <Link
-            href="/contact?category=oem#enquiry-form"
+            href="/contact?category=general#enquiry-form"
             className="inline-flex h-12 items-center whitespace-nowrap bg-[#58C7E8] px-4 text-[13px] font-medium xl:h-[52px] xl:px-6 xl:text-[15px] text-[#020202] transition hover:bg-[#41b7d9]"
           >
             Request Quote
@@ -296,7 +275,7 @@ export function PublicNav({
             ["Solutions", [["OEMs", "/solutions/oem"], ["Dealerships", "/solutions/dealership"], ["Industrial Enquiry", "/solutions/industrial-enquiry"]]],
             ["Products", [["All Products", "/products"]]],
             ["Recognition", [["Awards & Achievements", "/gallery?filter=awards"], ["Case Studies", "/case-studies"]]],
-            ["Global Footprint", [["Global", "/regions/global"], ["UAE", "/regions/uae"], ["USA", "/regions/usa"], ["Sri Lanka", "/regions/sri-lanka"], ["Bangladesh", "/regions/bangladesh"], ["Turkey", "/regions/turkey"], ["African Continent", "/regions/africa"], ["Egypt", "/regions/egypt"]]],
+            ["Global Footprint", [["Global", "/regions/global"]]],
           ] as const).map(([group, links]) => (
             <div key={group} className="border-b border-black/10 py-3">
               <p className="type-caption font-medium uppercase tracking-[0.08em] text-[#8A8A8A]">{group}</p>
@@ -420,8 +399,7 @@ export function ReadyToSpecifyCapcoSection() {
           </Link>
 
           <a
-            href="/catalogs/capco-product-catalog.pdf"
-            download="CAPCO-Product-Catalog.pdf"
+            href="https://drive.google.com/file/d/1fGbRi79YmpcgZUmjUKGuA0bI7KFwqQKc/view?usp=sharing"
             style={{
               clipPath:
                 "polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%)",

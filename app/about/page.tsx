@@ -15,6 +15,7 @@ import HomeHero from "@/components/public/HomeHero";
 import { CertificationStrip } from "@/components/public/CertificationStrip";
 import ManufacturingProcessSection from "@/components/public/ManufacturingProcessSection";
 import { clientTickerLogos } from "@/components/public/clientTickerLogos";
+import aboutHero from "@/components/public/abouthero.png";
 
 const JOURNEY_HIGHLIGHTS = [
   {
@@ -155,7 +156,7 @@ export default function AboutPage() {
       {/* 1. Hero (shared with the home and Solutions pages) */}
       <HomeHero
         id="about-hero-title"
-        image="/figma/about/hero-bg.jpg"
+        image={aboutHero}
         imageAlt="CAPCO cleanroom capacitor manufacturing line"
         description={<>CAPCO Capacitors is the flagship capacitor brand of <span className="whitespace-nowrap">Dada Energies (P) Ltd.</span>, a Hyderabad-based manufacturer established in 1994. Dada Energies provides the manufacturing strength and quality systems behind CAPCO&rsquo;s motor run, PFC, lighting and custom capacitor solutions.</>}
         tags={["Since 1994 | HYD-PLANT-01 6 02", "Make in India"]}
@@ -241,8 +242,7 @@ export default function AboutPage() {
             </Link>
 
             <a
-              href="/catalogs/capco-product-catalog.pdf"
-              download="CAPCO-Company-Profile.pdf"
+              href="https://drive.google.com/file/d/1fGbRi79YmpcgZUmjUKGuA0bI7KFwqQKc/view?usp=sharing"
               style={{
                 clipPath:
                   "polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%)",

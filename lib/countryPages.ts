@@ -1,3 +1,11 @@
+import type { StaticImageData } from "next/image";
+import usaHero from "@/components/public/USA.png";
+import uaeHero from "@/components/public/UAE.png";
+import turkeyHero from "@/components/public/TURKEY.png";
+import sriLankaHero from "@/components/public/SRI LANKA.png";
+import bangladeshHero from "@/components/public/Bangladesh.png";
+import globalHero from "@/components/public/gobalhero.png";
+
 // Copy for the country pages (/regions/[slug]). Add a country here once its copy is approved;
 // slugs without an entry fall back to the simple regional page.
 export type CountryPageCopy = {
@@ -10,7 +18,7 @@ export type CountryPageCopy = {
     description: string;
     primaryCta: string;
     secondaryCta: string;
-    image: string;
+    image: string | StaticImageData;
   };
   expertise: {
     tag: string;
@@ -45,7 +53,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
         "CAPCO Capacitors is open for UAE enquiries from OEMs, distributors and industrial buyers seeking reliable motor run, PFC, lighting and custom capacitor solutions.",
       primaryCta: "Request UAE Pricing",
       secondaryCta: "Download UAE Catalog",
-      image: "/figma/solutions/66dd5.png",
+      image: uaeHero,
     },
     expertise: {
       tag: "UAE Market Readiness",
@@ -178,7 +186,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
         "CAPCO Capacitors is open for USA enquiries from OEMs, distributors and industrial buyers seeking reliable motor run, PFC, lighting and custom capacitor solutions.",
       primaryCta: "Request USA Pricing",
       secondaryCta: "Download USA Catalog",
-      image: "/figma/regions/usa-hero.jpg",
+      image: usaHero,
     },
     expertise: {
       tag: "USA Market Readiness",
@@ -312,7 +320,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
         "CAPCO Capacitors is open for Sri Lanka enquiries from OEMs, distributors and industrial buyers seeking reliable motor run, PFC, lighting and custom capacitor solutions.",
       primaryCta: "Request Sri Lanka Pricing",
       secondaryCta: "Download Sri Lanka Catalog",
-      image: "/figma/regions/sri-lanka-hero.jpg",
+      image: sriLankaHero,
     },
     expertise: {
       tag: "Sri Lanka Market Readiness",
@@ -445,7 +453,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
         "CAPCO Capacitors is open for Bangladesh enquiries from OEMs, distributors and industrial buyers seeking reliable motor run, PFC, lighting and custom capacitor solutions.",
       primaryCta: "Request Bangladesh Pricing",
       secondaryCta: "Download Bangladesh Catalog",
-      image: "/figma/regions/bangladesh-hero.jpg",
+      image: bangladeshHero,
     },
     expertise: {
       tag: "Bangladesh Market Readiness",
@@ -578,7 +586,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
         "CAPCO Capacitors is open for Türkiye enquiries from OEMs, distributors and industrial buyers seeking reliable motor run, PFC, lighting and custom capacitor solutions.",
       primaryCta: "Request Türkiye Pricing",
       secondaryCta: "Download Türkiye Catalog",
-      image: "/figma/regions/turkey-hero.jpg",
+      image: turkeyHero,
     },
     expertise: {
       tag: "Türkiye Market Readiness",
@@ -711,7 +719,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
         "CAPCO Capacitors is open for enquiries from OEMs, distributors and industrial buyers across African markets seeking reliable motor run, PFC, lighting and custom capacitor solutions.",
       primaryCta: "Request Africa Pricing",
       secondaryCta: "Download Africa Catalog",
-      image: "/figma/regions/africa-hero.jpg",
+      image: globalHero,
     },
     expertise: {
       tag: "Africa Market Readiness",
@@ -848,7 +856,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
         "CAPCO Capacitors is open for Egypt enquiries from OEMs, distributors and industrial buyers seeking reliable motor run, PFC, lighting and custom capacitor solutions.",
       primaryCta: "Request Egypt Pricing",
       secondaryCta: "Download Egypt Catalog",
-      image: "/figma/regions/egypt-hero.jpg",
+      image: globalHero,
     },
     expertise: {
       tag: "Egypt Market Readiness",
@@ -973,10 +981,59 @@ export const countryPages: Record<string, CountryPageCopy> = {
   },
 };
 
-// Global intentionally starts as the UAE page structure so its copy and imagery
-// can be replaced independently when the global-market content is approved.
 countryPages.global = {
-  ...countryPages.uae,
   slug: "global",
   country: "Global",
+  hero: {
+    tags: ["Global Export Capability", "Open for Worldwide Enquiries"],
+    title: ["An Indian Capacitor Manufacturer", "Open to Global Enquiries"],
+    description: "CAPCO welcomes OEM, distributor and importer enquiries worldwide, with export-ready capacitor supply, technical documentation and application support coordinated from India.",
+    primaryCta: "Start an Export Enquiry",
+    secondaryCta: "Download Product Catalog",
+    image: globalHero,
+  },
+  expertise: {
+    tag: "Export readiness",
+    title: "Built for conversations across markets",
+    description: "From product selection to documentation and dispatch, our team helps international buyers evaluate the right capacitor construction, rating and supply model for their market.",
+    cards: [
+      { title: "Middle East and North Africa", description: "Motor run, PFC and lighting capacitor enquiries for HVAC, pump, appliance and industrial applications.", image: "/figma/regions/product-showcase-hero.jpg" },
+      { title: "South Asia and Southeast Asia", description: "OEM and distributor conversations for fan, pump, motor start and appliance capacitor supply.", image: "/figma/regions/bangladesh-hero.jpg" },
+      { title: "Africa and North America", description: "Enquiry-ready export support for specialty distributors, industrial buyers and replacement-market requirements.", image: "/figma/regions/africa-hero.jpg" },
+    ],
+  },
+  applications: {
+    tag: "Export product range",
+    title: "Capacitors selected around your application",
+    description: "Share your voltage, capacitance, dimensions, standard and volume requirement. CAPCO will return a technically relevant product conversation.",
+    cards: [
+      { tag: "MOTOR SYSTEMS", title: "Motor Run and Start", description: "For fans, pumps, compressors and single-phase motors.", href: "/products/motor-run-capacitor" },
+      { tag: "POWER QUALITY", title: "PFC and Capacitor Banks", description: "For APFC panels, industrial installations and reactive power correction.", href: "/products/pfc-cylindrical-capacitor" },
+      { tag: "OEM PROGRAMS", title: "Custom Capacitors", description: "Application-specific builds reviewed around your drawing and volume.", href: "/solutions/oem" },
+    ],
+  },
+  partner: {
+    tag: "Work with CAPCO",
+    title: "A clearer export conversation starts with the right technical brief",
+    cards: [
+      { tag: "01 / SPECIFY", description: "Send capacitance, voltage, frequency, dimensions, application and target quantity." },
+      { tag: "02 / REVIEW", description: "Our team checks construction, standards, documentation and supply fit." },
+      { tag: "03 / SUPPLY", description: "Align on samples, commercial terms, packaging and export logistics." },
+    ],
+    cta: "Talk to our export team",
+  },
+  faq: {
+    tag: "Global enquiries",
+    title: "Questions international buyers ask",
+    items: [
+      { q: "Which markets does CAPCO support?", a: "CAPCO welcomes enquiries from the Middle East, South Asia, Southeast Asia, Africa, North America and other markets subject to product and documentation fit." },
+      { q: "Can CAPCO support OEM and private-label requirements?", a: "Yes. Share your technical drawing, electrical ratings, packaging requirements and expected volume for an engineering review." },
+      { q: "What export documents are available?", a: "Documentation is coordinated around the destination and product, including commercial, technical and applicable conformity documents." },
+    ],
+  },
+  cta: {
+    title: "Planning an international capacitor requirement?",
+    body: "Tell us where you operate, what you are building and the ratings you need. Our team will route your enquiry to the right product and engineering conversation.",
+    button: "Start an Export Enquiry",
+  },
 };

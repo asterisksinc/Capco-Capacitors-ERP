@@ -16,6 +16,7 @@ import {
   PublicFaqSection,
 } from "@/components/public/PublicChrome";
 import { exportMarkets, WhereWeOperateSection } from "@/components/public/WhereWeOperateSection";
+import globalHero from "@/components/public/gobalhero.png";
 
 const oemCapabilities = [
   {
@@ -73,7 +74,7 @@ export function OemSolutionView() {
       {/* 1. Hero (shared with the home page) */}
       <HomeHero
         id="oem-hero-title"
-        image="/figma/solutions/66dd5.png"
+        image={globalHero}
         imageAlt="CAPCO advanced capacitor manufacturing line"
         description={<>Co-engineered capacitor solutions, vertically integrated manufacturing, and dedicated support for India&apos;s most leading equipment manufacturers.</>}
         largeDescription

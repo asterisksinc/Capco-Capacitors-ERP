@@ -20,17 +20,17 @@ type GalleryItem = {
 const BIS = "Bureau of Indian Standards";
 
 const galleryItems: GalleryItem[] = [
-  { image: "gallery-01.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Mega Blood Donation Drive" },
-  { image: "gallery-02.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Bharat Vikas Award" },
-  { image: "gallery-03.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Sri Mathi Chandramma Memorial Charitable Trust" },
-  { image: "gallery-04.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Hayrana Nagrik Sangh" },
-  { image: "gallery-05.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Hyderabad City Police" },
-  { image: "gallery-06.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Corporate Cricket Club 2025" },
-  { image: "gallery-07.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Mother Teresa Excellence Award" },
-  { image: "gallery-08.jpg", category: "AWARDS", title: "Udyog Ratna Award" },
-  { image: "gallery-09.jpg", category: "AWARDS", title: "Award by All India Electrical Trade Exhibition" },
-  { image: "gallery-10.jpg", category: "AWARDS", title: "Silver Sponsorship" },
-  { image: "gallery-11.jpg", category: "AWARDS", title: "Winners Awarded by One Stores" },
+  { image: "gallery-01.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Mega Blood Donation Drive", meta: "Company-reported · Organiser not specified · Year not verified", description: "A company-supported blood donation drive reflecting Capco's commitment to community health and voluntary participation, bringing employees and local stakeholders together around a practical, life-saving public need." },
+  { image: "gallery-02.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Bharat Vikas Award", meta: "Reported Bharat Vikas Award · ISR India reference · Year not verified for Capco", description: "A recognition associated with contributions to national development, reflecting Capco's participation in India's industrial and community progress through manufacturing and responsible business practice." },
+  { image: "gallery-03.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Sri Mathi Chandramma Memorial Charitable Trust", meta: "Sri Mathi Chandramma Memorial Charitable Trust · Year not verified", description: "A recognition from a charitable trust honouring service to community welfare, reflecting Capco's engagement with social initiatives alongside its work in capacitor manufacturing." },
+  { image: "gallery-04.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Haryana Nagrik Sangh", meta: "Haryana Nagrik Sangh · Year not verified", description: "A community recognition from Haryana Nagrik Sangh, reflecting Capco's connection with civic and social organisations beyond its manufacturing base in Hyderabad." },
+  { image: "gallery-05.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Hyderabad City Police — COVID-19 Appreciation", meta: "Hyderabad City Police · COVID-19 period, 2020–2021 · Year not verified", description: "An appreciation from Hyderabad City Police for supplying essential commodities to poor and needy people during the COVID-19 crisis, recognising Capco's support for frontline relief efforts." },
+  { image: "gallery-06.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Corporate Cricket Club 2025", meta: "Corporate Cricket Club · 2025 (company-supplied)", description: "A 2025 recognition from Corporate Cricket Club, reflecting Capco's participation in corporate sport and the teamwork culture that extends beyond the manufacturing floor." },
+  { image: "gallery-07.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Mother Teresa Excellence Award", meta: "Multiple awarding bodies use this name · Year not verified for Capco", description: "A recognition inspired by Mother Teresa's legacy of compassion, reflecting Capco's commitment to service and community welfare alongside its industrial work." },
+  { image: "gallery-08.jpg", category: "AWARDS", title: "Udyog Ratna Award", meta: "Multiple awarding bodies use this name · Year not verified for Capco", description: "An industry recognition associated with contribution to economic development, reflecting Capco's place within India's electrical component manufacturing sector." },
+  { image: "gallery-09.jpg", category: "AWARDS", title: "Award by All India Electrical Trade Exhibition", meta: "All India Electrical Trade Exhibition · Year not verified", description: "A recognition from an electrical trade exhibition, reflecting Capco's participation in India's electrical components trade and its engagement with distributors and industry peers." },
+  { image: "gallery-10.jpg", category: "AWARDS", title: "Silver Sponsorship — The Secunderabad Electric Trade Association", meta: "The Secunderabad Electric Trade Association · Year not verified", description: "Silver sponsorship recognition from The Secunderabad Electric Trade Association, reflecting Capco's support for the electrical trade community in and around Hyderabad." },
+  { image: "gallery-11.jpg", category: "AWARDS", title: "Winners Awarded by One Stores", meta: "One Stores · Year not verified", description: "A recognition from One Stores, reflecting Capco's engagement with retail and distribution partners in the electrical components market." },
   // Current BIS licences (PDFs in /public/certifications). These supersede the 2020 copies of
   // licences CM/L-6300073908 and CM/L-0006097778 that were previously shown as gallery-15/16.
   {
@@ -63,11 +63,11 @@ const galleryItems: GalleryItem[] = [
       "Self-healing motor start capacitors, 5 to 180 µF, rated up to 275 V, 50 Hz, climatic category 40/85/21, intermittent operation classes B, C and D, safety classes S0 and S2.",
     documents: [{ label: "Licence for the use of Standard Mark", href: "/certifications/license%202993-2.pdf" }],
   },
-  { image: "gallery-18.jpg", category: "CERTIFICATIONS", title: "ISO 9001:2015 Quality Management System", meta: "SM Certification Services · Certificate QMS1901557" },
-  { image: "gallery-17.jpg", category: "CERTIFICATIONS", title: "ISO 45001:2018 Occupational Health & Safety", meta: "International Standards Certification" },
-  { image: "gallery-14.jpg", category: "CERTIFICATIONS", title: "CE Certificates of Compliance", meta: "EMC & Low Voltage Directives" },
-  { image: "gallery-12.jpg", category: "CERTIFICATIONS", title: "ISO 9001:2008 Certificate of Compliance", meta: "EQRS · Manufacturing and supply of capacitors" },
-  { image: "gallery-13.jpg", category: "CERTIFICATIONS", title: "NSIC-CRISIL Performance & Credit Rating", meta: "NSIC-CRISIL · Rating SE 2B" },
+  { image: "gallery-18.jpg", category: "CERTIFICATIONS", title: "ISO 9001:2015 — Quality Management System", meta: "SM Certification Services · Certificate QMS1901557", description: "ISO 9001:2015 certification (QMS1901557) from SM Certification Services, confirming that Capco Capacitors operates a documented quality management system across its capacitor manufacturing processes." },
+  { image: "gallery-17.jpg", category: "CERTIFICATIONS", title: "ISO 45001:2018 — Occupational Health & Safety", meta: "International Standards Certification", description: "ISO 45001:2018 certification from International Standards Certification, confirming that Capco Capacitors maintains a structured occupational health and safety management system across its manufacturing operations." },
+  { image: "gallery-14.jpg", category: "CERTIFICATIONS", title: "CE Certificates of Compliance — EMC and Low Voltage Directives", meta: "CE Certificates of Compliance · EMC & Low Voltage Directives", description: "CE Certificates of Compliance covering the EMC and Low Voltage Directives, supporting Capco's supply of capacitors to buyers who require documentation for European market requirements." },
+  { image: "gallery-12.jpg", category: "CERTIFICATIONS", title: "ISO 9001:2008 — Certificate of Compliance (EQRS)", meta: "EQRS · Manufacturing and supply of capacitors", description: "An ISO 9001:2008 Certificate of Compliance from EQRS covering the manufacturing and supply of capacitors, reflecting Capco's documented quality management history." },
+  { image: "gallery-13.jpg", category: "CERTIFICATIONS", title: "NSIC-CRISIL Performance & Credit Rating — SE 2B", meta: "NSIC-CRISIL · Rating SE 2B", description: "An NSIC-CRISIL Performance and Credit Rating of SE 2B, reflecting an independent assessment of Capco Capacitors' business performance and credit profile as an MSME manufacturer." },
 ];
 
 

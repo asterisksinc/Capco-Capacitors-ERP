@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties, ReactNode } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { PublicNav } from "./PublicChrome";
 import styles from "./HomeHero.module.css";
@@ -20,7 +20,7 @@ export type HeroAction = {
 
 type HomeHeroProps = {
   id?: string;
-  image?: string;
+  image?: string | StaticImageData;
   imageAlt?: string;
   description?: ReactNode;
   tags?: string[];
@@ -67,8 +67,8 @@ export default function HomeHero({
   ),
   tags = ["Vertically Integrated Since 1994", "Facility ID: HYD-TELANGANA-INDIA"],
   title = ["India's Most Trusted", "Capacitor Manufacturer"],
-  primary = { label: "Explore Products", href: "#solutions" },
-  secondary = { label: "Request Quote", href: "/contact?category=oem#enquiry-form" },
+  primary = { label: "Explore Products", href: "/products" },
+  secondary = { label: "Request Quote", href: "/contact?category=general#enquiry-form" },
   cutColor,
   overlay = false,
   descriptionAtBottom = false,

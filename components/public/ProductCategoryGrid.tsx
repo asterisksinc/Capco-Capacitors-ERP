@@ -1,6 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 import Link from "next/link";
+import filmRollsImage from "@/components/public/products/Capco Capacitor Film Rolls.png";
+import fanCapacitorImage from "@/components/public/products/CAPCO_fan_capacitor_product_card_300PPI.png";
+import industrialCapacitorImage from "@/components/public/products/Capco Industrial Capacitor Product Photo.png";
+import centeredCapacitorImage from "@/components/public/products/CAPCO_Capacitor_Product_Centered_4x3.png";
+import customCapacitorImage from "@/components/public/products/Industrial Capacitors Inside Electrical Cabinet.png";
 
 const productLinks = [
   "/products?category=Metalized%20Polypropylene%20Film%20%5B%20MPP%20%5D", "/products?category=Fan%20Capacitors",
@@ -10,12 +15,12 @@ const productLinks = [
 
 /** Photos for the "Browse by Product Category" cards (same order as `products`). */
 const productCardImages = [
-  "/figma/products/cards/zinc-aluminium-alloy-metalised-bopp-film.jpg",
-  "/figma/products/cards/motor-run-capacitor.jpg",
-  "/figma/products/cards/pfc-cylindrical-capacitor.jpg",
-  "/figma/products/cards/lighting-luminaire-capacitor.jpg",
-  "/figma/products/cards/uv-lamp-capacitor.jpg",
-  "/figma/about/capco-product-showcase.jpg",
+  filmRollsImage,
+  fanCapacitorImage,
+  industrialCapacitorImage,
+  centeredCapacitorImage,
+  industrialCapacitorImage,
+  customCapacitorImage,
 ];
 
 const products = [

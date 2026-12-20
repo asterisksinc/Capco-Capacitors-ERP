@@ -1,4 +1,5 @@
 import { MapPin } from "lucide-react";
+import Link from "next/link";
 
 type Region = {
   code: string;
@@ -55,6 +56,26 @@ const STATS = [
 const clip = (size: number) => ({
   clipPath: `polygon(0 0, 100% 0, 100% calc(100% - ${size}px), calc(100% - ${size}px) 100%, 0 100%)`,
 });
+
+const countryRegionHref: Record<string, string> = {
+  UAE: "/regions/uae",
+  "Saudi Arabia": "/regions/middle-east",
+  Oman: "/regions/middle-east",
+  Qatar: "/regions/middle-east",
+  Kuwait: "/regions/middle-east",
+  Nepal: "/regions/south-asia",
+  Bangladesh: "/regions/bangladesh",
+  "Sri Lanka": "/regions/sri-lanka",
+  Bhutan: "/regions/south-asia",
+  Kenya: "/regions/africa",
+  Nigeria: "/regions/africa",
+  Tanzania: "/regions/africa",
+  Ethiopia: "/regions/africa",
+  Egypt: "/regions/egypt",
+  USA: "/regions/usa",
+  Canada: "/regions/usa",
+  Mexico: "/regions/usa",
+};
 
 export default function ExportMarketsSection() {
   return (
@@ -131,8 +152,10 @@ export default function ExportMarketsSection() {
                     key={c}
                     className="inline-flex items-center gap-1.5 border border-[#DBDBDB] bg-[#F7FCFE] px-2.5 py-1 text-[12px] text-[#020202]"
                   >
-                    <MapPin size={11} aria-hidden="true" className="text-[#58C7E8]" />
-                    {c}
+                    <Link href={countryRegionHref[c] ?? "/regions/global"} className="inline-flex items-center gap-1.5 transition hover:text-[#168fb2]">
+                      <MapPin size={11} aria-hidden="true" className="text-[#58C7E8]" />
+                      {c}
+                    </Link>
                   </li>
                 ))}
               </ul>

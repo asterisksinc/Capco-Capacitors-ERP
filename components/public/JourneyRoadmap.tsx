@@ -136,15 +136,6 @@ export default function JourneyRoadmap({ milestones }: { milestones: readonly Mi
             <p className="type-caption hidden whitespace-nowrap font-mono uppercase tracking-[0.18em] text-[#6E8A9A] lg:block">
               Ref. CAPCO-TL-{milestones[0].year}/{milestones[count - 1].year} · {pad(count)} Milestones
             </p>
-            <a
-              href="/catalogs/capco-product-catalog.pdf"
-              download="CAPCO-Company-Timeline.pdf"
-              style={{ clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%)" }}
-              className="inline-flex min-h-[50px] w-[300px] max-w-full shrink-0 items-end justify-between bg-[#58C7E8] px-3.5 pb-2.5 pt-5 text-[13px] font-semibold leading-[1.2] !text-[#121212] transition hover:-translate-y-0.5 hover:brightness-95"
-            >
-              <span className="!text-[#121212]">Download Detailed Timeline (PDF)</span>
-              <img src="/figma/solutions/4e858.svg" alt="" aria-hidden="true" />
-            </a>
           </div>
         </div>
 
