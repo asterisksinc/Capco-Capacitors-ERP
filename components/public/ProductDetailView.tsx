@@ -223,18 +223,26 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
               <h2 className="type-h3 font-normal text-[#020202]">
                 {modelSrc ? "3D Product View" : "Product"}
               </h2>
-              <div className="relative mx-auto mt-6 aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-[16px] bg-[#F1F1F1]">
-                {modelSrc ? (
-                  <ProductModelViewer src={modelSrc} alt={`${product.title}: interactive 3D model`} />
-                ) : (
-                  <Image
-                    src={product.image}
-                    alt={product.title}
-                    fill
-                    sizes="(min-width: 1024px) 420px, 92vw"
-                    className="object-contain"
-                  />
-                )}
+              <div className="mt-6 flex justify-center">
+                <div className="relative aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-[16px] bg-[#F1F1F1]">
+                  {/* Layer 1: background product card */}
+                  <div className="absolute inset-0 bg-[#F1F1F1]" aria-hidden="true" />
+
+                  {/* Layer 2: transparent GLB viewer above the card */}
+                  {modelSrc ? (
+                    <div className="absolute inset-0 z-10">
+                      <ProductModelViewer src={modelSrc} alt={`${product.title}: interactive 3D model`} />
+                    </div>
+                  ) : (
+                    <Image
+                      src={product.image}
+                      alt={product.title}
+                      fill
+                      sizes="(min-width: 1024px) 420px, 92vw"
+                      className="relative z-10 object-contain"
+                    />
+                  )}
+                </div>
               </div>
             </div>
           </div>

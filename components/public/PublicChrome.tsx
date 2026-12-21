@@ -202,23 +202,14 @@ export function PublicNav({
             </div>
           </div>
 
-          {/* Global Footprint Dropdown */}
-          <div className="group relative py-2">
-            <Link
-              href="/solutions/oem#global-footprint"
-              className={`inline-flex items-center gap-1.5 whitespace-nowrap transition hover:text-[#58C7E8] ${
-                isRegionsActive ? activeClass : ""
-              }`}
-            >
-              Global Footprint
-              <ChevronDown size={15} className="transition-transform duration-200 group-hover:rotate-180" />
-            </Link>
-            <div className="invisible absolute left-0 top-full z-40 min-w-[220px] border border-[#E4E4E4] bg-white p-2 text-[#020202] opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              <Link href="/regions/global" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
-                Global
-              </Link>
-            </div>
-          </div>
+          <Link
+            href="/regions/global"
+            className={`whitespace-nowrap transition hover:text-[#58C7E8] ${
+              isRegionsActive ? activeClass : ""
+            }`}
+          >
+            Global Footprint
+          </Link>
 
           <Link
             href="/careers"
