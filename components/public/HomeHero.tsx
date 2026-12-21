@@ -58,7 +58,7 @@ function HeroButton({ action, icon, className }: { action: HeroAction; icon: str
  */
 export default function HomeHero({
   id = "home-title",
-  image = "/figma/home/capco-hero.jpg",
+  image = "/home/HERO SECTION.png",
   imageAlt = "CAPCO capacitor manufacturing floor with metallized film winding lines and finished capacitors",
   description = (
     <>
@@ -83,6 +83,7 @@ export default function HomeHero({
       <div className={styles.background} data-hero-background>
         <Image src={image} alt={imageAlt} fill priority sizes="100vw" className={styles.image} />
       </div>
+      <div className={styles.readabilityOverlay} aria-hidden="true" />
       {overlay && <div className={styles.overlay} aria-hidden="true" />}
       <PublicNav variant="overlay" />
       <div className={styles.content}>

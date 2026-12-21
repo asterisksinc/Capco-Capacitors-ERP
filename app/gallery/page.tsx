@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { PublicFooter, PublicNav } from "@/components/public/PublicChrome";
+import { certificationDescriptions, galleryDescriptions } from "@/lib/galleryDescriptions";
 
 const filters = ["ALL", "CORPORATE SOCIAL RESPONSIBILITY / CSR", "AWARDS", "CERTIFICATIONS"] as const;
 
@@ -18,6 +19,15 @@ type GalleryItem = {
 };
 
 const BIS = "Bureau of Indian Standards";
+
+function cleanGalleryMeta(meta?: string) {
+  return meta
+    ?.replace(/(?:\s*(?:Â·|·)\s*)?Organiser not specified/gi, "")
+    .replace(/(?:\s*(?:Â·|·)\s*)?Year not verified(?: for Capco)?/gi, "")
+    .replace(/\s*(?:Â·|·)\s*(?=(?:Â·|·|$))/g, "")
+    .replace(/^(?:\s*(?:Â·|·)\s*)+|(?:\s*(?:Â·|·)\s*)+$/g, "")
+    .trim();
+}
 
 const galleryItems: GalleryItem[] = [
   { image: "gallery-01.jpg", category: "CORPORATE SOCIAL RESPONSIBILITY / CSR", title: "Mega Blood Donation Drive", meta: "Company-reported · Organiser not specified · Year not verified", description: "A company-supported blood donation drive reflecting Capco's commitment to community health and voluntary participation, bringing employees and local stakeholders together around a practical, life-saving public need." },
@@ -152,7 +162,21 @@ export default function GalleryPage() {
   const visibleItems = galleryItems
     .map((item, index) => ({ item, index }))
     .filter(({ item }) => shownFilter === "ALL" || item.category === shownFilter);
-  const selected = selectedItem !== null ? galleryItems[selectedItem] : null;
+  const selected = selectedItem !== null
+    ? (() => {
+        const item = galleryItems[selectedItem];
+        const title = item.title ?? "";
+        const normalizedTitle = title
+          .replaceAll("â€”", "—")
+          .replaceAll("â€“", "–")
+          .replaceAll("Âµ", "µ");
+        const fullDescription = galleryDescriptions[title]
+          ?? galleryDescriptions[normalizedTitle]
+          ?? certificationDescriptions[title]
+          ?? certificationDescriptions[normalizedTitle];
+        return fullDescription ? { ...item, description: fullDescription } : item;
+      })()
+    : null;
 
 
   return (
@@ -209,7 +233,7 @@ export default function GalleryPage() {
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   />
                 </div>
-                {item.meta && <div className="type-caption mt-4 leading-[1.4] text-[#777777]">{item.meta}</div>}
+                {item.meta && <div className="type-caption mt-4 leading-[1.4] text-[#777777]">{cleanGalleryMeta(item.meta)}</div>}
                 <h2 className={`type-h4 font-medium text-[#020202] ${item.meta ? "mt-3" : "mt-4"}`}>
                   {item.title ?? "Lorem ipsum dolor sit amet"}
                 </h2>
@@ -266,7 +290,7 @@ export default function GalleryPage() {
                   {selected.title ?? "Lorem ipsum dolor sit amet"}
                 </h2>
               </div>
-              {selected.meta && <p className="type-small mt-2 text-[#777777]">{selected.meta}</p>}
+              {selected.meta && <p className="type-small mt-2 text-[#777777]">{cleanGalleryMeta(selected.meta)}</p>}
               <p className="type-caption mt-5 inline-block bg-[#F3F3F3] px-3 py-2 uppercase text-[#777777]">
                 {selected.category}
               </p>

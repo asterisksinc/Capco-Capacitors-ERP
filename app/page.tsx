@@ -250,7 +250,7 @@ export default function Home() {
           {whyFeatures.map(([featureTitle, featureBody, cta], index) => (
             <article className="feature-row" key={featureTitle}>
               <div className="feature-image overflow-hidden">
-                <Image src={['/figma/home/why/why-01-metallization.jpg', '/figma/home/why/why-02-certified.jpg', '/figma/home/why/why-03-distribution.jpg'][index]} alt={['Metallized BOPP film roll beside a vacuum metallization chamber', 'BIS, ISO 9001:2015 and CE certifications with CAPCO capacitors', 'CAPCO capacitors loaded for pan-India dealer distribution'][index]} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+                <Image src={['/home/In-House Mettalisation & Winding.png', '/home/BIS, ISO & CE Certified.png', '/figma/home/why/why-03-distribution.jpg'][index]} alt={['In-house metallization and winding equipment', 'BIS, ISO 9001:2015 and CE certifications with CAPCO capacitors', 'CAPCO capacitors loaded for pan-India dealer distribution'][index]} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
               </div>
               <div className="feature-copy">
                 <div><img src="/figma/home/85f0e.svg" alt="" /><h3>{featureTitle}</h3></div>

@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/public/SiteFooter";
 import { CountryPage } from "@/components/public/CountryPage";
 import { countryPages } from "@/lib/countryPages";
 import { canonicalMetadata } from "@/lib/seo";
+import { GlobalSolutionsView } from "@/components/public/GlobalSolutionsView";
 
 const regions = {
   "middle-east": { title: "Middle East OEM Solutions", countries: "UAE, Egypt, Turkey", cities: "Dubai, Abu Dhabi, Cairo, Istanbul", products: "Motor Run Capacitors, PFC Capacitors, Lighting Capacitors", standards: "CE, GSO, ESMA, TSE, EOS", ports: "Jebel Ali, Alexandria, Istanbul ports", freight: "7–14 days sea freight from Chennai" },
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function RegionPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (slug === "global") return <GlobalSolutionsView />;
   // Countries with approved copy get the full country page; others keep the simple regional layout.
   if (countryPages[slug]) return <CountryPage copy={countryPages[slug]} />;
   const region = regions[slug as keyof typeof regions] ?? regions["middle-east"];

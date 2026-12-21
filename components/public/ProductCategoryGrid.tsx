@@ -1,11 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 import Link from "next/link";
-import filmRollsImage from "@/components/public/products/Capco Capacitor Film Rolls.png";
-import fanCapacitorImage from "@/components/public/products/CAPCO_fan_capacitor_product_card_300PPI.png";
-import industrialCapacitorImage from "@/components/public/products/Capco Industrial Capacitor Product Photo.png";
-import centeredCapacitorImage from "@/components/public/products/CAPCO_Capacitor_Product_Centered_4x3.png";
-import customCapacitorImage from "@/components/public/products/Industrial Capacitors Inside Electrical Cabinet.png";
+import filmRollsImage from "@/public/home/MPP.png";
+import fanCapacitorImage from "@/public/home/Fan & Motor Cap.png";
+import industrialCapacitorImage from "@/public/home/PFC.png";
+import centeredCapacitorImage from "@/public/home/Luminaire.png";
+import customCapacitorImage from "@/public/home/Custom.png";
+import existingCapacitorImage from "@/components/public/products/Capco Industrial Capacitor Product Photo.png";
 
 const productLinks = [
   "/products?category=Metalized%20Polypropylene%20Film%20%5B%20MPP%20%5D", "/products?category=Fan%20Capacitors",
@@ -19,7 +20,7 @@ const productCardImages = [
   fanCapacitorImage,
   industrialCapacitorImage,
   centeredCapacitorImage,
-  industrialCapacitorImage,
+  existingCapacitorImage,
   customCapacitorImage,
 ];
 

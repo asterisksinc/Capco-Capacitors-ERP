@@ -1,0 +1,14 @@
+.hero {
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  z-index: 2;
+  position: absolute;
+  inset: auto 0 -1px;
+  height: clamp(28px, 2.9vw, 56px);
+  background: #fff;
+  clip-path: polygon(0 0, 59% 0, 62% 100%, 100% 100%, 0 100%);
+  pointer-events: none;
+}

@@ -22,6 +22,7 @@
 .background { position: absolute; inset: 0 0 -64px; z-index: -2; }
 .image { object-fit: cover; object-position: center; }
 .overlay { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(0deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.42) 50%, rgba(0,0,0,.38) 100%); }
+.readabilityOverlay { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #02020266; }
 .content {
   width: 100%;
   max-width: 1920px;

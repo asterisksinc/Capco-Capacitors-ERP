@@ -219,7 +219,7 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
             </div>
 
             {/* Top-Right Cell */}
-            <div className="p-6 lg:min-h-[481px] lg:p-[24px]">
+            <div className="p-6 lg:min-h-[481px] lg:p-[24px]" style={{ backgroundColor: "#c4c4c43b" }}>
               <h2 className="type-h3 font-normal text-[#020202]">
                 {modelSrc ? "3D Product View" : "Product"}
               </h2>

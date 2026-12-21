@@ -12,10 +12,11 @@ const enquiry = (subject: string) =>
 const FACEBOOK_URL = "https://www.facebook.com/capcocapacitorssocial";
 const INSTAGRAM_URL = "https://www.instagram.com/capco_capacitors/";
 const YOUTUBE_URL = "https://www.youtube.com/@CapcoCapacitors";
+const LINKEDIN_URL = "https://www.linkedin.com/company/capco-capacitors/home/";
 
 const socialLinks = [
   ["Instagram", INSTAGRAM_URL],
-  ["LinkedIn", enquiry("LinkedIn contact")],
+  ["LinkedIn", LINKEDIN_URL],
   ["Facebook", FACEBOOK_URL],
   ["YouTube", YOUTUBE_URL],
 ] as const;

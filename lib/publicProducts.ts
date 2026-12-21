@@ -6,9 +6,12 @@ import centeredCapacitorImage from "@/components/public/products/CAPCO_Capacitor
 import fanCapacitorImage from "@/components/public/products/CAPCO_fan_capacitor_product_card_300PPI.png";
 import motorRunCapacitorImage from "@/components/public/products/CAPCO_motor_run_capacitor_product_card_300PPI.png";
 import motorStartCapacitorImage from "@/components/public/products/CAPCO_motor_start_capacitor_product_card_300PPI.png";
-import submersibleCapacitorImage from "@/components/public/products/CAPCO_submersible_panel_capacitor_product_card_300PPI.png";
 import capacitorBankImage from "@/components/public/products/Centered Capacitor Bank in Industrial Room.png";
 import cabinetCapacitorImage from "@/components/public/products/Industrial Capacitors Inside Electrical Cabinet.png";
+import submersibleHomeImage from "@/public/home/CAPCO_submersible_panel_capacitor_product_card_300PPI (1).png";
+import pfcHomeImage from "@/public/home/PFC.png";
+import customHomeImage from "@/public/home/Custom.png";
+import lightingHomeImage from "@/public/home/light.jpeg";
 
 export type PublicProduct = {
   slug: string;
@@ -67,7 +70,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Motor Capacitors",
     title: "Submersible Panel Capacitor",
     author: "Dan Barcelo",
-    image: submersibleCapacitorImage,
+    image: submersibleHomeImage,
     summary: "Dry-type submersible panel capacitors (10–120 MFD) engineered for heat resistance, moisture protection, and sustained motor efficiency in underground pump installations.",
   },
   {
@@ -85,7 +88,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Luminaire Capacitor",
     title: "Lighting Capacitor",
     author: "CAPCO Team",
-    image: centeredCapacitorImage,
+    image: lightingHomeImage,
     summary: "Dry-type lighting capacitors (1–45 MFD) with inbuilt discharge resistors, engineered for long-life operation and heat resistance in industrial lighting applications.",
   },
   {
@@ -103,7 +106,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Power Factor Capacitors",
     title: "PFC Cylindrical Capacitor",
     author: "CAPCO Team",
-    image: industrialCapacitorImage,
+    image: pfcHomeImage,
     summary: "P2 safety-equipped cylindrical capacitors (0.5–25 KVAR) designed for burst-proof operation, power factor maintenance, and enhanced electrical system stability in low-tension networks.",
   },
   {
@@ -130,7 +133,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Power Factor Capacitors",
     title: "Customized Capacitor",
     author: "CAPCO Team",
-    image: centeredCapacitorImage,
+    image: customHomeImage,
     summary: "Co-engineered electrical, thermal, and mechanical capacitor builds.",
   },
 ];

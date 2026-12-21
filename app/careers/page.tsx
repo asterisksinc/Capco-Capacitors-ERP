@@ -7,6 +7,7 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { PublicNav } from "@/components/public/PublicChrome";
 import { SiteFooter } from "@/components/public/SiteFooter";
+import styles from "./careers.module.css";
 
 const positions = [
   { team: "Engineering", title: "Product & Application Engineer", location: "Hyderabad · Full time", detail: "Own product selection, application sizing and technical conversations with OEM customers." },
@@ -46,7 +47,7 @@ export default function CareersPage() {
 
   return (
     <main className="bg-[#f4f4f1] text-[#020202]">
-      <section className="relative h-[1000px] overflow-hidden bg-[#0b1722] text-white">
+      <section className={`${styles.hero} relative h-[1000px] overflow-hidden bg-[#0b1722] text-white`}>
         <PublicNav variant="overlay" logoSrc="/figma/solutions/capco-logo-white.png" />
         <div
           className="pointer-events-none absolute inset-0"
@@ -66,7 +67,7 @@ export default function CareersPage() {
           <div className="absolute -right-32 top-24 h-[560px] w-[560px] rounded-full border border-[#58c7e8]/30" />
           <div className="absolute -right-12 top-44 h-[380px] w-[380px] rounded-full border border-[#58c7e8]/20" />
         </div>
-        <div className="relative mx-auto grid h-full max-w-[1800px] items-end gap-12 px-6 pb-16 pt-24 lg:grid-cols-[1.15fr_.85fr] lg:px-[60px] lg:pb-24 lg:pt-28">
+        <div className="relative z-10 mx-auto grid h-full max-w-[1800px] items-end gap-12 px-6 pb-16 pt-24 lg:grid-cols-[1.15fr_.85fr] lg:px-[60px] lg:pb-24 lg:pt-28">
           <div>
             <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[.12em] text-[#58c7e8]"><span className="h-1.5 w-1.5 bg-[#58c7e8]" /> Careers at CAPCO</p>
             <h1 className="mt-7 max-w-[850px] text-[clamp(54px,8vw,118px)] font-normal leading-[.92] tracking-[-.065em]">Build what keeps the world moving.</h1>
