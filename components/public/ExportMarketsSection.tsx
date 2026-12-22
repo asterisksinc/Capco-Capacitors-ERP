@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import { MapPin } from "lucide-react";
 import Link from "next/link";
 
-type Region = {
+export type ExportRegion = {
   code: string;
   name: string;
   summary: string;
@@ -11,7 +12,7 @@ type Region = {
 };
 
 /** Content approximates the Figma frame; adjust countries/standards as needed. */
-const REGIONS: readonly Region[] = [
+const REGIONS: readonly ExportRegion[] = [
   {
     code: "01",
     name: "Middle East & GCC",
@@ -77,7 +78,25 @@ const countryRegionHref: Record<string, string> = {
   Mexico: "/regions/usa",
 };
 
-export default function ExportMarketsSection() {
+type ExportMarketsProps = {
+  eyebrow?: string;
+  title?: ReactNode;
+  description?: ReactNode;
+  regions?: readonly ExportRegion[];
+  /** Pass an empty array to hide the stats strip. */
+  stats?: readonly { value: string; label: string }[];
+};
+
+const DEFAULT_TITLE = <>Serving OEMs &amp; Distributors<br className="hidden sm:block" /> in 9+ Countries</>;
+const DEFAULT_DESCRIPTION = "With manufacturing built to Indian and international standards, CAPCO ships capacitors with the certification and documentation each market requires, backed by export-grade packaging and dependable lead times.";
+
+export default function ExportMarketsSection({
+  eyebrow = "Export Markets",
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+  regions = REGIONS,
+  stats = STATS,
+}: ExportMarketsProps = {}) {
   return (
     <section
       id="export-markets"
@@ -90,23 +109,20 @@ export default function ExportMarketsSection() {
           <div className="max-w-[900px]">
             <p className="type-small inline-flex items-center gap-2 font-medium uppercase tracking-normal text-[#020202]">
               <span className="h-[6px] w-[6px] bg-[#58C7E8]" />
-              Export Markets
+              {eyebrow}
             </p>
             <h2 className="type-h2 mt-5 font-normal text-[#020202]">
-              Serving OEMs &amp; Distributors
-              <br className="hidden sm:block" /> in 9+ Countries
+              {title}
             </h2>
           </div>
           <p className="type-body max-w-[620px] text-[#595959] lg:pt-6">
-            With manufacturing built to Indian and international standards, CAPCO ships capacitors
-            with the certification and documentation each market requires, backed by export-grade
-            packaging and dependable lead times.
+            {description}
           </p>
         </div>
 
         {/* Stats strip */}
-        <div className="mt-10 grid grid-cols-2 border-y border-[#DBDBDB] lg:mt-[56px] lg:grid-cols-4">
-          {STATS.map(({ value, label }, i) => (
+        {stats.length > 0 && <div className="mt-10 grid grid-cols-2 border-y border-[#DBDBDB] lg:mt-[56px] lg:grid-cols-4">
+          {stats.map(({ value, label }, i) => (
             <div
               key={label}
               className={`flex items-baseline gap-3 px-1 py-5 lg:px-6 ${
@@ -121,11 +137,11 @@ export default function ExportMarketsSection() {
               </span>
             </div>
           ))}
-        </div>
+        </div>}
 
         {/* Region cards */}
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:mt-10">
-          {REGIONS.map(({ code, name, summary, countries, compliance, products }) => (
+        <div className={`mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 ${regions.length === 3 ? "xl:grid-cols-3" : "xl:grid-cols-4"}`}>
+          {regions.map(({ code, name, summary, countries, compliance, products }) => (
             <article
               key={code}
               style={clip(32)}
@@ -146,7 +162,7 @@ export default function ExportMarketsSection() {
               </h3>
               <p className="type-small mt-3 leading-[1.55] text-[#595959]">{summary}</p>
 
-              <ul className="mt-5 flex flex-wrap gap-2">
+              {countries.length > 0 && <ul className="mt-5 flex flex-wrap gap-2">
                 {countries.map((c) => (
                   <li
                     key={c}
@@ -158,7 +174,7 @@ export default function ExportMarketsSection() {
                     </Link>
                   </li>
                 ))}
-              </ul>
+              </ul>}
 
               <dl className="mt-auto pt-6">
                 <div className="flex justify-between gap-4 border-t border-[#DBDBDB] py-3 text-[12px]">

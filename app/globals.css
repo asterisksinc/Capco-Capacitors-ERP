@@ -56,29 +56,10 @@ select {
   font: inherit;
 }
 
-/* Contact reference layout: compact engineering enquiry fields on desktop. */
-#general-enquiry input:not([type="checkbox"]),
-#general-enquiry select {
-  min-height: 30px;
-  height: 30px;
-  font-size: 11px;
-}
-
-#general-enquiry textarea {
-  min-height: 70px;
-  height: 70px;
-  font-size: 11px;
-}
-
 #open-positions {
   display: none;
 }
 
-
-#general-enquiry label,
-#general-enquiry legend {
-  font-size: 10px;
-}
 
 .breadcrumbs {
   white-space: nowrap;

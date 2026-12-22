@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import filmRollsImage from "@/components/public/products/Capco Capacitor Film Rolls.png";
-import applianceCapacitorImage from "@/components/public/products/CAPCO_AC_Refrigerator_Washing_Machine_Capacitor_Product_Card_300PPI.png";
 import centeredCapacitorImage from "@/components/public/products/CAPCO_Capacitor_Product_Centered_4x3.png";
 import fanCapacitorImage from "@/components/public/products/CAPCO_fan_capacitor_product_card_300PPI.png";
 import motorRunCapacitorImage from "@/components/public/products/CAPCO_motor_run_capacitor_product_card_300PPI.png";
@@ -78,7 +77,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Fan Capacitors",
     title: "A.C. / Refrigeration / Washing Machine Capacitor",
     author: "Dan Barcelo",
-    image: applianceCapacitorImage,
+    image: "/products/ac-refrigeration-capacitor.jpg",
     summary: "P2 safety-equipped capacitors for air conditioners, refrigerators, and washing machines—delivering burst-proof reliability, self-healing performance, and enhanced motor efficiency.",
   },
   {
