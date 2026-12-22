@@ -5,16 +5,17 @@ import Link from "next/link";
 import { useState } from "react";
 import CrossFade from "@/components/public/CrossFade";
 
-/** One production-line video per step: [step, video name in /public/process, title, tagline, description, metric, CTA]. */
+/** [step, media, title, tagline, description, metric, CTA]. Media is a video name in /public/process, or an image path starting with "/". */
 const manufacturingSteps = [
-  ["01", "winding-1", "Winding", "Building the Capacitor Core", "Precisely controlled film winding forms compact capacitor elements engineered for consistent electrical performance.", "Automated winding process", "Explore Winding"],
-  ["02", "winding-2", "Automatic Winding", "Tension-Controlled Precision", "Automatic winding machines hold film tension and alignment steady, so every element is wound to the same specification.", "Consistent element geometry", "Explore Winding"],
-  ["03", "spraying", "Spraying", "Reliable Electrical Contact", "The ends of wound capacitor elements are metal-sprayed to establish electrical contact and prepare them for terminal connections.", "Consistent end-contact formation", "Explore Spraying"],
-  ["04", "soldering-1", "Soldering", "Secure Terminal Connections", "Terminals and connecting components are joined to the capacitor elements to establish dependable electrical pathways.", "Secure electrical connections", "Explore Soldering"],
-  ["05", "soldering-2", "Terminal Soldering", "Leads Fixed for the Long Run", "Lead wires and terminals are soldered and clamped in position so each connection stays sound through handling and service.", "Dependable lead joints", "Explore Soldering"],
-  ["06", "epoxy", "Epoxy", "Protection Built Into Every Unit", "Epoxy encapsulation helps protect applicable capacitor assemblies against environmental exposure and supports electrical insulation.", "Protective encapsulation", "Explore Epoxy"],
-  ["07", "testing", "Testing", "Every Unit Checked", "Finished capacitors go through electrical checks for capacitance, leakage and withstand before they move on to marking.", "Electrical verification", "Explore Quality Control"],
-  ["08", "test-print-pack", "Test, Print & Pack", "Verified. Identified. Ready.", "Finished units undergo electrical checks, product identification and careful packaging before they are cleared for dispatch.", "Testing and batch identification", "Explore Quality Control"],
+  ["01", "/about/process-metallisation.jpg", "Metallisation", "Precision Metal Deposition", "Conductive metal layers are deposited onto polypropylene film to create the dielectric material used in capacitor manufacturing.", "In-house metallisation", "Explore Metallisation"],
+  ["02", "winding-1", "Winding", "Building the Capacitor Core", "Precisely controlled film winding forms compact capacitor elements engineered for consistent electrical performance.", "Automated winding process", "Explore Winding"],
+  ["03", "winding-2", "Automatic Winding", "Tension-Controlled Precision", "Automatic winding machines hold film tension and alignment steady, so every element is wound to the same specification.", "Consistent element geometry", "Explore Winding"],
+  ["04", "spraying", "Spraying", "Reliable Electrical Contact", "The ends of wound capacitor elements are metal-sprayed to establish electrical contact and prepare them for terminal connections.", "Consistent end-contact formation", "Explore Spraying"],
+  ["05", "soldering-1", "Soldering", "Secure Terminal Connections", "Terminals and connecting components are joined to the capacitor elements to establish dependable electrical pathways.", "Secure electrical connections", "Explore Soldering"],
+  ["06", "soldering-2", "Terminal Soldering", "Leads Fixed for the Long Run", "Lead wires and terminals are soldered and clamped in position so each connection stays sound through handling and service.", "Dependable lead joints", "Explore Soldering"],
+  ["07", "epoxy", "Epoxy", "Protection Built Into Every Unit", "Epoxy encapsulation helps protect applicable capacitor assemblies against environmental exposure and supports electrical insulation.", "Protective encapsulation", "Explore Epoxy"],
+  ["08", "testing", "Testing", "Every Unit Checked", "Finished capacitors go through electrical checks for capacitance, leakage and withstand before they move on to marking.", "Electrical verification", "Explore Quality Control"],
+  ["09", "test-print-pack", "Test, Print & Pack", "Verified. Identified. Ready.", "Finished units undergo electrical checks, product identification and careful packaging before they are cleared for dispatch.", "Testing and batch identification", "Explore Quality Control"],
 ] as const;
 
 function StepVideo({ name, label }: { name: string; label: string }) {
@@ -47,14 +48,16 @@ export default function ManufacturingProcessSection({ id = "process", className 
           <div className="flex flex-col gap-6">
             <CrossFade items={manufacturingSteps} activeIndex={processIndex} className="w-full" render={(step, index) => (
               <figure style={{ clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)" }} className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4F4F4]">
-                {index === processIndex
-                  ? <StepVideo name={step[1]} label={step[2]} />
-                  : <img src={`/process/${step[1]}.jpg`} alt={step[2]} loading="lazy" className="h-full w-full object-cover" />}
+                {step[1].startsWith("/")
+                  ? <img src={step[1]} alt={step[2]} loading="lazy" className="h-full w-full object-cover" />
+                  : index === processIndex
+                    ? <StepVideo name={step[1]} label={step[2]} />
+                    : <img src={`/process/${step[1]}.jpg`} alt={step[2]} loading="lazy" className="h-full w-full object-cover" />}
                 <figcaption className="absolute left-4 top-4 inline-flex items-center gap-2 bg-white/90 px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.06em] text-[#020202] backdrop-blur-sm"><span className="h-1.5 w-1.5 bg-[#58C7E8]" />Step {step[0]} · {step[2]}</figcaption>
               </figure>
             )} />
             <div className="flex items-center gap-4">
-              <span className="font-mono text-xs text-[#595959]" aria-live="polite">{activeProcess[0]}/08</span>
+              <span className="font-mono text-xs text-[#595959]" aria-live="polite">{activeProcess[0]}/{String(manufacturingSteps.length).padStart(2, "0")}</span>
               <button type="button" aria-label="Previous process step" onClick={() => setProcessIndex((prev) => (prev + manufacturingSteps.length - 1) % manufacturingSteps.length)} className="grid h-[52px] w-[52px] cursor-pointer place-items-center rounded-[8px] bg-[#F4F4F4] transition hover:bg-[#E8E8E8]"><img src="/figma/solutions/a96fb.svg" alt="" aria-hidden="true" className="rotate-180" /></button>
               <button type="button" aria-label="Next process step" onClick={() => setProcessIndex((prev) => (prev + 1) % manufacturingSteps.length)} className="grid h-[52px] w-[52px] cursor-pointer place-items-center rounded-[8px] bg-[#F4F4F4] transition hover:bg-[#E8E8E8]"><img src="/figma/solutions/a96fb.svg" alt="" aria-hidden="true" /></button>
             </div>
