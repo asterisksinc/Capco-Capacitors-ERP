@@ -111,7 +111,7 @@ export function OemSolutionView() {
             {/* Left Column: Leybold Vacuum Machine */}
             <div className="relative min-h-[380px] w-full lg:min-h-[580px]">
               <img
-                src="/figma/solutions/15515.png"
+                src="/home/about.png"
                 alt="CAPCO high-vacuum Leybold metallization chamber"
                 className="h-full w-full object-cover lg:rounded-l-[24px]"
               />

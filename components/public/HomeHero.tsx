@@ -58,7 +58,7 @@ function HeroButton({ action, icon, className }: { action: HeroAction; icon: str
  */
 export default function HomeHero({
   id = "home-title",
-  image = "/home/HERO SECTION.png",
+  image = "/home/home.png",
   imageAlt = "CAPCO capacitor manufacturing floor with metallized film winding lines and finished capacitors",
   description = (
     <>

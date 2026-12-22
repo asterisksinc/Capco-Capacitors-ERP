@@ -41,6 +41,11 @@
 .certification > img { flex: none; }
 .certification span { font-size: calc(16 * var(--u)); line-height: 1; }
 .certification p { margin-top: calc(8 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1; }
+.oemStats { display: grid; grid-template-columns: repeat(3, 1fr); min-height: calc(180 * var(--u)); border-bottom: 1px solid #1212121a; }
+.oemStats > div { display: flex; flex-direction: column; justify-content: center; gap: calc(14 * var(--u)); padding-inline: calc(60 * var(--u)); border-right: 1px solid #1212121a; }
+.oemStats > div:last-child { border-right: 0; }
+.oemStats strong { font-size: calc(40 * var(--u)); font-weight: 400; line-height: 1; letter-spacing: -.04em; }
+.oemStats span { font-size: calc(14 * var(--u)); color: #595959; }
 .overview { padding: calc(120 * var(--u)) calc(60 * var(--u)) calc(24 * var(--u)); }
 .overviewHeading { display: flex; justify-content: space-between; align-items: center; gap: calc(80 * var(--u)); padding-block: calc(100 * var(--u)); }
 .overviewHeading > div { width: calc(680 * var(--u)); }
@@ -247,6 +252,10 @@
   .heroButtons .consultButton { width: 274px; }
   .certifications { position: relative; top: auto; right: auto; flex-wrap: wrap; gap: 20px 24px; z-index: 1; order: 3; margin-top: 36px; }
   .certification span, .certification p { font-size: 11px; }
+  .oemStats { min-height: 132px; }
+  .oemStats > div { padding-inline: 22px; gap: 10px; }
+  .oemStats strong { font-size: 26px; }
+  .oemStats span { font-size: 11px; }
   .overview { padding: 64px 22px 24px; }
   .overviewHeading { flex-direction: column; gap: 26px; padding: 0 0 32px; align-items: flex-start; }
   .overviewHeading > div, .overviewHeading > p { width: 100%; }

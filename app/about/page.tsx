@@ -15,7 +15,7 @@ import HomeHero from "@/components/public/HomeHero";
 import { CertificationStrip } from "@/components/public/CertificationStrip";
 import ManufacturingProcessSection from "@/components/public/ManufacturingProcessSection";
 import { clientTickerLogos } from "@/components/public/clientTickerLogos";
-import aboutHero from "@/components/public/abouthero.png";
+import aboutHero from "@/public/home/about hero.png";
 
 const JOURNEY_HIGHLIGHTS = [
   {

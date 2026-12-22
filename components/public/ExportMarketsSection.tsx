@@ -82,7 +82,7 @@ export default function ExportMarketsSection() {
     <section
       id="export-markets"
       style={{ background: "linear-gradient(180deg, #F4F4F4 0%, #EEFAFF 100%)" }}
-      className="px-6 py-14 lg:px-[60px] lg:py-[80px]"
+      className="px-6 py-16 lg:px-[60px] lg:py-[100px]"
     >
       <div className="mx-auto max-w-[1800px]">
         {/* Header */}

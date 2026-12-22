@@ -57,18 +57,19 @@ export default function CareersPage() {
             decoding="auto"
             width="2400"
             height="1350"
-            src="https://framerusercontent.com/images/3rEgq5DnTERESBVlExYnBFpMs.webp?width=2400&height=1350"
+            src="/home/CAREERS HERO.png"
             alt=""
             className="block h-full w-full object-cover object-center"
           />
         </div>
+        <div className="pointer-events-none absolute inset-0 bg-[#3f464d]/55" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
           <div className="absolute inset-0 bg-[linear-gradient(rgba(88,199,232,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(88,199,232,.12)_1px,transparent_1px)] bg-[size:72px_72px]" />
           <div className="absolute -right-32 top-24 h-[560px] w-[560px] rounded-full border border-[#58c7e8]/30" />
           <div className="absolute -right-12 top-44 h-[380px] w-[380px] rounded-full border border-[#58c7e8]/20" />
         </div>
         <div className="relative z-10 mx-auto grid h-full max-w-[1800px] items-end gap-12 px-6 pb-16 pt-24 lg:grid-cols-[1.15fr_.85fr] lg:px-[60px] lg:pb-24 lg:pt-28">
-          <div>
+          <div className="-translate-y-16 lg:-translate-y-40">
             <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[.12em] text-[#58c7e8]"><span className="h-1.5 w-1.5 bg-[#58c7e8]" /> Careers at CAPCO</p>
             <h1 className="mt-7 max-w-[850px] text-[clamp(54px,8vw,118px)] font-normal leading-[.92] tracking-[-.065em]">Build what keeps the world moving.</h1>
             <p className="type-lead mt-8 max-w-[560px] text-white/75">We design, manufacture and deliver the components behind the motors, machines and infrastructure people rely on every day.</p>

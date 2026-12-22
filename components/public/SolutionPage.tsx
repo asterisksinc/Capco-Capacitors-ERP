@@ -60,6 +60,25 @@ function Hero({ industrial }: { industrial: boolean }) {
   </section>;
 }
 
+function OemStats() {
+  const stats = [
+    ["32+ Years", "Manufacturing"],
+    ["5,000+", "Manufacturers Served"],
+    ["15+", "Export Countries"],
+  ] as const;
+
+  return (
+    <section className={styles.oemStats} aria-label="CAPCO at a glance">
+      {stats.map(([value, label]) => (
+        <div key={label}>
+          <strong>{value}</strong>
+          <span>{label}</span>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function OemOverview() {
   const [active, setActive] = useState<number | null>(0);
   return <section id="oem-overview" className={styles.overview}>
@@ -268,6 +287,7 @@ export function SolutionPage({ variant }: { variant: "oem" | "industrial" }) {
   const industrial = variant === "industrial";
   return <main className={styles.page} data-variant={variant}>
     <Hero industrial={industrial} />
+    {!industrial && <OemStats />}
     {industrial ? <><IndustrialIntro /><IndustrialServices /></> : <><OemOverview /><DevelopmentProcess /></>}
     <PartnerStrip />
     {industrial ? <><ProductCategories /><SuccessStories /><Faqs industrial /><Footprint /><Facilities /></> : <><SuccessStories /><ProductCategories /><Footprint /><Journey /><Faqs industrial={false} /></>}

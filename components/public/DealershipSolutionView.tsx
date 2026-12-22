@@ -141,7 +141,7 @@ export function DealershipSolutionView() {
       {/* 1. Hero (shared with the home page) */}
       <HomeHero
         id="dealership-hero-title"
-        image="/figma/solutions/heroes/dealership-hero.jpg"
+        image="/home/dealership.png"
         imageAlt="CAPCO dealer partnership handshake outside the CAPCO Capacitors plant"
         overlay
         description={<>Join India&apos;s most trusted capacitor dealer network: competitive margins, co-branded marketing support, and 30+ years of brand equity behind every sale.</>}
