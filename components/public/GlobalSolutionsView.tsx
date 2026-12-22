@@ -57,7 +57,7 @@ const PRODUCTS_LINE = "Motor, fan, appliance, lighting & PFC";
 const REGIONS: readonly ExportRegion[] = [
   {
     code: "01",
-    name: "Middle East",
+    name: "Middle East & GCC",
     summary: "Supplying buyers in the Middle East since CAPCO began exporting in 2012.",
     countries: [],
     compliance: "Reviewed per destination",
