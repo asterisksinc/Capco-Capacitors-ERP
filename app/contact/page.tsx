@@ -358,30 +358,28 @@ export default function ContactPage() {
   const oemSectionRef = useRef<HTMLDivElement>(null);
   const exportSectionRef = useRef<HTMLDivElement>(null);
 
-  const selectCategory = (tab: ActiveTab) => {
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  // Tab clicks swap the fields in place; the form card itself never moves.
+  const selectCategory = (tab: ActiveTab) => setActiveTab(tab);
+
+  // Deep links (#dealership, ?category=oem#enquiry-form, ...) also bring the form into view.
+  const openCategoryFromLink = (tab: ActiveTab) => {
     setActiveTab(tab);
-    requestAnimationFrame(() => {
-      const refMap = {
-        general: generalSectionRef,
-        dealership: dealershipSectionRef,
-        oem: oemSectionRef,
-        export: exportSectionRef,
-      };
-      refMap[tab].current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    requestAnimationFrame(() => tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
   useEffect(() => {
     const syncFromHash = () => {
       const hash = window.location.hash.replace("#", "");
       if (hash === "dealership-application" || hash === "dealership") {
-        selectCategory("dealership");
+        openCategoryFromLink("dealership");
       } else if (hash === "oem-solutions" || hash === "oem") {
-        selectCategory("oem");
+        openCategoryFromLink("oem");
       } else if (hash === "global-export" || hash === "export") {
-        selectCategory("export");
+        openCategoryFromLink("export");
       } else if (hash === "general-enquiry") {
-        selectCategory("general");
+        openCategoryFromLink("general");
       } else {
         // Site-wide CTAs link to /contact?category=<x>#enquiry-form: open the matching form.
         const category = new URLSearchParams(window.location.search).get("category");
@@ -394,7 +392,7 @@ export default function ContactPage() {
           apfc: "general",
           bulk: "general",
         };
-        if (category && fromCategory[category]) selectCategory(fromCategory[category]);
+        if (category && fromCategory[category]) openCategoryFromLink(fromCategory[category]);
       }
     };
     syncFromHash();
@@ -678,14 +676,29 @@ export default function ContactPage() {
             <h1 className="type-display max-w-[1458px] font-normal text-[#020202]">
               Engineering Support, Dealership Onboarding &amp; Global Supply
             </h1>
-            <div className="flex w-full max-w-[520px] border-t border-[#E4E4E4]/50 pt-5">
+            <div
+              ref={tabsRef}
+              id="enquiry-form"
+              role="tablist"
+              aria-label="Enquiry type"
+              className="grid w-full max-w-[900px] scroll-mt-28 auto-cols-[minmax(max-content,1fr)] grid-flow-col gap-2 overflow-x-auto bg-[#F4F4F4] p-2.5 [scrollbar-width:none]"
+            >
               {([
                 ["general-enquiry", "General Enquiry", "general"],
                 ["dealership-application", "Dealership", "dealership"],
                 ["oem-solutions", "OEM Engineering", "oem"],
                 ["global-export", "Global Export", "export"],
               ] as const).map(([id, title, category]) => (
-                <button key={id} type="button" onClick={() => selectCategory(category)} aria-label={title} aria-expanded={activeTab === category} className={`group flex h-[28px] flex-1 cursor-pointer items-center justify-center whitespace-nowrap px-2 text-center text-[9px] leading-none transition ${activeTab === category ? "bg-[#58C7E8] font-medium text-white" : "bg-[#F4F4F4] text-[#020202] hover:bg-[#E8E8E8]"}`} style={activeTab === category ? { clipPath: "polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%)" } : undefined}>
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === category}
+                  aria-controls={id}
+                  onClick={() => selectCategory(category)}
+                  className={`flex h-[48px] cursor-pointer items-center justify-center whitespace-nowrap px-5 text-center text-[13px] uppercase leading-none transition sm:h-[60px] sm:px-7 sm:text-[17px] ${activeTab === category ? "bg-[#58C7E8] text-white" : "text-[#020202] hover:text-[#58C7E8]"}`}
+                  style={activeTab === category ? { clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%)" } : undefined}
+                >
                   <span>{title}</span>
                 </button>
               ))}
@@ -702,7 +715,7 @@ export default function ContactPage() {
           <div
             ref={generalSectionRef}
             id="general-enquiry"
-            className="scroll-mt-28 flex flex-col items-start gap-8"
+            className={activeTab === "general" ? "flex flex-col items-start gap-8" : "hidden"}
           >
             <button
               type="button"
@@ -1086,13 +1099,12 @@ export default function ContactPage() {
             )}
           </div>
 
-          <div className="h-px w-full bg-[#E4E4E4]/50" />
 
           {/* 2. Dealership Application */}
           <div
             ref={dealershipSectionRef}
             id="dealership-application"
-            className="scroll-mt-28 flex flex-col items-start gap-8 xl:flex-row xl:items-start xl:gap-[42px]"
+            className={activeTab === "dealership" ? "flex flex-col items-start gap-8" : "hidden"}
           >
             <button
               type="button"
@@ -1118,13 +1130,13 @@ export default function ContactPage() {
               <>
                 <div
                   aria-hidden="true"
-                  className="hidden xl:flex xl:h-[43px] xl:w-[260px] xl:shrink-0 xl:items-center"
+                  className="hidden"
                 >
                   <div className="h-[2px] w-full bg-[#F1F1F1]" />
                 </div>
 
                 <div
-                  className="w-full bg-[#F4F4F4] p-5 sm:p-8 lg:p-[42px] xl:max-w-[1135px] xl:flex-1"
+                  className="w-full bg-[#F4F4F4] p-5 sm:p-8 lg:p-[24px]"
                   style={{
                     clipPath:
                       "polygon(0 0, 100% 0, 100% calc(100% - 42px), calc(100% - 42px) 100%, 0 100%)",
@@ -1673,13 +1685,12 @@ export default function ContactPage() {
             )}
           </div>
 
-          <div className="h-px w-full bg-[#E4E4E4]/50" />
 
           {/* 3. OEM Solutions & Engineering */}
           <div
             ref={oemSectionRef}
             id="oem-solutions"
-            className="scroll-mt-28 flex flex-col items-start gap-8 xl:flex-row xl:items-start xl:gap-[42px]"
+            className={activeTab === "oem" ? "flex flex-col items-start gap-8" : "hidden"}
           >
             <button
               type="button"
@@ -1705,13 +1716,13 @@ export default function ContactPage() {
               <>
                 <div
                   aria-hidden="true"
-                  className="hidden xl:flex xl:h-[43px] xl:w-[199px] xl:shrink-0 xl:items-center"
+                  className="hidden"
                 >
                   <div className="h-[2px] w-full bg-[#F1F1F1]" />
                 </div>
 
                 <div
-                  className="w-full bg-[#F4F4F4] p-5 sm:p-8 lg:p-[42px] xl:max-w-[1135px] xl:flex-1"
+                  className="w-full bg-[#F4F4F4] p-5 sm:p-8 lg:p-[24px]"
                   style={{
                     clipPath:
                       "polygon(0 0, 100% 0, 100% calc(100% - 42px), calc(100% - 42px) 100%, 0 100%)",
@@ -2246,13 +2257,12 @@ export default function ContactPage() {
             )}
           </div>
 
-          <div className="h-px w-full bg-[#E4E4E4]/50" />
 
           {/* 4. Global Footprint & Export */}
           <div
             ref={exportSectionRef}
             id="global-export"
-            className="scroll-mt-28 flex flex-col items-start gap-8 xl:flex-row xl:items-start xl:gap-[42px]"
+            className={activeTab === "export" ? "flex flex-col items-start gap-8" : "hidden"}
           >
             <button
               type="button"
@@ -2278,13 +2288,13 @@ export default function ContactPage() {
               <>
                 <div
                   aria-hidden="true"
-                  className="hidden xl:flex xl:h-[43px] xl:w-[235px] xl:shrink-0 xl:items-center"
+                  className="hidden"
                 >
                   <div className="h-[2px] w-full bg-[#F1F1F1]" />
                 </div>
 
                 <div
-                  className="w-full bg-[#F4F4F4] p-5 sm:p-8 lg:p-[42px] xl:max-w-[1135px] xl:flex-1"
+                  className="w-full bg-[#F4F4F4] p-5 sm:p-8 lg:p-[24px]"
                   style={{
                     clipPath:
                       "polygon(0 0, 100% 0, 100% calc(100% - 42px), calc(100% - 42px) 100%, 0 100%)",
@@ -2683,7 +2693,6 @@ export default function ContactPage() {
             )}
           </div>
 
-          <div className="h-px w-full bg-[#E4E4E4]/50" />
         </div>
       </section>
 

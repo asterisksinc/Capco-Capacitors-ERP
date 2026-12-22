@@ -141,8 +141,8 @@ export function DealershipSolutionView() {
       {/* 1. Hero (shared with the home page) */}
       <HomeHero
         id="dealership-hero-title"
-        image="/home/dealership.png"
-        imageAlt="CAPCO dealer partnership handshake outside the CAPCO Capacitors plant"
+        image="/solutions/dealership-hero.jpg"
+        imageAlt="CAPCO representative shaking hands with a dealer inside a showroom stocked with CAPCO capacitors"
         overlay
         description={<>Join India&apos;s most trusted capacitor dealer network: competitive margins, co-branded marketing support, and 30+ years of brand equity behind every sale.</>}
         tags={["1,000+ Authorised Dealers", "20+ States Covered"]}

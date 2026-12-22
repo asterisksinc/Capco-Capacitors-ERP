@@ -58,8 +58,8 @@ function HeroButton({ action, icon, className }: { action: HeroAction; icon: str
  */
 export default function HomeHero({
   id = "home-title",
-  image = "/home/home.png",
-  imageAlt = "CAPCO capacitor manufacturing floor with metallized film winding lines and finished capacitors",
+  image = "/home/hero-factory.jpg",
+  imageAlt = "CAPCO team on the capacitor manufacturing floor with assembly lines, spray booth and packed finished capacitors",
   description = (
     <>
       BIS-certified Motor Run, PFC, Lighting &amp; custom capacitors. In-house Leybold metallization, Metar winding, and 1,000+ dealers pan-India.

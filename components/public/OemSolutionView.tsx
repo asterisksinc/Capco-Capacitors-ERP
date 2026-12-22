@@ -16,7 +16,6 @@ import {
   PublicFaqSection,
 } from "@/components/public/PublicChrome";
 import { exportMarkets, WhereWeOperateSection } from "@/components/public/WhereWeOperateSection";
-import globalHero from "@/components/public/gobalhero.png";
 
 const oemCapabilities = [
   {
@@ -74,8 +73,9 @@ export function OemSolutionView() {
       {/* 1. Hero (shared with the home page) */}
       <HomeHero
         id="oem-hero-title"
-        image={globalHero}
-        imageAlt="CAPCO advanced capacitor manufacturing line"
+        image="/solutions/oem-hero.jpg"
+        imageAlt="CAPCO engineers reviewing motor-run capacitors and an opened electric motor with an OEM team on the factory floor"
+        overlay
         description={<>Co-engineered capacitor solutions, vertically integrated manufacturing, and dedicated support for India&apos;s most leading equipment manufacturers.</>}
         largeDescription
         tags={["1,000+ Authorised Dealers", "20+ States Covered"]}
@@ -108,11 +108,11 @@ export function OemSolutionView() {
 
           {/* Interactive Card */}
           <div className="mt-14 overflow-hidden rounded-[24px] bg-[#F5F5F5] lg:grid lg:grid-cols-2">
-            {/* Left Column: Leybold Vacuum Machine */}
+            {/* Left Column: OEM co-engineering photo */}
             <div className="relative min-h-[380px] w-full lg:min-h-[580px]">
               <img
-                src="/home/about.png"
-                alt="CAPCO high-vacuum Leybold metallization chamber"
+                src="/solutions/oem-equipment.jpg"
+                alt="CAPCO engineer checking a motor-run capacitor against a technical drawing beside motors, AC units and capacitor samples"
                 className="h-full w-full object-cover lg:rounded-l-[24px]"
               />
             </div>

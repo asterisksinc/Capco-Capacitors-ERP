@@ -200,8 +200,8 @@ export function IndustrialEnquirySolutionView() {
       {/* 1. Hero (shared with the home page) */}
       <HomeHero
         id="industrial-hero-title"
-        image="/figma/solutions/heroes/industrial-hero.jpg"
-        imageAlt="Industrial manufacturing plant with power infrastructure at dusk"
+        image="/solutions/industrial-hero.jpg"
+        imageAlt="CAPCO engineers inspecting an APFC panel fitted with CAPCO power factor correction capacitors in an industrial plant"
         overlay
         description={<>CAPCO provides power factor audits, APFC panel integration support, and bulk capacitor supply (0.5–25 KVAR, up to 150 KVAR banks) for industrial buyers seeking to reduce electricity demand charges, improve voltage stability, and minimize equipment downtime.</>}
         tags={["Reduce Energy Costs", "Improve Power Quality"]}
