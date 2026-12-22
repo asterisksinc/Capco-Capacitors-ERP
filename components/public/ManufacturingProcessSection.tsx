@@ -5,40 +5,28 @@ import Link from "next/link";
 import { useState } from "react";
 import CrossFade from "@/components/public/CrossFade";
 
+/** One production-line video per step: [step, video name in /public/process, title, tagline, description, metric, CTA]. */
 const manufacturingSteps = [
-  ["01", "/about/process-metallisation.jpg", "Metallisation", "Precision Metal Deposition", "Conductive metal layers are deposited onto polypropylene film to create the dielectric material used in capacitor manufacturing.", "In-house metallisation", "Explore Metallisation"],
-  ["02", "/figma/home/process/step-01-raw-film.jpg", "Slitting", "Accuracy in Every Roll", "Metallised film is slit into precise widths to meet the dimensional requirements of different capacitor designs.", "Precision-width film rolls", "Explore Slitting"],
-  ["03", "/figma/home/process/step-03-winding.jpg", "Winding", "Building the Capacitor Core", "Precisely controlled film winding forms compact capacitor elements engineered for consistent electrical performance.", "Automated winding process", "Explore Winding"],
-  ["04", "/figma/home/process/step-04-encapsulation.jpg", "Spraying", "Reliable Electrical Contact", "The ends of wound capacitor elements are metal-sprayed to establish electrical contact and prepare them for terminal connections.", "Consistent end-contact formation", "Explore Spraying"],
-  ["05", "/figma/home/process/step-05-testing.jpg", "Soldering", "Secure Terminal Connections", "Terminals and connecting components are joined to the capacitor elements to establish dependable electrical pathways.", "Secure electrical connections", "Explore Soldering"],
-  ["06", "/figma/home/process/step-04-encapsulation.jpg", "Epoxy", "Protection Built Into Every Unit", "Epoxy encapsulation helps protect applicable capacitor assemblies against environmental exposure and supports electrical insulation.", "Protective encapsulation", "Explore Epoxy"],
-  ["07", "/figma/home/process/step-05-testing.jpg", "Test, Print & Pack", "Verified. Identified. Ready.", "Finished units undergo electrical checks, product identification and careful packaging before they are cleared for dispatch.", "Testing and batch identification", "Explore Quality Control"],
-  ["08", "/figma/home/process/step-01-raw-film.jpg", "Finished Goods", "Ready for Reliable Delivery", "Approved products are organized and managed as finished inventory, supporting dependable order fulfilment and distribution.", "Finished-goods inventory", "Explore Finished Goods"],
+  ["01", "winding-1", "Winding", "Building the Capacitor Core", "Precisely controlled film winding forms compact capacitor elements engineered for consistent electrical performance.", "Automated winding process", "Explore Winding"],
+  ["02", "winding-2", "Automatic Winding", "Tension-Controlled Precision", "Automatic winding machines hold film tension and alignment steady, so every element is wound to the same specification.", "Consistent element geometry", "Explore Winding"],
+  ["03", "spraying", "Spraying", "Reliable Electrical Contact", "The ends of wound capacitor elements are metal-sprayed to establish electrical contact and prepare them for terminal connections.", "Consistent end-contact formation", "Explore Spraying"],
+  ["04", "soldering-1", "Soldering", "Secure Terminal Connections", "Terminals and connecting components are joined to the capacitor elements to establish dependable electrical pathways.", "Secure electrical connections", "Explore Soldering"],
+  ["05", "soldering-2", "Terminal Soldering", "Leads Fixed for the Long Run", "Lead wires and terminals are soldered and clamped in position so each connection stays sound through handling and service.", "Dependable lead joints", "Explore Soldering"],
+  ["06", "epoxy", "Epoxy", "Protection Built Into Every Unit", "Epoxy encapsulation helps protect applicable capacitor assemblies against environmental exposure and supports electrical insulation.", "Protective encapsulation", "Explore Epoxy"],
+  ["07", "testing", "Testing", "Every Unit Checked", "Finished capacitors go through electrical checks for capacitance, leakage and withstand before they move on to marking.", "Electrical verification", "Explore Quality Control"],
+  ["08", "test-print-pack", "Test, Print & Pack", "Verified. Identified. Ready.", "Finished units undergo electrical checks, product identification and careful packaging before they are cleared for dispatch.", "Testing and batch identification", "Explore Quality Control"],
 ] as const;
 
-/** Real line footage per step (muted, looping); steps with two clips play them back to back. */
-const stepVideos: Partial<Record<string, readonly string[]>> = {
-  "03": ["winding-1", "winding-2"],
-  "04": ["spraying"],
-  "05": ["soldering-1", "soldering-2"],
-  "06": ["epoxy"],
-  "07": ["testing", "test-print-pack"],
-};
-
-function StepVideo({ clips, label }: { clips: readonly string[]; label: string }) {
-  const [clip, setClip] = useState(0);
-  const name = clips[clip % clips.length];
+function StepVideo({ name, label }: { name: string; label: string }) {
   return (
     <video
-      key={name}
       src={`/process/${name}.mp4`}
       poster={`/process/${name}.jpg`}
       autoPlay
       muted
+      loop
       playsInline
-      loop={clips.length === 1}
       preload="auto"
-      onEnded={() => setClip((c) => c + 1)}
       aria-label={`${label} on the CAPCO production line`}
       className="h-full w-full object-cover"
     />
@@ -59,9 +47,9 @@ export default function ManufacturingProcessSection({ id = "process", className 
           <div className="flex flex-col gap-6">
             <CrossFade items={manufacturingSteps} activeIndex={processIndex} className="w-full" render={(step, index) => (
               <figure style={{ clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)" }} className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4F4F4]">
-                {stepVideos[step[0]] && index === processIndex
-                  ? <StepVideo clips={stepVideos[step[0]]!} label={step[2]} />
-                  : <img src={stepVideos[step[0]] ? `/process/${stepVideos[step[0]]![0]}.jpg` : step[1]} alt={step[2]} loading="lazy" className="h-full w-full object-cover" />}
+                {index === processIndex
+                  ? <StepVideo name={step[1]} label={step[2]} />
+                  : <img src={`/process/${step[1]}.jpg`} alt={step[2]} loading="lazy" className="h-full w-full object-cover" />}
                 <figcaption className="absolute left-4 top-4 inline-flex items-center gap-2 bg-white/90 px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.06em] text-[#020202] backdrop-blur-sm"><span className="h-1.5 w-1.5 bg-[#58C7E8]" />Step {step[0]} · {step[2]}</figcaption>
               </figure>
             )} />
