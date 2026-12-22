@@ -6,7 +6,7 @@ import { useState } from "react";
 import CrossFade from "@/components/public/CrossFade";
 
 const manufacturingSteps = [
-  ["01", "/figma/home/process/step-02-metallization.jpg", "Metallisation", "Precision Metal Deposition", "Conductive metal layers are deposited onto polypropylene film to create the dielectric material used in capacitor manufacturing.", "In-house metallisation", "Explore Metallisation"],
+  ["01", "/about/process-metallisation.jpg", "Metallisation", "Precision Metal Deposition", "Conductive metal layers are deposited onto polypropylene film to create the dielectric material used in capacitor manufacturing.", "In-house metallisation", "Explore Metallisation"],
   ["02", "/figma/home/process/step-01-raw-film.jpg", "Slitting", "Accuracy in Every Roll", "Metallised film is slit into precise widths to meet the dimensional requirements of different capacitor designs.", "Precision-width film rolls", "Explore Slitting"],
   ["03", "/figma/home/process/step-03-winding.jpg", "Winding", "Building the Capacitor Core", "Precisely controlled film winding forms compact capacitor elements engineered for consistent electrical performance.", "Automated winding process", "Explore Winding"],
   ["04", "/figma/home/process/step-04-encapsulation.jpg", "Spraying", "Reliable Electrical Contact", "The ends of wound capacitor elements are metal-sprayed to establish electrical contact and prepare them for terminal connections.", "Consistent end-contact formation", "Explore Spraying"],
