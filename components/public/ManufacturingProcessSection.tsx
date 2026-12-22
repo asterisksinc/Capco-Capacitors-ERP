@@ -16,6 +16,35 @@ const manufacturingSteps = [
   ["08", "/figma/home/process/step-01-raw-film.jpg", "Finished Goods", "Ready for Reliable Delivery", "Approved products are organized and managed as finished inventory, supporting dependable order fulfilment and distribution.", "Finished-goods inventory", "Explore Finished Goods"],
 ] as const;
 
+/** Real line footage per step (muted, looping); steps with two clips play them back to back. */
+const stepVideos: Partial<Record<string, readonly string[]>> = {
+  "03": ["winding-1", "winding-2"],
+  "04": ["spraying"],
+  "05": ["soldering-1", "soldering-2"],
+  "06": ["epoxy"],
+  "07": ["testing", "test-print-pack"],
+};
+
+function StepVideo({ clips, label }: { clips: readonly string[]; label: string }) {
+  const [clip, setClip] = useState(0);
+  const name = clips[clip % clips.length];
+  return (
+    <video
+      key={name}
+      src={`/process/${name}.mp4`}
+      poster={`/process/${name}.jpg`}
+      autoPlay
+      muted
+      playsInline
+      loop={clips.length === 1}
+      preload="auto"
+      onEnded={() => setClip((c) => c + 1)}
+      aria-label={`${label} on the CAPCO production line`}
+      className="h-full w-full object-cover"
+    />
+  );
+}
+
 export default function ManufacturingProcessSection({ id = "process", className = "bg-white" }: { id?: string; className?: string }) {
   const [processIndex, setProcessIndex] = useState(0);
   const activeProcess = manufacturingSteps[processIndex];
@@ -28,9 +57,11 @@ export default function ManufacturingProcessSection({ id = "process", className 
         <p className="type-lead mt-5 max-w-[820px] text-[#595959]">CAPCO&apos;s vertically integrated manufacturing ensures complete quality control, cost efficiency, and supply chain reliability, from BOPP film procurement to final testing.</p>
         <div className="mt-12 grid gap-12 lg:mt-[60px] lg:grid-cols-[0.95fr_1fr]">
           <div className="flex flex-col gap-6">
-            <CrossFade items={manufacturingSteps} activeIndex={processIndex} className="w-full" render={(step) => (
+            <CrossFade items={manufacturingSteps} activeIndex={processIndex} className="w-full" render={(step, index) => (
               <figure style={{ clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)" }} className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4F4F4]">
-                <img src={step[1]} alt={step[2]} loading="lazy" className="h-full w-full object-cover" />
+                {stepVideos[step[0]] && index === processIndex
+                  ? <StepVideo clips={stepVideos[step[0]]!} label={step[2]} />
+                  : <img src={stepVideos[step[0]] ? `/process/${stepVideos[step[0]]![0]}.jpg` : step[1]} alt={step[2]} loading="lazy" className="h-full w-full object-cover" />}
                 <figcaption className="absolute left-4 top-4 inline-flex items-center gap-2 bg-white/90 px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.06em] text-[#020202] backdrop-blur-sm"><span className="h-1.5 w-1.5 bg-[#58C7E8]" />Step {step[0]} · {step[2]}</figcaption>
               </figure>
             )} />
