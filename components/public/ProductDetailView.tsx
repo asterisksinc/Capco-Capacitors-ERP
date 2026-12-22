@@ -403,7 +403,7 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
                     alt={item.title}
                     fill
                     sizes="(min-width: 1024px) 31vw, (min-width: 768px) 47vw, 94vw"
-                    className="object-contain transition duration-500 group-hover:scale-[1.02]"
+                    className="object-cover transition duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
                 <div className="mt-[18px]">

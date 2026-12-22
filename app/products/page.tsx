@@ -62,7 +62,7 @@ export default function ProductsPage() {
           {filteredProducts.map((product) => (
             <Link key={product.slug} href={productHref(product.slug)} className="group block">
               <div className="relative aspect-[4/3] overflow-hidden bg-[#f1f1f1]">
-                <Image src={product.image} alt="" fill sizes="(min-width: 1280px) 31vw, (min-width: 768px) 47vw, 94vw" className="object-contain transition duration-500 group-hover:scale-[1.03]" />
+                <Image src={product.image} alt="" fill sizes="(min-width: 1280px) 31vw, (min-width: 768px) 47vw, 94vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
               </div>
               <div className="mt-5 max-w-[535px]">
                 <p className="type-caption text-[#666]">{product.category}</p>
