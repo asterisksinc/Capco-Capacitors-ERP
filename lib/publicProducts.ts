@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import filmRollsImage from "@/components/public/products/Capco Capacitor Film Rolls.png";
-import industrialCapacitorImage from "@/components/public/products/Capco Industrial Capacitor Product Photo.png";
 import applianceCapacitorImage from "@/components/public/products/CAPCO_AC_Refrigerator_Washing_Machine_Capacitor_Product_Card_300PPI.png";
 import centeredCapacitorImage from "@/components/public/products/CAPCO_Capacitor_Product_Centered_4x3.png";
 import fanCapacitorImage from "@/components/public/products/CAPCO_fan_capacitor_product_card_300PPI.png";
@@ -97,7 +96,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Luminaire Capacitor",
     title: "UV Lamp Capacitor",
     author: "CAPCO Team",
-    image: industrialCapacitorImage,
+    image: "/products/uv-lamp-capacitor.jpg",
     summary: "Dry/oil-filled UV lamp capacitors engineered for high-frequency operation, superior heat dissipation, and reliable performance in UV curing systems up to 4000V AC.",
   },
   {
