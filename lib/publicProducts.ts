@@ -106,7 +106,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Power Factor Capacitors",
     title: "PFC Cylindrical Capacitor",
     author: "CAPCO Team",
-    image: pfcHomeImage,
+    image: cabinetCapacitorImage,
     summary: "P2 safety-equipped cylindrical capacitors (0.5–25 KVAR) designed for burst-proof operation, power factor maintenance, and enhanced electrical system stability in low-tension networks.",
   },
   {
@@ -115,7 +115,7 @@ export const publicProducts: PublicProduct[] = [
     category: "Power Factor Capacitors",
     title: "Box Type Capacitor",
     author: "CAPCO Team",
-    image: cabinetCapacitorImage,
+    image: pfcHomeImage,
     summary: "Box type capacitors designed for power factor maintenance, reactive power compensation and enhanced electrical system stability in low-tension networks.",
   },
   {

@@ -27,7 +27,8 @@ type HomeHeroProps = {
   /** Two headline lines, each revealed with the line-mask animation. */
   title?: [string, string];
   primary?: HeroAction;
-  secondary?: HeroAction;
+  /** Pass null to show only the primary button. */
+  secondary?: HeroAction | null;
   /** Colour of the angled cut at the bottom — match the next section's background. */
   cutColor?: string;
   /** Darken a bright photo so the white type stays readable. */
@@ -99,7 +100,7 @@ export default function HomeHero({
         <div className={descriptionAtBottom ? styles.bottomRow : undefined}>
           <div className={styles.actions} data-reveal>
             <HeroButton action={primary} icon="490a3.svg" className={styles.button} />
-            <HeroButton action={secondary} icon="5ec8a.svg" className={`${styles.button} ${styles.secondary}`} />
+            {secondary && <HeroButton action={secondary} icon="5ec8a.svg" className={`${styles.button} ${styles.secondary}`} />}
           </div>
           {descriptionAtBottom && <p className={styles.bottomDescription} data-reveal>{description}</p>}
         </div>

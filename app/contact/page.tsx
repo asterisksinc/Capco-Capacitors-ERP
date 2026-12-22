@@ -685,9 +685,9 @@ export default function ContactPage() {
             >
               {([
                 ["general-enquiry", "General Enquiry", "General Enquiry", "general"],
-                ["dealership-application", "2", "Dealership", "dealership"],
-                ["oem-solutions", "3", "OEM Engineering", "oem"],
-                ["global-export", "4", "Global Export", "export"],
+                ["dealership-application", "Dealership Inquiry", "Dealership Inquiry", "dealership"],
+                ["oem-solutions", "OEM & Solutions", "OEM & Solutions", "oem"],
+                ["global-export", "Global Export", "Global Export", "export"],
               ] as const).map(([id, label, title, category]) => (
                 <button
                   key={id}
