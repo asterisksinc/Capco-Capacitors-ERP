@@ -220,9 +220,8 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
 
             {/* Top-Right Cell: interactive 3D viewer, or the product photo filling the whole cell */}
             {modelSrc ? (
-              <div className="p-6 lg:min-h-[481px] lg:p-[24px]" style={{ backgroundColor: "#c4c4c43b" }}>
-                <h2 className="type-h3 font-normal text-[#020202]">3D Product View</h2>
-                <div className="mt-6 flex justify-center">
+              <div className="flex items-center justify-center p-6 lg:min-h-[481px] lg:p-[24px]" style={{ backgroundColor: "#c4c4c43b" }}>
+                <div className="flex w-full justify-center">
                   <div className="relative aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-[16px] bg-[#F1F1F1]">
                     <div className="absolute inset-0 z-10">
                       <ProductModelViewer src={modelSrc} alt={`${product.title}: interactive 3D model`} />
@@ -239,8 +238,6 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover"
                 />
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" aria-hidden="true" />
-                <h2 className="type-h3 relative z-10 p-6 font-normal text-white lg:p-[24px]">Product</h2>
               </div>
             )}
           </div>

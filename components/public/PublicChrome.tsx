@@ -94,9 +94,6 @@ export function PublicNav({
               <Link href="/gallery?filter=certifications" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
                 Certifications
               </Link>
-              <Link href="/careers" className="block px-4 py-2.5 text-sm hover:bg-[#F5F5F5]">
-                Careers
-              </Link>
             </div>
           </div>
 
@@ -262,7 +259,7 @@ export function PublicNav({
             Home
           </Link>
           {([
-            ["Company", [["About", "/about"], ["Gallery", "/gallery"], ["Certifications", "/gallery?filter=certifications"], ["Careers", "/careers"]]],
+            ["Company", [["About", "/about"], ["Gallery", "/gallery"], ["Certifications", "/gallery?filter=certifications"]]],
             ["Solutions", [["OEMs", "/solutions/oem"], ["Dealerships", "/solutions/dealership"], ["Industrial Enquiry", "/solutions/industrial-enquiry"]]],
             ["Products", [["All Products", "/products"]]],
             ["Recognition", [["Awards & Achievements", "/gallery?filter=awards"], ["Case Studies", "/case-studies"]]],
