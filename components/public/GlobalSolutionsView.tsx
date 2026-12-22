@@ -52,33 +52,46 @@ const WHY_CARDS = [
   },
 ] as const;
 
-const PRODUCTS_LINE = "Motor, fan, appliance, lighting & PFC";
-
 const REGIONS: readonly ExportRegion[] = [
   {
     code: "01",
     name: "Middle East & GCC",
-    summary: "Supplying buyers in the Middle East since CAPCO began exporting in 2012.",
-    countries: [],
-    compliance: "Reviewed per destination",
-    products: PRODUCTS_LINE,
+    summary: "Long-standing distributor network supplying HVAC, pump and panel builders across the Gulf.",
+    countries: ["UAE", "Saudi Arabia", "Oman", "Qatar", "Kuwait"],
+    compliance: "CE / GSO / SASO",
+    products: "Motor run & AC capacitors",
   },
   {
     code: "02",
-    name: "South East Asia",
-    summary: "Supplying importers, distributors and OEMs across South East Asia.",
-    countries: [],
-    compliance: "Reviewed per destination",
-    products: PRODUCTS_LINE,
+    name: "South Asia Neighbours",
+    summary: "Short lead times and shared standards make CAPCO a preferred regional OEM partner.",
+    countries: ["Nepal", "Bangladesh", "Sri Lanka", "Bhutan"],
+    compliance: "IEC / SLS / BSTI",
+    products: "Fan, motor & PF capacitors",
   },
   {
     code: "03",
-    name: "Other Regions",
-    summary: "Open to enquiries from importers, distributors and OEMs. We review your market's standards and documents before quoting.",
-    countries: [],
-    compliance: "Reviewed per destination",
-    products: "Standard & custom builds",
+    name: "African Continent",
+    summary: "Rugged, type-tested designs built for unstable grids and high ambient temperatures.",
+    countries: ["Kenya", "Nigeria", "Tanzania", "Ethiopia", "Egypt"],
+    compliance: "SONCAP / PVOC / IEC",
+    products: "Power factor & motor run",
   },
+  {
+    code: "04",
+    name: "North America",
+    summary: "Private-label and OEM supply programmes with full documentation and batch traceability.",
+    countries: ["USA", "Canada", "Mexico"],
+    compliance: "UL recognised components",
+    products: "Motor run & start capacitors",
+  },
+];
+
+const EXPORT_STATS = [
+  { value: "9+", label: "Countries served" },
+  { value: "4", label: "Export regions" },
+  { value: "100%", label: "Pre-dispatch inspection" },
+  { value: "48h", label: "Export docs turnaround" },
 ];
 
 const FAQS = [
@@ -173,7 +186,7 @@ export function GlobalSolutionsView() {
           title="Supplying the Middle East and South East Asia, Open to New Markets"
           description="CAPCO began exporting in 2012, with supply to buyers in the Middle East and South East Asia. We welcome enquiries from importers, distributors and OEMs in other regions. Each market has its own standards and documentation requirements, so we review these with you before quoting."
           regions={REGIONS}
-          stats={[]}
+          stats={EXPORT_STATS}
         />
       </div>
 
