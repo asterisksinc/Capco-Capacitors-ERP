@@ -684,22 +684,24 @@ export default function ContactPage() {
               className="grid w-full max-w-[900px] scroll-mt-28 auto-cols-[minmax(max-content,1fr)] grid-flow-col gap-2 overflow-x-auto bg-[#F4F4F4] p-2.5 [scrollbar-width:none]"
             >
               {([
-                ["general-enquiry", "General Enquiry", "general"],
-                ["dealership-application", "Dealership", "dealership"],
-                ["oem-solutions", "OEM Engineering", "oem"],
-                ["global-export", "Global Export", "export"],
-              ] as const).map(([id, title, category]) => (
+                ["general-enquiry", "General Enquiry", "General Enquiry", "general"],
+                ["dealership-application", "2", "Dealership", "dealership"],
+                ["oem-solutions", "3", "OEM Engineering", "oem"],
+                ["global-export", "4", "Global Export", "export"],
+              ] as const).map(([id, label, title, category]) => (
                 <button
                   key={id}
                   type="button"
                   role="tab"
                   aria-selected={activeTab === category}
                   aria-controls={id}
+                  aria-label={title}
+                  title={title}
                   onClick={() => selectCategory(category)}
                   className={`flex h-[48px] cursor-pointer items-center justify-center whitespace-nowrap px-5 text-center text-[13px] uppercase leading-none transition sm:h-[60px] sm:px-7 sm:text-[17px] ${activeTab === category ? "bg-[#58C7E8] text-white" : "text-[#020202] hover:text-[#58C7E8]"}`}
                   style={activeTab === category ? { clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%)" } : undefined}
                 >
-                  <span>{title}</span>
+                  <span>{label}</span>
                 </button>
               ))}
             </div>
