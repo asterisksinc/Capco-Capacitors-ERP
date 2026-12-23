@@ -16,6 +16,7 @@ import type { CountryPageCopy } from "@/lib/countryPages";
 import partnerCardImage from "@/components/public/global/5920fc960825e09ce582d1f566c1736730fcacec.png";
 
 const enquiryHref = (country: string) => `/contact?category=export&market=${encodeURIComponent(country)}#enquiry-form`;
+const globalFootprintHref = (country: string) => `/contact?category=export&market=${encodeURIComponent(country)}#global-export`;
 const cut = (px: number) => ({ clipPath: `polygon(0 0, 100% 0, 100% calc(100% - ${px}px), calc(100% - ${px}px) 100%, 0 100%)` });
 const partnerImages = [partnerCardImage, partnerCardImage, partnerCardImage] as const;
 
@@ -32,6 +33,7 @@ function Eyebrow({ children, light = false }: { children: React.ReactNode; light
 export function CountryPage({ copy }: { copy: CountryPageCopy }) {
   const { hero, expertise, partner, faq, cta } = copy;
   const pricingHref = enquiryHref(copy.country);
+  const globalExportHref = globalFootprintHref(copy.country);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [slide, setSlide] = useState(0);
 
@@ -173,7 +175,7 @@ export function CountryPage({ copy }: { copy: CountryPageCopy }) {
           </div>
           <div className="mt-12 lg:mt-16">
             <Link
-              href={pricingHref}
+              href={globalExportHref}
               style={cut(14)}
               className="inline-flex min-h-[56px] w-fit items-center justify-between gap-8 bg-white px-5 text-[14px] font-medium !text-[#121212] transition hover:-translate-y-0.5 hover:bg-[#58C7E8]"
             >
