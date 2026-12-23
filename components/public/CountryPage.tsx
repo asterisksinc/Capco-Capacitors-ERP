@@ -3,6 +3,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, Download } from "lucide-react";
 import HomeHero from "@/components/public/HomeHero";
 import { CertificationStrip } from "@/components/public/CertificationStrip";
@@ -12,9 +13,11 @@ import ProductCategoryGrid from "@/components/public/ProductCategoryGrid";
 import { Breadcrumbs } from "@/components/public/Breadcrumbs";
 import { SeoJsonLd } from "@/components/public/SeoJsonLd";
 import type { CountryPageCopy } from "@/lib/countryPages";
+import partnerCardImage from "@/components/public/global/5920fc960825e09ce582d1f566c1736730fcacec.png";
 
 const enquiryHref = (country: string) => `/contact?category=export&market=${encodeURIComponent(country)}#enquiry-form`;
 const cut = (px: number) => ({ clipPath: `polygon(0 0, 100% 0, 100% calc(100% - ${px}px), calc(100% - ${px}px) 100%, 0 100%)` });
+const partnerImages = [partnerCardImage, partnerCardImage, partnerCardImage] as const;
 
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
@@ -142,31 +145,41 @@ export function CountryPage({ copy }: { copy: CountryPageCopy }) {
         </div>
       </section>
 
-      {/* 4. Ready to partner (dark) */}
-      <section className="bg-[#0A0A0A] px-6 py-20 text-white lg:px-[60px] lg:py-[100px]">
+      {/* 4. Ready to partner — Figma journey layout */}
+      <section className="bg-[#0A0A0A] px-6 py-20 text-white lg:px-[60px] lg:py-32">
         <div className="mx-auto max-w-[1800px]">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-[820px]">
+            <div className="max-w-[900px]">
               <Eyebrow light>{partner.tag}</Eyebrow>
-              <h2 className="type-h2 mt-5 font-normal">{partner.title}</h2>
+              <h2 className="type-h2 mt-5 font-normal text-white">{partner.title}</h2>
             </div>
+          </div>
+          <div className="mt-12 grid gap-x-3 gap-y-10 md:grid-cols-3 lg:mt-16">
+            {partner.cards.map((card, i) => (
+              <article key={card.tag}>
+                <div className="relative mx-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden rounded-[20px] bg-[#1A1A1A] lg:rounded-[24px]">
+                  <Image
+                    src={partnerImages[i]}
+                    alt={card.tag}
+                    fill
+                    sizes="(min-width: 768px) 31vw, 94vw"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] hover:scale-[1.03]"
+                  />
+                </div>
+                <h3 className="type-h4 mt-6 font-medium text-white">{card.tag}</h3>
+                <p className="type-small mt-3.5 max-w-[400px] leading-[1.5] text-white/70">{card.description}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-12 lg:mt-16">
             <Link
               href={pricingHref}
               style={cut(14)}
-              className="inline-flex min-h-[56px] w-fit shrink-0 items-center gap-8 bg-white px-5 text-[14px] font-medium !text-[#121212] transition hover:-translate-y-0.5 hover:bg-[#58C7E8]"
+              className="inline-flex min-h-[56px] w-fit items-center justify-between gap-8 bg-white px-5 text-[14px] font-medium !text-[#121212] transition hover:-translate-y-0.5 hover:bg-[#58C7E8]"
             >
-              {partner.cta}
+              <span>{partner.cta}</span>
               <ArrowRight size={16} />
             </Link>
-          </div>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-[20px] bg-white/10 md:grid-cols-3 lg:mt-14">
-            {partner.cards.map((card, i) => (
-              <div key={card.tag} className="bg-[#111111] p-7 lg:p-10">
-                <p className="font-mono text-[12px] text-[#58C7E8]">/{String(i + 1).padStart(3, "0")}</p>
-                <h3 className="type-h3 mt-6 font-normal">{card.tag}</h3>
-                <p className="type-body mt-3 font-light text-white/75">{card.description}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
