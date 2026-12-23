@@ -1,9 +1,11 @@
 import type { StaticImageData } from "next/image";
-import usaHero from "@/components/public/USA.png";
-import uaeHero from "@/components/public/UAE.png";
-import turkeyHero from "@/components/public/TURKEY.png";
-import sriLankaHero from "@/components/public/SRI LANKA.png";
-import bangladeshHero from "@/components/public/Bangladesh.png";
+import usaHero from "@/components/public/global/USA_.png";
+import uaeHero from "@/components/public/global/UAE_.png";
+import turkeyHero from "@/components/public/global/TURKEY_.png";
+import sriLankaHero from "@/components/public/global/SRILANKA_.png";
+import bangladeshHero from "@/components/public/global/BANGLADESK_.png";
+import africaHero from "@/components/public/global/AFRICAN CONTINENT.png";
+import egyptHero from "@/components/public/global/EGYPT.png";
 import globalHero from "@/components/public/gobalhero.png";
 
 // Copy for the country pages (/regions/[slug]). Add a country here once its copy is approved;
@@ -719,7 +721,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
         "CAPCO Capacitors is open for enquiries from OEMs, distributors and industrial buyers across African markets seeking reliable motor run, PFC, lighting and custom capacitor solutions.",
       primaryCta: "Request Africa Pricing",
       secondaryCta: "Download Africa Catalog",
-      image: globalHero,
+      image: africaHero,
     },
     expertise: {
       tag: "Africa Market Readiness",
@@ -856,7 +858,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
         "CAPCO Capacitors is open for Egypt enquiries from OEMs, distributors and industrial buyers seeking reliable motor run, PFC, lighting and custom capacitor solutions.",
       primaryCta: "Request Egypt Pricing",
       secondaryCta: "Download Egypt Catalog",
-      image: globalHero,
+      image: egyptHero,
     },
     expertise: {
       tag: "Egypt Market Readiness",

@@ -3,11 +3,12 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download } from "lucide-react";
 import HomeHero from "@/components/public/HomeHero";
 import { CertificationStrip } from "@/components/public/CertificationStrip";
 import { PublicFaqSection } from "@/components/public/PublicChrome";
 import { PartnerCtaSection, SiteFooter } from "@/components/public/SiteFooter";
+import ProductCategoryGrid from "@/components/public/ProductCategoryGrid";
 import type { CountryPageCopy } from "@/lib/countryPages";
 
 const enquiryHref = (country: string) => `/contact?category=export&market=${encodeURIComponent(country)}#enquiry-form`;
@@ -22,9 +23,9 @@ function Eyebrow({ children, light = false }: { children: React.ReactNode; light
   );
 }
 
-/** Full country page: hero, market expertise slider, applications, partner, FAQ, country CTA. */
+/** Full country page: hero, market expertise slider, export portfolio, partner, FAQ, country CTA. */
 export function CountryPage({ copy }: { copy: CountryPageCopy }) {
-  const { hero, expertise, applications, partner, faq, cta } = copy;
+  const { hero, expertise, partner, faq, cta } = copy;
   const pricingHref = enquiryHref(copy.country);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [slide, setSlide] = useState(0);
@@ -108,36 +109,28 @@ export function CountryPage({ copy }: { copy: CountryPageCopy }) {
       {/* Certifications & key numbers */}
       <CertificationStrip />
 
-      {/* 3. Applications (3 cards) */}
+      {/* 3. Export-ready portfolio */}
       <section className="px-6 py-20 lg:px-[60px] lg:py-[100px]">
         <div className="mx-auto max-w-[1800px]">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-[760px]">
-              <Eyebrow>{applications.tag}</Eyebrow>
-              <h2 className="type-h2 mt-5 font-normal">{applications.title}</h2>
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <Eyebrow>Export-Ready Portfolio</Eyebrow>
+              <h2 className="type-h2 mt-5 font-normal">Capacitor Solutions for<br className="hidden sm:block" /> Global Applications</h2>
             </div>
-            <p className="type-lead max-w-[560px] font-light text-[#4F4F4F]">{applications.description}</p>
+            <a
+              href="/catalogs/capco-product-catalog.pdf"
+              download="CAPCO-Product-Catalogue.pdf"
+              className="inline-flex min-h-[56px] items-center justify-between gap-8 bg-[#58c7e8] px-5 py-4 text-[14px] font-semibold text-[#020202]"
+              style={cut(14)}
+            >
+              <span>Download Product Catalogue</span>
+              <Download size={17} />
+            </a>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3 lg:mt-14">
-            {applications.cards.map((card) => (
-              <Link
-                key={card.title}
-                href={card.href}
-                style={cut(40)}
-                className="group flex min-h-[320px] flex-col justify-between gap-8 bg-[#F5F5F5] p-7 transition-colors hover:bg-[#EEEEEE] lg:p-8"
-              >
-                <div>
-                  <span className="type-small inline-block rounded-[4px] border border-[#DCDCDC] bg-white/60 px-3 py-1.5 text-[#020202]">{card.tag}</span>
-                  <h3 className="type-h3 mt-8 font-normal">{card.title}</h3>
-                  <p className="type-body mt-4 text-[#595959]">{card.description}</p>
-                </div>
-                <span style={cut(12)} className="inline-flex min-h-[52px] w-fit items-center gap-8 bg-white px-4 text-[14px] font-medium transition group-hover:bg-[#58C7E8]">
-                  View products
-                  <ArrowRight size={16} className="transition group-hover:translate-x-1" />
-                </span>
-              </Link>
-            ))}
-          </div>
+          <ProductCategoryGrid className="mt-12" />
+          <Link href="/products" className="mt-10 inline-flex items-center gap-3 text-sm font-semibold">
+            View all products <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
 
