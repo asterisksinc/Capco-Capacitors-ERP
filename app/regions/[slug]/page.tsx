@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { CountryPage } from "@/components/public/CountryPage";
 import { countryPages } from "@/lib/countryPages";
-import { canonicalMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/seo";
 import { GlobalSolutionsView } from "@/components/public/GlobalSolutionsView";
 
 const regions = {
@@ -21,14 +21,30 @@ const regions = {
   global: { title: "Global Export Solutions", countries: "International OEM and distributor supply from India", cities: "UAE, USA, Sri Lanka, Bangladesh, Turkey, Africa and Egypt", products: "Motor Run, PFC, Lighting and Custom Capacitors", standards: "BIS, CE and market-specific documentation", ports: "Chennai and major Indian ports", freight: "Export documentation and logistics support coordinated for each destination" },
 } as const;
 
+const regionLanguages: Record<string, Record<string, string>> = {
+  global: { "x-default": "/regions/global", "en-IN": "/" },
+  uae: { "en-AE": "/regions/uae", "x-default": "/regions/global" },
+  usa: { "en-US": "/regions/usa", "x-default": "/regions/global" },
+  "sri-lanka": { "en-LK": "/regions/sri-lanka", "x-default": "/regions/global" },
+  bangladesh: { "en-BD": "/regions/bangladesh", "x-default": "/regions/global" },
+  turkey: { "en-TR": "/regions/turkey", "x-default": "/regions/global" },
+  egypt: { "en-EG": "/regions/egypt", "x-default": "/regions/global" },
+  africa: { "x-default": "/regions/global" },
+};
+
 export function generateStaticParams() { return Object.keys(regions).map((slug) => ({ slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const legacyRegionalAlias = slug === "middle-east" || slug === "south-asia";
   const page = countryPages[slug];
-  if (page) return canonicalMetadata(`/regions/${slug}`, `${page.hero.title.join(" ")} | Capco Capacitors`, page.hero.description, [`capacitor supplier ${slug}`, "capacitor exporter India"]);
+  if (page) {
+    const metadata = regionalMetadata(`/regions/${slug}`, `${page.hero.title.join(" ")} | Capco Capacitors`, page.hero.description, regionLanguages[slug] ?? { "x-default": "/regions/global" }, [`capacitor supplier ${slug}`, "capacitor exporter India"]);
+    return legacyRegionalAlias ? { ...metadata, robots: { index: false, follow: true } } : metadata;
+  }
   const region = regions[slug as keyof typeof regions];
-  return canonicalMetadata(`/regions/${slug}`, `${region?.title ?? "Global Footprint"} | Capco Capacitors`, `Capco welcomes OEM, distributor and importer enquiries for capacitor supply in ${region?.countries ?? "global markets"}.`, ["capacitor exporter India", "global capacitor supplier"]);
+  const metadata = regionalMetadata(`/regions/${slug}`, `${region?.title ?? "Global Footprint"} | Capco Capacitors`, `Capco welcomes OEM, distributor and importer enquiries for capacitor supply in ${region?.countries ?? "global markets"}.`, regionLanguages[slug] ?? { "x-default": "/regions/global" }, ["capacitor exporter India", "global capacitor supplier"]);
+  return legacyRegionalAlias ? { ...metadata, robots: { index: false, follow: true } } : metadata;
 }
 
 export default async function RegionPage({ params }: { params: Promise<{ slug: string }> }) {

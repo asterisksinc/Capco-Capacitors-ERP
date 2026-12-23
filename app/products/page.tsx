@@ -5,15 +5,16 @@ import { productCategories, productHref, publicProducts } from "@/lib/publicProd
 import { Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { SeoJsonLd } from "@/components/public/SeoJsonLd";
+import { SITE_URL } from "@/lib/seo";
 export default function ProductsPage() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
-
-  useEffect(() => {
+  const [category, setCategory] = useState(() => {
+    if (typeof window === "undefined") return "All";
     const requestedCategory = new URLSearchParams(window.location.search).get("category");
-    if (requestedCategory && productCategories.includes(requestedCategory)) setCategory(requestedCategory);
-  }, []);
+    return requestedCategory && productCategories.includes(requestedCategory) ? requestedCategory : "All";
+  });
 
   const filteredProducts = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -26,6 +27,13 @@ export default function ProductsPage() {
 
   return (
     <main className="min-h-screen bg-white text-[#020202]">
+      <SeoJsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "CAPCO Capacitor Products",
+        url: `${SITE_URL}/products`,
+        mainEntity: { "@type": "ItemList", itemListElement: publicProducts.filter((product) => product.slug !== "custom-capacitors").map((product, index) => ({ "@type": "ListItem", position: index + 1, name: product.title, url: `${SITE_URL}/products/${product.slug}` })) },
+      }} />
       <PublicNav />
 
       <section className="px-6 pb-16 pt-20 lg:px-[60px] lg:pb-20 lg:pt-[72px]">
@@ -62,7 +70,7 @@ export default function ProductsPage() {
           {filteredProducts.map((product) => (
             <Link key={product.slug} href={productHref(product.slug)} className="group block">
               <div className="relative aspect-[4/3] overflow-hidden bg-[#f1f1f1]">
-                <Image src={product.image} alt="" fill sizes="(min-width: 1280px) 31vw, (min-width: 768px) 47vw, 94vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
+                <Image src={product.image} alt={`${product.title} manufactured by CAPCO Capacitors`} fill sizes="(min-width: 1280px) 31vw, (min-width: 768px) 47vw, 94vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
               </div>
               <div className="mt-5 max-w-[535px]">
                 <p className="type-caption text-[#666]">{product.category}</p>

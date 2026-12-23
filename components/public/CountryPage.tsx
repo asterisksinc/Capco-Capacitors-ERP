@@ -9,6 +9,8 @@ import { CertificationStrip } from "@/components/public/CertificationStrip";
 import { PublicFaqSection } from "@/components/public/PublicChrome";
 import { PartnerCtaSection, SiteFooter } from "@/components/public/SiteFooter";
 import ProductCategoryGrid from "@/components/public/ProductCategoryGrid";
+import { Breadcrumbs } from "@/components/public/Breadcrumbs";
+import { SeoJsonLd } from "@/components/public/SeoJsonLd";
 import type { CountryPageCopy } from "@/lib/countryPages";
 
 const enquiryHref = (country: string) => `/contact?category=export&market=${encodeURIComponent(country)}#enquiry-form`;
@@ -41,6 +43,12 @@ export function CountryPage({ copy }: { copy: CountryPageCopy }) {
 
   return (
     <main className="min-h-screen overflow-x-clip bg-white text-[#020202]">
+      <SeoJsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faq.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+      }} />
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Global markets", href: "/regions/global" }, { label: copy.country }]} />
       {/* 1. Hero (shared with home / About / Solutions) */}
       <HomeHero
         id={`${copy.slug}-hero-title`}

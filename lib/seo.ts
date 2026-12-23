@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { seoMetadata, type SeoPath } from "./seo-metadata";
 
-// Absolute canonicals are emitted only after the production domain is configured.
-// This prevents development/preview hosts from becoming canonical URLs.
-const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL;
-export const siteOrigin = configuredOrigin ? new URL(configuredOrigin).origin : undefined;
-
-export const SITE_URL = siteOrigin ?? "https://capco-psi.vercel.app";
+const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL || "https://capcocapacitor.com";
+export const SITE_URL = new URL(configuredOrigin).origin;
+export const siteOrigin = SITE_URL;
 
 export const organizationSchema = {
   "@context": "https://schema.org",
@@ -15,25 +12,44 @@ export const organizationSchema = {
   legalName: "Dada Energies (P) Ltd.",
   foundingDate: "1994",
   url: SITE_URL,
-  address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
+  logo: `${SITE_URL}/figma/solutions/caef4.png`,
+  telephone: "+91-9848014000",
+  email: "info@capcocapacitor.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "E54 to E77, TSIIC Automotive Park, Muppireddypally Village, Manoharabad Mandal, Medak District",
+    addressLocality: "Hyderabad",
+    addressRegion: "Telangana",
+    postalCode: "502336",
+    addressCountry: "IN",
+  },
+  contactPoint: [{ "@type": "ContactPoint", telephone: "+91-9848014000", email: "info@capcocapacitor.com", contactType: "sales" }],
+};
+
+export const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "CAPCO Capacitors",
+  url: SITE_URL,
+  publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
 export function pageMetadata(path: SeoPath, canonicalPath: string = path): Metadata {
   const entry = seoMetadata[path];
-  const canonical = siteOrigin ? new URL(canonicalPath, siteOrigin).toString() : undefined;
+  const canonical = new URL(canonicalPath, SITE_URL).toString();
 
   return {
     title: entry.title,
     description: entry.description,
     keywords: [...entry.keywords],
     robots: { index: entry.indexation === "Index", follow: true },
-    ...(canonical ? { alternates: { canonical } } : {}),
+    alternates: { canonical },
     openGraph: {
       type: "website",
       siteName: "CAPCO Capacitors",
       title: entry.title,
       description: entry.description,
-      ...(canonical ? { url: canonical } : {}),
+      url: canonical,
     },
     twitter: {
       card: "summary",
@@ -53,5 +69,22 @@ export function canonicalMetadata(path: string, title: string, description: stri
     alternates: { canonical },
     openGraph: { type: "website", siteName: "CAPCO Capacitors", title, description, url: canonical },
     twitter: { card: "summary", title, description },
+  };
+}
+
+export function regionalMetadata(
+  path: string,
+  title: string,
+  description: string,
+  languages: Record<string, string>,
+  keywords: string[] = [],
+): Metadata {
+  const metadata = canonicalMetadata(path, title, description, keywords);
+  return {
+    ...metadata,
+    alternates: {
+      canonical: new URL(path, SITE_URL).toString(),
+      languages: Object.fromEntries(Object.entries(languages).map(([language, href]) => [language, new URL(href, SITE_URL).toString()])),
+    },
   };
 }

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
 import { PublicNav } from "@/components/public/PublicChrome";
 import { SiteFooter } from "@/components/public/SiteFooter";
+import { SeoJsonLd } from "@/components/public/SeoJsonLd";
+import { SITE_URL } from "@/lib/seo";
 
 type ActiveTab = "general" | "dealership" | "oem" | "export";
 
@@ -656,6 +658,20 @@ export default function ContactPage() {
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-white text-[#020202]">
+      <SeoJsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        url: `${SITE_URL}/contact`,
+        about: {
+          "@type": "LocalBusiness",
+          name: "Capco Capacitors",
+          legalName: "Dada Energies (P) Ltd.",
+          telephone: "+91-9848014000",
+          email: "info@capcocapacitor.com",
+          address: { "@type": "PostalAddress", streetAddress: "E54 to E77, TSIIC Automotive Park, Muppireddypally Village, Manoharabad Mandal, Medak District", addressLocality: "Hyderabad", addressRegion: "Telangana", postalCode: "502336", addressCountry: "IN" },
+          hasMap: "https://maps.app.goo.gl/iCLxR4jT38AWZDBQ7",
+        },
+      }} />
       {/* Main Navigation */}
       <PublicNav
         variant="light"

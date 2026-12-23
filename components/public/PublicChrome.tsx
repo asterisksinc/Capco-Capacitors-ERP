@@ -150,29 +150,29 @@ export function PublicNav({
                   </Link>
                   {label === "Metalized Polypropylene Film" && (
                     <div className="invisible absolute left-full top-0 w-[300px] border border-[#E4E4E4] bg-white p-2 opacity-0 shadow-xl transition group-hover/product:visible group-hover/product:opacity-100">
-                      <Link href="/products/zinc-aluminium-alloy-metalised-bopp-film" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Zinc/ Aluminium Alloy Metalized BOPP Film</Link>
+                      <Link href="/products/mpp-film" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Zinc/ Aluminium Alloy Metalized BOPP Film</Link>
                     </div>
                   )}
                   {label === "Fan / Motor Capacitors" && (
                     <div className="invisible absolute left-full top-0 min-w-[280px] border border-[#E4E4E4] bg-white p-2 opacity-0 shadow-xl transition group-hover/product:visible group-hover/product:opacity-100">
-                      <Link href="/products/fan-capacitor" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Fan Capacitor</Link>
-                      <Link href="/products/motor-run-capacitor" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Motor Run Capacitor</Link>
-                      <Link href="/products/motor-start-capacitor" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Motor Start Capacitor</Link>
+                      <Link href="/products/fan-capacitors" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Fan Capacitor</Link>
+                      <Link href="/products/motor-run-capacitors" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Motor Run Capacitor</Link>
+                      <Link href="/products/motor-start-capacitors" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Motor Start Capacitor</Link>
                       <Link href="/products/submersible-panel-capacitor" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Submersible Panel Capacitor</Link>
-                      <Link href="/products/ac-refrigeration-washing-machine-capacitor" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">A.C. / Refrigeration / Washing Machine Capacitor</Link>
+                      <Link href="/products/appliance-capacitors" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">A.C. / Refrigeration / Washing Machine Capacitor</Link>
                     </div>
                   )}
                   {label === "Luminaire Capacitor" && (
                     <div className="invisible absolute left-full top-0 min-w-[240px] border border-[#E4E4E4] bg-white p-2 opacity-0 shadow-xl transition group-hover/product:visible group-hover/product:opacity-100">
-                      <Link href="/products/lighting-luminaire-capacitor" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Lighting Capacitor</Link>
-                      <Link href="/products/uv-lamp-capacitor" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">UV Lamp Capacitor</Link>
+                      <Link href="/products/lighting-capacitors" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Lighting Capacitor</Link>
+                      <Link href="/products/uv-lamp-capacitors" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">UV Lamp Capacitor</Link>
                     </div>
                   )}
                   {label === "Power Factor Capacitors" && (
                     <div className="invisible absolute left-full top-0 min-w-[220px] border border-[#E4E4E4] bg-white p-2 opacity-0 shadow-xl transition group-hover/product:visible group-hover/product:opacity-100">
-                      <Link href="/products/pfc-cylindrical-capacitor" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Cylindrical</Link>
-                      <Link href="/products/pfc-box-type-capacitor" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Box Type</Link>
-                      <Link href="/products/capacitor-bank" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Capacitor Bank</Link>
+                      <Link href="/products/pfc-capacitors" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Cylindrical</Link>
+                      <Link href="/products/box-type-capacitors" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Box Type</Link>
+                      <Link href="/products/capacitor-banks" className="block px-4 py-3 text-sm hover:bg-[#F5F5F5]">Capacitor Bank</Link>
                     </div>
                   )}
                 </div>

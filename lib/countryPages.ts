@@ -94,7 +94,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Air Conditioning & Refrigeration Capacitors",
           description:
             "Motor run and appliance capacitors engineered for compressors, fan motors and cooling systems used across residential, commercial and industrial HVAC applications.",
-          href: "/products/ac-refrigeration-washing-machine-capacitor",
+          href: "/products/appliance-capacitors",
         },
         {
           tag: "Pumps",
@@ -108,7 +108,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Power Factor Correction Capacitors",
           description:
             "Cylindrical PFC capacitors and capacitor banks for APFC panel integration and industrial power factor correction applications.",
-          href: "/products/pfc-cylindrical-capacitor",
+          href: "/products/pfc-capacitors",
         },
       ],
     },
@@ -227,7 +227,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Air Conditioning & Refrigeration Capacitors",
           description:
             "Motor run and appliance capacitors engineered for compressors, fan motors and cooling systems used across residential, commercial and industrial HVAC applications.",
-          href: "/products/ac-refrigeration-washing-machine-capacitor",
+          href: "/products/appliance-capacitors",
         },
         {
           tag: "Pumps",
@@ -241,7 +241,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Power Factor Correction Capacitors",
           description:
             "Cylindrical PFC capacitors and capacitor banks for APFC panel integration and industrial power factor correction applications.",
-          href: "/products/pfc-cylindrical-capacitor",
+          href: "/products/pfc-capacitors",
         },
       ],
     },
@@ -361,7 +361,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Air Conditioning & Refrigeration Capacitors",
           description:
             "Motor run and appliance capacitors engineered for compressors, fan motors and cooling systems used across residential, commercial and industrial HVAC applications.",
-          href: "/products/ac-refrigeration-washing-machine-capacitor",
+          href: "/products/appliance-capacitors",
         },
         {
           tag: "Pumps",
@@ -375,7 +375,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Power Factor Correction Capacitors",
           description:
             "Cylindrical PFC capacitors and capacitor banks for APFC panel integration and industrial power factor correction applications.",
-          href: "/products/pfc-cylindrical-capacitor",
+          href: "/products/pfc-capacitors",
         },
       ],
     },
@@ -494,7 +494,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Air Conditioning & Refrigeration Capacitors",
           description:
             "Motor run and appliance capacitors engineered for compressors, fan motors and cooling systems used across residential, commercial and industrial HVAC applications.",
-          href: "/products/ac-refrigeration-washing-machine-capacitor",
+          href: "/products/appliance-capacitors",
         },
         {
           tag: "Pumps",
@@ -508,7 +508,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Power Factor Correction Capacitors",
           description:
             "Cylindrical PFC capacitors and capacitor banks for APFC panel integration and industrial power factor correction applications.",
-          href: "/products/pfc-cylindrical-capacitor",
+          href: "/products/pfc-capacitors",
         },
       ],
     },
@@ -627,7 +627,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Air Conditioning & Refrigeration Capacitors",
           description:
             "Motor run and appliance capacitors engineered for compressors, fan motors and cooling systems used across residential, commercial and industrial HVAC applications.",
-          href: "/products/ac-refrigeration-washing-machine-capacitor",
+          href: "/products/appliance-capacitors",
         },
         {
           tag: "Pumps",
@@ -641,7 +641,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Power Factor Correction Capacitors",
           description:
             "Cylindrical PFC capacitors and capacitor banks for APFC panel integration and industrial power factor correction applications.",
-          href: "/products/pfc-cylindrical-capacitor",
+          href: "/products/pfc-capacitors",
         },
       ],
     },
@@ -760,7 +760,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Air Conditioning & Refrigeration Capacitors",
           description:
             "Motor run and appliance capacitors engineered for compressors, fan motors and cooling systems used across residential, commercial and industrial HVAC applications.",
-          href: "/products/ac-refrigeration-washing-machine-capacitor",
+          href: "/products/appliance-capacitors",
         },
         {
           tag: "Pumps",
@@ -774,7 +774,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Power Factor Correction Capacitors",
           description:
             "Cylindrical PFC capacitors and capacitor banks for APFC panel integration and industrial power factor correction applications.",
-          href: "/products/pfc-cylindrical-capacitor",
+          href: "/products/pfc-capacitors",
         },
       ],
     },
@@ -897,7 +897,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Air Conditioning & Refrigeration Capacitors",
           description:
             "Motor run and appliance capacitors engineered for compressors, fan motors and cooling systems used across residential, commercial and industrial HVAC applications.",
-          href: "/products/ac-refrigeration-washing-machine-capacitor",
+          href: "/products/appliance-capacitors",
         },
         {
           tag: "Pumps",
@@ -911,7 +911,7 @@ export const countryPages: Record<string, CountryPageCopy> = {
           title: "Power Factor Correction Capacitors",
           description:
             "Cylindrical PFC capacitors and capacitor banks for APFC panel integration and industrial power factor correction applications.",
-          href: "/products/pfc-cylindrical-capacitor",
+          href: "/products/pfc-capacitors",
         },
       ],
     },
@@ -1009,8 +1009,8 @@ countryPages.global = {
     title: "Capacitors selected around your application",
     description: "Share your voltage, capacitance, dimensions, standard and volume requirement. CAPCO will return a technically relevant product conversation.",
     cards: [
-      { tag: "MOTOR SYSTEMS", title: "Motor Run and Start", description: "For fans, pumps, compressors and single-phase motors.", href: "/products/motor-run-capacitor" },
-      { tag: "POWER QUALITY", title: "PFC and Capacitor Banks", description: "For APFC panels, industrial installations and reactive power correction.", href: "/products/pfc-cylindrical-capacitor" },
+      { tag: "MOTOR SYSTEMS", title: "Motor Run and Start", description: "For fans, pumps, compressors and single-phase motors.", href: "/products/motor-run-capacitors" },
+      { tag: "POWER QUALITY", title: "PFC and Capacitor Banks", description: "For APFC panels, industrial installations and reactive power correction.", href: "/products/pfc-capacitors" },
       { tag: "OEM PROGRAMS", title: "Custom Capacitors", description: "Application-specific builds reviewed around your drawing and volume.", href: "/solutions/oem" },
     ],
   },

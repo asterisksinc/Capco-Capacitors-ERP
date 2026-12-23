@@ -11,10 +11,13 @@ import { PublicFaqSection, PublicNav } from "@/components/public/PublicChrome";
 import { SiteFooter } from "@/components/public/SiteFooter";
 
 const PRODUCT_CATALOG_URL = "https://drive.google.com/file/d/1fGbRi79YmpcgZUmjUKGuA0bI7KFwqQKc/view?usp=sharing";
-import { type PublicProduct, publicProducts, productHref } from "@/lib/publicProducts";
+import { type PublicProduct, legacyProductSlug, publicProducts, productHref } from "@/lib/publicProducts";
 import { productCopy, productSpecs } from "@/lib/productCopy";
 import { exportMarkets, WhereWeOperateSection } from "@/components/public/WhereWeOperateSection";
 import { ProductModelViewer } from "@/components/public/ProductModelViewer";
+import { Breadcrumbs } from "@/components/public/Breadcrumbs";
+import { SeoJsonLd } from "@/components/public/SeoJsonLd";
+import { SITE_URL } from "@/lib/seo";
 
 const productModels: Record<string, string> = {
   "fan-capacitor": "/GLB%20FILES/GIB%20FILES%20ONLY/CAPCO_Fan_Capacitor_Viewer.glb",
@@ -121,7 +124,7 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
     (offset) => publicProducts[(carouselPage * 3 + offset) % publicProducts.length]
   );
 
-  const copy = productCopy[product.slug];
+  const copy = productCopy[legacyProductSlug(product.slug) ?? product.slug];
   const phaseItems = (copy?.phases ?? manufacturingPhases.map((phase) => ({ category: phase.category, title: phase.title, description: phase.description }))).map((phase, index) => ({
     ...phase,
     phase: `PHASE ${String(index + 1).padStart(2, "0")}`,
@@ -129,7 +132,7 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
     nextPreview: index < 4 ? (copy?.phases[index + 1]?.title ?? manufacturingPhases[index + 1]?.title ?? "") : (copy?.phases[0]?.title ?? "Film Procurement"),
   }));
 
-  const isBoppFilm = product.slug === "zinc-aluminium-alloy-metalised-bopp-film";
+  const isBoppFilm = product.slug === "mpp-film";
   const displayCategory = isBoppFilm
     ? "Metalized Polypropylene Film (MPP)"
     : product.category;
@@ -143,10 +146,30 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
   const infoDescription = copy?.description ?? product.summary;
   const includedTag = copy?.includedTag ?? "Engineered for Reliability";
   const includedItems = copy?.includedItems ?? [];
-  const modelSrc = productModels[product.slug];
+  const modelSrc = productModels[legacyProductSlug(product.slug) ?? product.slug];
+  const specs = copy?.specs ?? productSpecs[legacyProductSlug(product.slug) ?? product.slug] ?? defaultSpecs;
+  const imageUrl = typeof product.image === "string" ? product.image : product.image.src;
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.summary,
+    image: new URL(imageUrl, SITE_URL).toString(),
+    brand: { "@type": "Brand", name: "CAPCO Capacitors" },
+    manufacturer: { "@id": `${SITE_URL}/#organization` },
+    category: product.category,
+    ...(specs.length ? { additionalProperty: specs.map(([name, value]) => ({ "@type": "PropertyValue", name, value })) } : {}),
+  };
+  const faqSchema = copy?.faqs?.length ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: copy.faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })),
+  } : undefined;
 
   return (
     <main className="min-h-screen overflow-x-clip bg-white text-[#020202]">
+      <SeoJsonLd data={faqSchema ? [productSchema, faqSchema] : productSchema} />
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: product.title }]} />
       {/* 1. Top Navigation Bar */}
       <PublicNav logoSrc="/figma/solutions/caef4.png" />
 
@@ -194,6 +217,7 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
                 heroTitle
               )}
             </h1>
+            <p className="mx-auto mt-5 max-w-[760px] text-base leading-7 text-[#595959]">{product.summary}</p>
             {isBoppFilm && (
               <p className="type-caption mt-5 font-mono uppercase tracking-[0.08em] text-[#595959]">
                 {displayCategory}
@@ -283,7 +307,7 @@ export function ProductDetailView({ product, previous, next }: ProductDetailView
                 Specs
               </h2>
               <div className="mt-5">
-                {(copy?.specs ?? productSpecs[product.slug] ?? defaultSpecs).map(([label, value]) => (
+                {specs.map(([label, value]) => (
                   <div
                     key={label}
                     className="flex items-center justify-between gap-4 border-b border-[#E7E7E7] py-[10.5px] text-[13px] leading-[1.2] tracking-[-0.02em] last:border-b-0"

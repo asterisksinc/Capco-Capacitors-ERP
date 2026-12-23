@@ -39,7 +39,7 @@ const industries: readonly IndustrySolution[] = [
     body: "Motor run capacitors (0.5–100 MFD), P2 safety-equipped AC capacitors, and custom dual-capacitance configurations for compressors and fan motors.",
     tags: ["Motor Run Capacitors", "P2 AC Capacitors", "Custom Solutions"],
     cta: "Explore HVAC Solutions",
-    href: "/products/motor-run-capacitor",
+    href: "/products/motor-run-capacitors",
     specHeading: "P2 Safety Disconnector",
     specBody: "In-house Leybold-metallized BOPP film for self-healing, high-voltage capacitor applications.",
     specs: [
@@ -76,7 +76,7 @@ const industries: readonly IndustrySolution[] = [
     body: "P2 burst-proof capacitors for washing machines, refrigerators, and ACs with inbuilt discharge resistors and IEC 60252-1 compliance.",
     tags: ["Appliance Capacitors", "P2 Safety Technology"],
     cta: "Explore Appliance Solutions",
-    href: "/products/ac-refrigeration-washing-machine-capacitor",
+    href: "/products/appliance-capacitors",
     specHeading: "IEC Compliant",
     specs: [
       "Life Expectancy: 30,000 Operating Hours",
@@ -94,7 +94,7 @@ const industries: readonly IndustrySolution[] = [
     body: "Cylindrical PFC capacitors (0.5–25 KVAR), capacitor banks (up to 150 KVAR), and APFC panel integration support for power factor correction.",
     tags: ["PFC Cylindrical Cells", "APFC Capacitor Banks"],
     cta: "Explore PFC Solutions",
-    href: "/products/pfc-cylindrical-capacitor",
+    href: "/products/pfc-capacitors",
     specHeading: "Heavy Duty IS:13340",
     specs: [
       "Rating: 0.5 to 25 KVAR / Cell",
@@ -112,7 +112,7 @@ const industries: readonly IndustrySolution[] = [
     body: "Lighting capacitors (1–45 MFD) with inbuilt discharge resistors, UV lamp capacitors (up to 4000V), and Smart City-compliant solutions.",
     tags: ["Luminaire Capacitors", "UV Lamp Capacitors"],
     cta: "Explore Lighting Solutions",
-    href: "/products/lighting-luminaire-capacitor",
+    href: "/products/lighting-capacitors",
     specHeading: "IS:1569 Standard",
     specs: [
       "Capacitance: 1 to 45 MFD",

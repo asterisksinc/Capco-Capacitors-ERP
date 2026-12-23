@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { PublicFooter, PublicNav } from "@/components/public/PublicChrome";
 import { caseStudies, featuredCaseStudies, getCaseStudy } from "@/lib/caseStudies";
+import { canonicalMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return caseStudies.filter((c) => c.published).map((c) => ({ slug: c.slug }));
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const study = getCaseStudy((await params).slug);
   if (!study) return { title: "Case Study | CAPCO Capacitors" };
-  return { title: `${study.title} | CAPCO Case Study`, description: study.summary };
+  return canonicalMetadata(`/case-studies/${study.slug}`, `${study.title} | CAPCO Case Study`, study.summary, ["capacitor OEM case study", study.clientTag]);
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
